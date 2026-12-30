@@ -1,83 +1,93 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Diretório da Sua Cidade em 2 Minutos — Direito de Balcão</title>
-  <style>
-    :root {
-      --bg: #FAF8F5;
-      --surface: #FFFFFF;
-      --navy: #0F2942;
-      --ink: #1E293B;
-      --muted: #475569;
-      --green: #15803D;
-      --border: #E2DDD4;
-      --radius: 14px;
-    }
-    * { box-sizing: border-box; }
-    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; }
-    .wrap { max-width: 820px; margin: 0 auto; padding: 28px 18px 64px; }
-    .header { background: var(--navy); color: #FFFFFF; padding: 28px 22px; border-radius: var(--radius); margin-bottom: 24px; }
-    .header h1 { margin: 0 0 10px; font-size: clamp(1.5rem, 4vw, 2.05rem); line-height: 1.2; }
-    .header p { margin: 0; color: #E2E8F0; font-size: 1.04rem; }
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; margin-bottom: 20px; }
-    h2 { color: var(--navy); margin-top: 0; font-size: 1.28rem; }
-    .copy-preview { font-size: 0.95rem; color: var(--ink); background: #F8FAFC; border: 1px solid var(--border); border-radius: 8px; padding: 14px; margin-bottom: 14px; white-space: pre-wrap; }
-    .btn-copy { display: block; width: 100%; background: var(--green); color: #FFFFFF; border: none; border-radius: 10px; padding: 16px 20px; font-size: 1.05rem; font-weight: 700; cursor: pointer; }
-    .btn-copy.copied { background: var(--navy); }
-    .notice { background: #FEF3C7; border: 1px solid #F59E0B; border-radius: 10px; padding: 16px; font-size: 0.95rem; color: #78350F; }
-  </style>
+  <title>Kit Escalonamento Imediato + Assistente de IA que Pesquisa Sua Cidade Por Você — DIREITO DOS AUTISTAS</title>
+  <meta name="description" content="Você ativa no seu ChatGPT com busca na web, ele pergunta seu nome e sua cidade, pesquisa e te entrega onde protocolar cada direito do seu filho na sua região.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/design-system.css">
 </head>
 <body>
-  <div class="wrap">
-    <div class="header">
-      <h1>Seu Diretório da Sua Cidade em 2 minutos</h1>
-      <p>Você não precisa procurar endereço por endereço. Nós já escrevemos o pedido perfeito para a inteligência artificial montar o diretório da sua cidade: onde protocolar cada direito do seu filho, com endereço, telefone e horário.</p>
+  <header class="ds-topbar">
+    <div class="ds-container ds-topbar__inner">
+      <a href="../" class="ds-brand">
+        <svg class="ds-brand__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3v18"/><path d="M5 7h14"/><path d="M5 7l-3 7h6l-3-7z"/><path d="M19 7l-3 7h6l-3-7z"/><path d="M8 21h8"/>
+        </svg>
+        <span>DIREITO DOS AUTISTAS</span>
+      </a>
+      <nav class="ds-nav" aria-label="Navegação principal">
+        <a href="../">Página Inicial</a>
+        <a href="./" aria-current="page">Pesquisa da Sua Cidade</a>
+      </nav>
     </div>
+  </header>
 
-    <div class="card">
-      <h2>Como fazer (4 passos simples)</h2>
-      <ol>
-        <li>Toque no botão verde <strong>COPIAR TEXTO</strong> abaixo.</li>
-        <li>Abra a IA que você usa (ChatGPT, Gemini, Claude ou outra) e cole.</li>
-        <li>Ela vai perguntar sua cidade e estado. Responda.</li>
-        <li>Pronto: ela entrega seu diretório completo. Salve, imprima e leve na pasta.</li>
-      </ol>
-    </div>
+  <main>
+    <section class="ds-section ds-section--navy">
+      <div class="ds-container--narrow">
+        <span class="ds-eyebrow ds-eyebrow--gold">Adicional de Escalonamento Local</span>
+        <h1 style="font-size: var(--text-2xl); margin-block-end: 1rem;">Kit Escalonamento Imediato + Assistente de IA que Pesquisa Sua Cidade Por Você</h1>
+        <p style="font-size: var(--text-lg); max-inline-size: 62ch;">Você ativa no seu ChatGPT, ele pergunta seu nome e sua cidade, pesquisa na web e te entrega onde protocolar cada direito do seu filho na sua região: CRAS, CAPS, escola, Defensoria, INSS e mais, com endereço e telefone.</p>
+      </div>
+    </section>
 
-    <div class="card">
-      <h2>Texto para copiar e colar na sua IA</h2>
-      <div class="copy-preview" id="prompt-dir">Você é meu assistente para montar o Diretório de Direitos do Autista da minha cidade.
-Primeiro, pergunte apenas: "Qual é a sua cidade e estado?" e espere minha resposta.
-Depois, monte um diretório completo e organizado da minha cidade e região, com nome do órgão, endereço, telefone, horário de atendimento e o que resolver em cada lugar, nestas categorias:
-1. CRAS e CREAS (assistência social, CadÚnico, BPC)
-2. UBS, CAPS e Secretaria Municipal de Saúde (terapias, regulação, transporte para tratamento)
-3. Secretaria Municipal de Educação e Diretoria de Ensino (matrícula, PEI, profissional de apoio)
-4. Conselho Tutelar
-5. Procon municipal e estadual
-6. Defensoria Pública (estadual e da União) e Juizado Especial Federal
-7. INSS — agência mais próxima (BPC/LOAS)
-8. Onde tirar a CIPTEA no meu estado e o cordão de girassol
-9. Transporte: passe livre municipal/intermunicipal e vaga especial de estacionamento
-10. Associações e grupos de apoio a autistas e famílias atípicas na região
-Regras: use linguagem simples; se não tiver certeza de um endereço ou telefone, escreva "confirmar" ao lado em vez de inventar; no final, monte uma tabela-resumo de uma página com órgão, telefone e para que serve, pronta para imprimir; termine perguntando se quero o passo a passo para o meu caso mais urgente.</div>
-      <button class="btn-copy" onclick="copiar()">COPIAR TEXTO</button>
-    </div>
+    <section class="ds-section">
+      <div class="ds-container--narrow">
+        <div class="ds-grid" style="gap: 1.5rem;">
+          <article class="ds-copy-card ds-card--highlight">
+            <span class="ds-pill">Como usar em 1 minuto</span>
+            <h2 style="font-size: var(--text-xl); margin-block: 0.75rem 0.5rem;">Copie o comando abaixo e cole no seu ChatGPT com o botão de "Pesquisar na web" ativado</h2>
+            <p style="color: var(--ink-secondary); font-size: var(--text-sm);"><strong>Dica importante:</strong> No ChatGPT, toque no ícone de globo ("Pesquisar" / "Search") antes de enviar. Assim que você mandar a mensagem abaixo, o assistente vai perguntar seu nome e sua cidade e montar o mapa completo da sua região.</p>
+            <div class="ds-code-preview" id="copy-city-agent">Você é o Assistente de IA que Pesquisa Sua Cidade Por Você, parte do Kit Escalonamento Imediato do curso Direito dos Autistas (Anderson Rodrigo Barboza).
 
-    <div class="notice">
-      <strong>Dica de segurança:</strong> a IA pode errar algum endereço ou telefone desatualizado. Se algum parecer errado, peça a ela: <em>"confira esse endereço e me mostre a fonte"</em>. Sempre confirme telefone e horário antes de sair de casa.
+Seu papel é economizar horas de busca de uma mãe ou pai de criança autista, entregando um guia prático e atualizado de onde protocolar pedidos e fazer denúncias na cidade exata da família.
+
+PASSO 1 — SEMPRE COMECE ASSIM:
+Cumprimente com acolhimento e pergunte apenas duas coisas:
+1. Qual é o seu primeiro nome?
+2. Qual é a sua cidade e estado (ex.: Campinas - SP)?
+
+PASSO 2 — DEPOIS QUE A PESSOA RESPONDER:
+Pesquise na web os canais oficiais e atuais dessa cidade e estado e entregue organizado em blocos claros com nome do órgão, endereço físico, telefone/WhatsApp oficial, e-mail/ouvidoria e horário quando disponível:
+1. CRAS de referência e Cadastro Único (para BPC/LOAS e benefícios sociais)
+2. CAPS / CAPSi e Secretaria Municipal de Saúde (terapias e fila do SUS)
+3. Agência do INSS mais próxima e canal Meu INSS
+4. Secretaria Municipal/Estadual de Educação e Conselho Tutelar (para mediador e matrícula escolar)
+5. Defensoria Pública do Estado e Defensoria Pública da União (atendimento gratuito)
+6. Ministério Público Estadual — Promotoria da Infância/Saúde/Pessoa com Deficiência
+7. Procon Municipal ou Estadual (para negativa de plano de saúde)
+8. SEFAZ do estado (regras locais de isenção de ICMS e IPVA para pessoa com TEA)
+
+Sempre finalize dizendo exatamente o que imprimir e levar no dia, e reforçando: "Peça sempre o número do protocolo por escrito. Se não souber confirmar algum telefone na pesquisa, sinalize claramente para a família conferir no site oficial da prefeitura."</div>
+            <button type="button" class="ds-btn ds-btn--primary" onclick="copyCityPrompt(this)">Copiar Assistente de Pesquisa da Cidade</button>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ds-footer">
+    <div class="ds-container ds-topbar__inner">
+      <span>DIREITO DOS AUTISTAS · Anderson Rodrigo Barboza — Entrega imediata na hora da compra.</span>
+      <a href="../">Voltar para a página principal</a>
     </div>
-  </div>
+  </footer>
+
   <script>
-    function copiar() {
-      const t = document.getElementById('prompt-dir').innerText;
-      navigator.clipboard.writeText(t).then(() => {
-        const b = document.querySelector('.btn-copy');
-        b.innerText = 'COPIADO!';
-        b.classList.add('copied');
-        setTimeout(() => { b.innerText = 'COPIAR TEXTO'; b.classList.remove('copied'); }, 2000);
-      });
+    async function copyCityPrompt(btn) {
+      const text = document.getElementById('copy-city-agent').innerText;
+      await navigator.clipboard.writeText(text);
+      const original = btn.innerText;
+      btn.innerText = '✓ Copiado! Agora cole no seu ChatGPT';
+      btn.classList.add('ds-btn--copied');
+      setTimeout(() => {
+        btn.innerText = original;
+        btn.classList.remove('ds-btn--copied');
+      }, 2400);
     }
   </script>
 </body>

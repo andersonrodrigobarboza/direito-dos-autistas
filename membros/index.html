@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portal do Aluno · Manual Progressivo — DIREITO DOS AUTISTAS</title>
+  <meta name="description" content="Manual progressivo híbrido do ponto zero aos direitos integrados do autista no Brasil.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/design-system.css">
+  <style>
+    .gate-wrap { max-width: 480px; margin: 3rem auto; background: #fff; border: 1px solid #dbe3ef; border-radius: 16px; padding: 2rem; box-shadow: 0 18px 40px rgba(15,34,61,0.08); }
+    .gate-input { width: 100%; font-size: 1.25rem; padding: 0.9rem 1rem; border: 2px solid #cbd5e1; border-radius: 10px; margin: 0.75rem 0 0.5rem; letter-spacing: 0.04em; }
+    .gate-input:focus { outline: none; border-color: #0F223D; }
+    .gate-error { color: #b91c1c; font-size: 0.9rem; min-height: 1.3rem; font-weight: 600; }
+    .gate-lgpd { font-size: 0.82rem; color: #475569; margin-top: 0.9rem; line-height: 1.45; }
+    .progress-box { background: #0F223D; color: #fff; border-radius: 14px; padding: 1.25rem 1.5rem; margin-bottom: 1.5rem; border-bottom: 4px solid #D4AF37; }
+    .progress-bar { height: 10px; background: rgba(255,255,255,0.18); border-radius: 99px; overflow: hidden; margin-top: 0.75rem; }
+    .progress-bar__fill { height: 100%; width: 0%; background: #D4AF37; transition: width 0.25s ease; }
+    .etapa-nav { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0.6rem; margin-bottom: 1.5rem; }
+    .etapa-tab { text-align: left; padding: 0.75rem 0.9rem; border-radius: 10px; border: 1px solid #cbd5e1; background: #fff; cursor: pointer; display: flex; flex-direction: column; gap: 0.2rem; }
+    .etapa-tab.is-active { background: #0F223D; color: #fff; border-color: #D4AF37; }
+    .etapa-tab.is-done { border-left: 5px solid #16a34a; }
+    .etapa-tab__k { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; color: #D4AF37; }
+    .etapa-tab__t { font-size: 0.88rem; font-weight: 600; line-height: 1.25; }
+    .etapa-panel { display: none; background: #fff; border: 1px solid #dbe3ef; border-radius: 14px; padding: 1.5rem; }
+    .etapa-panel.is-active { display: block; }
+    .etapa-panel__top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 1rem; border-bottom: 2px solid #f1f5f9; padding-bottom: 1rem; margin-bottom: 1.25rem; }
+    .etapa-panel__actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .etapa-body h1 { display: none; }
+    .etapa-body h2 { font-size: 1.2rem; color: #0F223D; margin: 1.5rem 0 0.6rem; border-left: 4px solid #D4AF37; padding-left: 0.75rem; }
+    .etapa-body blockquote { background: #FFF9E6; border-left: 4px solid #D4AF37; padding: 0.9rem 1rem; border-radius: 8px; margin: 1rem 0; }
+    .etapa-body ul, .etapa-body ol { padding-left: 1.25rem; }
+    .etapa-body li { margin-bottom: 0.35rem; }
+    .etapa-panel__bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem; margin-top: 2rem; padding-top: 1.25rem; border-top: 2px solid #f1f5f9; }
+    .quick-bar { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.25rem; }
+    .copy-box { background: #F8FAFC; border: 1px dashed #94A3B8; padding: 0.85rem; border-radius: 8px; margin: 0.6rem 0; font-size: 0.92rem; white-space: pre-wrap; }
+    @media (max-width: 600px) {
+      .etapa-panel { padding: 1rem; }
+      .gate-wrap { margin: 1.5rem 1rem; padding: 1.35rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="ds-topbar">
+    <div class="ds-container ds-topbar__inner">
+      <a href="../" class="ds-brand">
+        <svg class="ds-brand__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3v18"/><path d="M5 7h14"/><path d="M5 7l-3 7h6l-3-7z"/><path d="M19 7l-3 7h6l-3-7z"/><path d="M8 21h8"/>
+        </svg>
+        <span>DIREITO DOS AUTISTAS</span>
+      </a>
+      <nav class="ds-nav" aria-label="Navegação do portal">
+        <a href="./" aria-current="page">Manual Progressivo</a>
+        <a href="../agente/">Assistente de IA</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="ds-container" style="padding-block: 1.5rem 3rem;">
+    <div id="cpf-gate" class="gate-wrap">
+      <span class="ds-pill">Área do Aluno · Acesso Pessoal</span>
+      <h1 style="font-size: 1.55rem; margin: 0.65rem 0 0.4rem;">Digite seu CPF para abrir seu Manual</h1>
+      <p style="color: var(--ink-secondary); font-size: 0.95rem;">Use os 11 números do seu CPF para liberar as Etapas 0 a 6, baixar os PDFs de balcão e salvar seu progresso neste celular.</p>
+      <form id="cpf-form" novalidate>
+        <input id="cpf-input" class="gate-input" type="tel" inputmode="numeric" autocomplete="off" placeholder="000.000.000-00" maxlength="14" required>
+        <div id="cpf-error" class="gate-error" role="alert"></div>
+        <button type="submit" class="ds-btn ds-btn--primary" style="width: 100%; justify-content: center;">ACESSAR MEU MANUAL AGORA</button>
+      </form>
+      <p class="gate-lgpd"><strong>Privacidade:</strong> seu CPF é validado apenas no seu aparelho para liberar a navegação e salvar o seu checklist "Você Está Aqui". Não armazenamos nem enviamos seus dados para fora.</p>
+    </div>
+
+    <div id="portal-content" style="display: none;">
+      <div class="progress-box">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem; align-items: center;">
+          <div>
+            <small style="color: #D4AF37; font-weight: 700; text-transform: uppercase;">Você Está Aqui</small>
+            <div id="where-am-i" style="font-size: 1.15rem; font-weight: 700;">Etapa 0: Comece Aqui</div>
+          </div>
+          <div id="progress-label" style="font-weight: 700; color: #D4AF37;">0 de 8 etapas concluídas</div>
+        </div>
+        <div class="progress-bar"><div class="progress-bar__fill" id="progress-fill"></div></div>
+      </div>
+
+      <div class="quick-bar">
+        <a class="ds-btn ds-btn--primary" href="../agente/">Abrir Assistente de IA (Copiar e Colar)</a>
+        <a class="ds-btn ds-btn--secondary" href="./pdfs/08_ETAPA_PERMANENTE_BALCAO_E_IA.pdf" target="_blank" rel="noopener" download>Baixar PDF Modelos de Balcão</a>
+      </div>
+
+      <div class="etapa-nav" role="tablist"><button type="button" class="etapa-tab is-active" data-step="0" onclick="selectStep(0)"><span class="etapa-tab__k">Etapa 0</span><span class="etapa-tab__t">Comece Aqui: Árvore dos Direitos</span></button><button type="button" class="etapa-tab " data-step="1" onclick="selectStep(1)"><span class="etapa-tab__k">Etapa 1</span><span class="etapa-tab__t">Documentos-Base (Laudo, CIPTEA, Pasta)</span></button><button type="button" class="etapa-tab " data-step="2" onclick="selectStep(2)"><span class="etapa-tab__k">Etapa 2</span><span class="etapa-tab__t">Escola: Matrícula, PEI e Mediador</span></button><button type="button" class="etapa-tab " data-step="3" onclick="selectStep(3)"><span class="etapa-tab__k">Etapa 3</span><span class="etapa-tab__t">Saúde: Plano sem Limite e SUS</span></button><button type="button" class="etapa-tab " data-step="4" onclick="selectStep(4)"><span class="etapa-tab__k">Etapa 4</span><span class="etapa-tab__t">Benefício: BPC/LOAS no INSS</span></button><button type="button" class="etapa-tab " data-step="5" onclick="selectStep(5)"><span class="etapa-tab__k">Etapa 5</span><span class="etapa-tab__t">Dinheiro: Carro PCD, FGTS, IR e Energia</span></button><button type="button" class="etapa-tab " data-step="6" onclick="selectStep(6)"><span class="etapa-tab__k">Etapa 6</span><span class="etapa-tab__t">Vida Integrada: Passe Livre e Trabalho</span></button><button type="button" class="etapa-tab " data-step="7" onclick="selectStep(7)"><span class="etapa-tab__k">Balcão &amp; IA</span><span class="etapa-tab__t">Etapa Permanente: Modelos e Assistente</span></button></div>
+
+      
+    <section class="etapa-panel is-active" id="step-0" data-step-title="Etapa 0: Comece Aqui: Árvore dos Direitos">
+      <div class="etapa-panel__top">
+        <div>
+          <span class="ds-pill">Etapa 0 de 7</span>
+          <h2>Comece Aqui: Árvore dos Direitos</h2>
+        </div>
+        <div class="etapa-panel__actions">
+          <a class="ds-btn ds-btn--secondary" href="./pdfs/01_ETAPA_0_COMECE_AQUI.pdf" target="_blank" rel="noopener" download>Baixar PDF para Imprimir</a>
+          <button type="button" class="ds-btn ds-btn--primary check-btn" data-check-idx="0" onclick="toggleDone(0)">Marcar Etapa Concluída</button>
+        </div>
+      </div>
+      <div class="etapa-body"><h1 id="etapa-0-comece-aqui-você-não-está-pedindo-favor">ETAPA 0 —
+COMECE AQUI: VOCÊ NÃO ESTÁ PEDINDO FAVOR</h1>
+<p><strong>Você está aqui:</strong>
+<code>[ ● Etapa 0 ] → Etapa 1 → Etapa 2 → Etapa 3 → Etapa 4 → Etapa 5 → Etapa 6</code><br />
+<strong>Tempo de leitura:</strong> 4 minutos no celular</p>
+<hr />
+<h2 id="a-virada-de-chave-antes-de-qualquer-documento">1. A virada de
+chave antes de qualquer documento</h2>
+<p>No Brasil, a pessoa autista <strong>já é considerada Pessoa com
+Deficiência (PCD) para todos os efeitos legais</strong> desde a
+<strong>Lei Berenice Piana (Lei 12.764/2012, art. 1º, §
+2º)</strong>.</p>
+<p>Isso significa uma coisa simples e poderosa: - Você
+<strong>não</strong> está indo a uma escola, clínica, empresa de ônibus
+ou órgão do governo pedir um favor. - Você está exercendo um
+<strong>direito garantido por lei federal</strong>.</p>
+<h2 id="a-árvore-dos-direitos-integrados">2. A Árvore dos Direitos
+Integrados</h2>
+<p>Pense nos direitos como uma árvore: - <strong>A Raiz (Base
+Legal):</strong> Constituição Federal + Lei Berenice Piana (12.764/2012)
++ Lei Brasileira de Inclusão (13.146/2015). - <strong>O Tronco
+(Identidade e Documentos):</strong> Laudo médico + CIPTEA + CadÚnico
+(sem eles, você trava em quase todos os balcões). - <strong>Os Frutos
+(Vida Real Integrada):</strong> 1. Escola com PEI e mediador sem taxa
+extra 2. Saúde no SUS e no Plano (terapias sem limite arbitrário) 3.
+BPC/LOAS com abatimento de gastos médicos 4. Carro PCD (IPI/ICMS/IPVA),
+FGTS, IR e Tarifa Social 5. Passe Livre, prioridade real, trabalho e
+concursos</p>
+<h2 id="regra-de-uso-deste-manual-zero-sobrecarga">3. Regra de uso deste
+Manual (Zero sobrecarga)</h2>
+<p>Não tente resolver tudo hoje. Siga <strong>uma etapa por
+vez</strong>, nesta ordem: 1. Primeiro organize os
+<strong>Documentos-Base (Etapa 1)</strong> — sem isso os outros balcões
+travam. 2. Depois ataque <strong>o direito mais urgente da sua casa
+hoje</strong> (Escola, Saúde ou BPC). 3. Só então passe para
+<strong>Dinheiro/Patrimônio</strong> e <strong>Vida Integrada</strong>.
+4. Sempre que alguém disser <strong>“não” só de boca</strong>, abra a
+<strong>Etapa Permanente (Balcão + Assistente de IA)</strong> e registre
+o protocolo.</p>
+<h2 id="checklist-da-etapa-0">Checklist da Etapa 0</h2>
+<ul class="task-list">
+<li><label><input type="checkbox" />Entendi que autismo é PCD por lei
+federal (Lei 12.764/2012)</label></li>
+<li><label><input type="checkbox" />Escolhi qual é a prioridade nº 1 da
+minha família esta semana</label></li>
+<li><label><input type="checkbox" />Estou pronto para organizar minha
+pasta na Etapa 1</label></li>
+</ul>
+<p><strong>Próximo passo:</strong> 👉 Avançar para a <strong>Etapa 1 —
+Documentos-Base (Laudo, CIPTEA e CadÚnico)</strong>.</p>
+</div>
+      <div class="etapa-panel__bottom">
+        <span></span>
+        <button type="button" class="ds-btn ds-btn--primary" onclick="selectStep(1)">Ir para Próxima Etapa →</button>
+      </div>
+    </section>
+    
+    <section class="etapa-panel " id="step-1" data-step-title="Etapa 1: Documentos-Base (Laudo, CIPTEA, Pasta)">
+      <div class="etapa-panel__top">
+        <div>
+          <span class="ds-pill">Etapa 1 de 7</span>
+          <h2>Documentos-Base (Laudo, CIPTEA, Pasta)</h2>
+        </div>
+        <div class="etapa-panel__actions">
+          <a class="ds-btn ds-btn--secondary" href="./pdfs/02_ETAPA_1_DOCUMENTOS_BASE.pdf" target="_blank" rel="noopener" download>Baixar PDF para Imprimir</a>
+          <button type="button" class="ds-btn ds-btn--primary check-btn" data-check-idx="1" onclick="toggleDone(1)">Marcar Etapa Concluída</button>
+        </div>
+      </div>
+      <div class="etapa-body"><h1
+id="etapa-1-documentos-base-a-pasta-que-destrava-todos-os-balcões">ETAPA
+1 — DOCUMENTOS-BASE: A PASTA QUE DESTRAVA TODOS OS BALCÕES</h1>
+<p><strong>Você está aqui:</strong>
+<code>Etapa 0 → [ ● Etapa 1 ] → Etapa 2 → Etapa 3 → Etapa 4 → Etapa 5 → Etapa 6</code><br />
+<strong>Objetivo desta etapa:</strong> Organizar os 4 documentos-base
+que você vai usar na escola, no plano de saúde, no INSS, no transporte e
+nos impostos.</p>
+<hr />
+<h2 id="direito-1.1-laudo-médico-completo">DIREITO 1.1 — LAUDO MÉDICO
+COMPLETO</h2>
+<ol type="1">
+<li><strong>O que é:</strong> Documento emitido por médico
+(neurologista, psiquiatra ou pediatra do SUS/particular) atestando o
+Transtorno do Espectro Autista (TEA).</li>
+<li><strong>Quem tem direito:</strong> Toda pessoa com diagnóstico ou em
+investigação clínica de TEA, em qualquer idade.</li>
+<li><strong>Lei com número:</strong> <strong>Lei 12.764/2012</strong>
+(art. 1º, § 2º) e <strong>Lei 13.146/2015</strong> (LBI).</li>
+<li><strong>Documentos necessários:</strong> Documento com foto/certidão
+de nascimento + histórico escolar/terapêutico (se houver).</li>
+<li><strong>Onde protocolar / pedir:</strong> UBS/Posto de Saúde (SUS,
+com encaminhamento ao especialista) ou médico assistente do
+plano/particular.</li>
+<li><strong>Passo a passo numerado:</strong>
+<ol type="1">
+<li>Peça ao médico que o laudo traga o <strong>CID</strong> (CID-10
+<code>F84</code> ou CID-11 <code>6A02</code>), o <strong>nível de
+suporte</strong> (1, 2 ou 3) e a <strong>necessidade de
+terapias</strong> (ex.: ABA, fonoaudiologia, terapia ocupacional) e de
+<strong>acompanhante escolar</strong>, quando aplicável.</li>
+<li>Confira se há <strong>data, assinatura, carimbo e CRM</strong>
+legíveis.</li>
+<li>Guarde o original em plástico e faça <strong>3 cópias</strong> +
+<strong>foto nítida em PDF no celular</strong>.</li>
+</ol></li>
+<li><strong>Frase exata de consultório:</strong> <em>“Doutor(a), preciso
+que o laudo informe o CID, o nível de suporte e as terapias/apoios
+indicados para eu conseguir exercer os direitos legais na escola, no
+plano e nos órgãos públicos.”</em></li>
+<li><strong>Prazo esperado:</strong> Imediato na consulta
+particular/plano; no SUS, conforme regulação municipal. <em>(Atenção: o
+laudo para autismo tem validade indeterminada em muitos estados/órgãos
+por se tratar de condição permanente, conforme <strong>Lei
+14.624/2023</strong> e normas estaduais — mas sempre guarde o mais
+completo possível).</em></li>
+<li><strong>Se negarem ou vier incompleto:</strong> Peça complementação
+por escrito ao mesmo médico ou solicite segunda via na Ouvidoria da
+unidade de saúde.</li>
+<li><strong>Checklist final:</strong>
+<ul class="task-list">
+<li><label><input type="checkbox" />Tenho laudo com CID, CRM, assinatura
+e data</label></li>
+<li><label><input type="checkbox" />Tenho versão digital em PDF no
+celular</label></li>
+</ul></li>
+<li><strong>Próximo passo:</strong> 👉 Emitir a <strong>CIPTEA
+gratuita</strong> (abaixo).</li>
+</ol>
+<hr />
+<h2
+id="direito-1.2-ciptea-carteira-de-identificação-da-pessoa-com-tea">DIREITO
+1.2 — CIPTEA (CARTEIRA DE IDENTIFICAÇÃO DA PESSOA COM TEA)</h2>
+<ol type="1">
+<li><strong>O que é:</strong> Carteirinha oficial gratuita que comprova
+o autismo sem você precisar carregar o laudo médico inteiro na bolsa o
+tempo todo.</li>
+<li><strong>Quem tem direito:</strong> Toda pessoa diagnosticada com TEA
+no Brasil.</li>
+<li><strong>Lei com número:</strong> <strong>Lei 13.977/2020 (Lei Romeo
+Mion)</strong> — inclui o art. 3º-A na Lei 12.764/2012.</li>
+<li><strong>Documentos necessários:</strong> Laudo médico com CID +
+RG/CPF ou Certidão de Nascimento + Foto 3x4 recente + Comprovante de
+residência + Tipo sanguíneo (quando solicitado pelo portal
+estadual/municipal).</li>
+<li><strong>Onde protocolar:</strong> Portal oficial da Secretaria de
+Assistência/Pessoa com Deficiência do seu <strong>Estado ou
+Prefeitura</strong> (busca rápida no Google:
+<code>"CIPTEA [nome do seu estado]"</code>).</li>
+<li><strong>Passo a passo numerado:</strong>
+<ol type="1">
+<li>Acesse o portal oficial do seu estado/município com conta
+<code>gov.br</code>.</li>
+<li>Envie as fotos legíveis do laudo, documento e foto 3x4.</li>
+<li>Baixe a versão digital assim que aprovar e imprima uma cópia
+plastificada para usar com o <strong>cordão de quebra-cabeça</strong> ou
+<strong>cordão de girassol (Lei 14.624/2023)</strong>.</li>
+</ol></li>
+<li><strong>Frase exata de balcão:</strong> <em>“A Lei Federal 13.977 de
+2020 garante prioridade integral e identifica a pessoa com TEA por meio
+da CIPTEA oficial.”</em></li>
+<li><strong>Prazo esperado:</strong> Em média 15 a 30 dias para versão
+digital/física conforme o estado.</li>
+<li><strong>Se negarem ou atrasar muito:</strong> Registre reclamação na
+Ouvidoria do Estado/Prefeitura ou no Ministério Público Estadual.</li>
+<li><strong>Checklist final:</strong>
+<ul class="task-list">
+<li><label><input type="checkbox" />Protocolo da CIPTEA enviado no
+portal oficial</label></li>
+<li><label><input type="checkbox" />CIPTEA salva no celular e/ou
+plastificada</label></li>
+</ul></li>
+<li><strong>Próximo passo:</strong> 👉 Atualizar o
+<strong>CadÚnico</strong> (essencial para BPC, Tarifa Social e Passe
+Livre) e seguir para a <strong>Etapa 2 — Escola</strong>.</li>
+</ol>
+</div>
+      <div class="etapa-panel__bottom">
+        <button type="button" class="ds-btn ds-btn--secondary" onclick="selectStep(0)">← Etapa Anterior</button>
+        <button type="button" class="ds-btn ds-btn--primary" onclick="selectStep(2)">Ir para Próxima Etapa →</button>
+      </div>
+    </section>
+    
+    <section class="etapa-panel " id="step-2" data-step-title="Etapa 2: Escola: Matrícula, PEI e Mediador">
+      <div class="etapa-panel__top">
+        <div>
+          <span class="ds-pill">Etapa 2 de 7</span>
+          <h2>Escola: Matrícula, PEI e Mediador</h2>
+        </div>
+        <div class="etapa-panel__actions">
+          <a class="ds-btn ds-btn--secondary" href="./pdfs/03_ETAPA_2_ESCOLA.pdf" target="_blank" rel="noopener" download>Baixar PDF para Imprimir</a>
+          <button type="button" class="ds-btn ds-btn--primary check-btn" data-check-idx="2" onclick="toggleDone(2)">Marcar Etapa Concluída</button>
+        </div>
+      </div>
+      <div class="etapa-body"><h1
+id="etapa-2-escola-pública-ou-particular-matrícula-pei-e-mediador">ETAPA
+2 — ESCOLA (PÚBLICA OU PARTICULAR): MATRÍCULA, PEI E MEDIADOR</h1>
+<p><strong>Você está aqui:</strong>
+<code>Etapa 0 → Etapa 1 → [ ● Etapa 2 ] → Etapa 3 → Etapa 4 → Etapa 5 → Etapa 6</code><br />
+<strong>Objetivo desta etapa:</strong> Garantir matrícula sem recusa,
+Plano Educacional Individualizado (PEI) e Profissional de Apoio Escolar
+(mediador) sem pagar nenhum centavo a mais.</p>
+<hr />
+<h2
+id="direito-2.1-matrícula-e-proibição-de-cobrança-extra-pelo-mediador">DIREITO
+2.1 — MATRÍCULA E PROIBIÇÃO DE COBRANÇA EXTRA PELO MEDIADOR</h2>
+<ol type="1">
+<li><strong>O que é:</strong> A garantia de vaga em escola regular
+(pública ou particular) com acompanhamento de profissional de apoio
+escolar (mediador) quando houver necessidade comprovada, <strong>sem
+cobrar taxa extra ou mensalidade maior</strong>.</li>
+<li><strong>Quem tem direito:</strong> Qualquer estudante autista
+matriculado ou em processo de matrícula na educação básica (pública ou
+privada).</li>
+<li><strong>Lei com número:</strong>
+<ul>
+<li><strong>Lei 12.764/2012</strong> (art. 3º, parágrafo único — direito
+a acompanhante especializado; art. 7º — multa por recusa de
+matrícula)</li>
+<li><strong>Lei 13.146/2015 — LBI</strong> (art. 28, § 1º — proíbe
+expressamente escolas privadas de cobrarem valores adicionais pelo
+apoio/acessibilidade; confirmado pelo STF na ADI 5357)</li>
+</ul></li>
+<li><strong>Documentos necessários:</strong> Laudo médico indicando
+necessidade de apoio escolar + documento do estudante e do responsável +
+comprovante de matrícula ou pedido de vaga.</li>
+<li><strong>Onde protocolar:</strong> Secretaria da própria escola (em
+duas vias: uma fica com a escola, a outra você traz carimbada/assinada
+com data ou enviada por e-mail institucional com confirmação).</li>
+<li><strong>Passo a passo numerado:</strong>
+<ol type="1">
+<li>Leve o requerimento por escrito (modelo na Etapa Permanente)
+anexando cópia do laudo.</li>
+<li>Se a secretaria recusar de boca (“não tem mediador”, “tem que pagar
+por fora”, “não temos vaga só para ele”), <strong>não discuta em
+pé</strong>. Peça a negativa por escrito ou envie o requerimento no
+e-mail oficial da escola no mesmo dia.</li>
+<li>Solicite também a construção do <strong>PEI / PDI</strong> (Plano
+Educacional Individualizado) adaptado às metas da criança.</li>
+</ol></li>
+<li><strong>Frase exata de balcão:</strong> <em>“A Lei Berenice Piana
+(12.764/2012) e o artigo 28, parágrafo 1º, da Lei Brasileira de Inclusão
+proíbem recusar matrícula e proíbem cobrar qualquer valor extra pelo
+acompanhante. Se a escola não puder atender hoje, preciso dessa resposta
+por escrito com protocolo ou vou formalizar por e-mail agora
+mesmo.”</em></li>
+<li><strong>Prazo esperado:</strong> 5 a 10 dias úteis para resposta
+formal e início da organização do apoio.</li>
+<li><strong>Se negarem ou ignorarem o protocolo:</strong>
+<ul>
+<li><strong>Escola Pública:</strong> Diretoria/Secretaria de Educação
+(Ouvidoria) + Conselho Tutelar + Ministério Público Estadual (Promotoria
+da Educação / Infância).</li>
+<li><strong>Escola Particular:</strong> Procon + Secretaria de Educação
++ Ministério Público Estadual (por descumprimento da LBI e cobrança
+abusiva).</li>
+</ul></li>
+<li><strong>Checklist final:</strong>
+<ul class="task-list">
+<li><label><input type="checkbox" />Protocolo entregue na escola
+(carimbado ou por e-mail)</label></li>
+<li><label><input type="checkbox" />PEI/PDI solicitado
+formalmente</label></li>
+<li><label><input type="checkbox" />Mediador garantido sem cobrança
+adicional</label></li>
+</ul></li>
+<li><strong>Próximo passo:</strong> 👉 Avançar para a <strong>Etapa 3 —
+Saúde (SUS e Plano de Saúde)</strong>.</li>
+</ol>
+</div>
+      <div class="etapa-panel__bottom">
+        <button type="button" class="ds-btn ds-btn--secondary" onclick="selectStep(1)">← Etapa Anterior</button>
+        <button type="button" class="ds-btn ds-btn--primary" onclick="selectStep(3)">Ir para Próxima Etapa →</button>
+      </div>
+    </section>
+    
+    <section class="etapa-panel " id="step-3" data-step-title="Etapa 3: Saúde: Plano sem Limite e SUS">
+      <div class="etapa-panel__top">
+        <div>
+          <span class="ds-pill">Etapa 3 de 7</span>
+          <h2>Saúde: Plano sem Limite e SUS</h2>
+        </div>
+        <div class="etapa-panel__actions">
+          <a class="ds-btn ds-btn--secondary" href="./pdfs/04_ETAPA_3_SAUDE.pdf" target="_blank" rel="noopener" download>Baixar PDF para Imprimir</a>
+          <button type="button" class="ds-btn ds-btn--primary check-btn" data-check-idx="3" onclick="toggleDone(3)">Marcar Etapa Concluída</button>
+        </div>
+      </div>
+      <div class="etapa-body"><h1
+id="etapa-3-saúde-plano-de-saúde-e-sus-terapias-sem-limite-arbitrário">ETAPA
+3 — SAÚDE (PLANO DE SAÚDE E SUS): TERAPIAS SEM LIMITE ARBITRÁRIO</h1>
+<p><strong>Você está aqui:</strong>
+<code>Etapa 0 → Etapa 1 → Etapa 2 → [ ● Etapa 3 ] → Etapa 4 → Etapa 5 → Etapa 6</code><br />
+<strong>Objetivo desta etapa:</strong> Garantir atendimento
+multiprofissional (ABA, fonoaudiologia, terapia ocupacional, psicologia)
+pelo Plano de Saúde ou pelo SUS, sem bloqueio por limite de sessões.</p>
+<hr />
+<h2
+id="direito-3.1-plano-de-saúde-cobertura-de-terapias-sem-teto-arbitrário">DIREITO
+3.1 — PLANO DE SAÚDE: COBERTURA DE TERAPIAS SEM TETO ARBITRÁRIO</h2>
+<ol type="1">
+<li><strong>O que é:</strong> A obrigação de o plano de saúde cobrir as
+terapias prescritas pelo médico para o autismo (inclusive método ABA,
+fonoaudiologia, terapia ocupacional e psicologia) na quantidade
+necessária indicada no laudo.</li>
+<li><strong>Quem tem direito:</strong> Qualquer beneficiário de plano de
+saúde com diagnóstico de TEA e indicação médica expressa.</li>
+<li><strong>Lei com número:</strong>
+<ul>
+<li><strong>Resolução Normativa ANS nº 539/2022</strong> (garante
+cobertura para métodos/técnicas indicadas pelo médico para TGD/TEA sem
+limite de sessões)</li>
+<li><strong>Lei 14.454/2022</strong> (define o rol da ANS como
+exemplificativo mediante critérios de evidência científica)</li>
+<li><strong>Lei 9.656/1998</strong> (Lei dos Planos de Saúde)</li>
+</ul></li>
+<li><strong>Documentos necessários:</strong> Carteirinha do plano +
+Laudo/relatório médico detalhado especificando <strong>quais
+terapias</strong>, <strong>carga horária semanal</strong> e
+<strong>justificativa clínica</strong> + Guias/pedidos médicos dentro da
+validade.</li>
+<li><strong>Onde protocolar:</strong> Central de atendimento do plano
+(anotando o número de protocolo) <strong>e</strong>, se negarem ou
+atrasarem, <strong>Ouvidoria da operadora</strong> + <strong>NIP na
+ANS</strong> (Notificação de Intermediação Preliminar).</li>
+<li><strong>Passo a passo numerado:</strong>
+<ol type="1">
+<li>Envie o pedido médico completo pelos canais oficiais do plano (app,
+e-mail ou presencial) e <strong>anote o número de protocolo, data e
+hora</strong>.</li>
+<li>Se o plano alegar “limite de sessões”, “fora do rol” ou “só cobrimos
+clínica X que não tem vaga”, exija a <strong>negativa formal por
+escrito</strong> (a operadora é obrigada pela <strong>RN ANS
+395/2016</strong> a fornecer em até 24h/48h conforme o caso).</li>
+<li>Se não houver rede credenciada disponível no prazo máximo da
+<strong>RN ANS 566/2023</strong> (antiga RN 259), exija atendimento fora
+da rede por reembolso integral ou credenciamento pontual.</li>
+<li>Com o protocolo da negativa em mãos, abra uma <strong>NIP na
+ANS</strong> pelo portal <code>gov.br</code> / site da ANS ou telefone
+<code>0800 701 9656</code>.</li>
+</ol></li>
+<li><strong>Frase exata de balcão / ligação:</strong> <em>“Pela
+Resolução Normativa 539 de 2022 da ANS e pela Lei 14.454 de 2022, não
+existe limite arbitrário de sessões para terapias indicadas ao TEA.
+Estou anotando este protocolo e preciso da negativa por escrito com a
+justificativa detalhada para protocolar na Ouvidoria e abrir NIP na ANS
+hoje.”</em></li>
+<li><strong>Prazo esperado:</strong> Negativa por escrito em até
+24h–48h; resposta de NIP assistencial na ANS em até <strong>5 dias
+úteis</strong>.</li>
+<li><strong>Se negarem ou mantiverem a recusa:</strong> NIP na ANS +
+Procon + Defensoria Pública ou advogado especialista para tutela de
+urgência.</li>
+<li><strong>Checklist final:</strong>
+<ul class="task-list">
+<li><label><input type="checkbox" />Pedido médico com terapias e
+horas/semana em mãos</label></li>
+<li><label><input type="checkbox" />Protocolo de solicitação no plano
+anotado</label></li>
+<li><label><input type="checkbox" />NIP na ANS aberta (se houve negativa
+ou falta de vaga)</label></li>
+</ul></li>
+<li><strong>Próximo passo:</strong> 👉 Se não tiver plano de saúde (ou
+em complemento pelo SUS), confira abaixo o fluxo do SUS e avance para a
+<strong>Etapa 4 — BPC/LOAS</strong>.</li>
+</ol>
+<hr />
+<h2
+id="direito-3.2-sus-atendimento-multiprofissional-e-regulação">DIREITO
+3.2 — SUS: ATENDIMENTO MULTIPROFISSIONAL E REGULAÇÃO</h2>
+<ol type="1">
+<li><strong>O que é:</strong> Acesso gratuito pela rede pública (UBS,
+CAPS i, CER — Centro Especializado em Reabilitação) a diagnóstico,
+acompanhamento médico e terapias.</li>
+<li><strong>Quem tem direito:</strong> Qualquer pessoa com TEA ou
+suspeita clínica, independentemente de renda.</li>
+<li><strong>Lei com número:</strong> <strong>Constituição Federal (art.
+196)</strong>, <strong>Lei 8.080/1990 (Lei do SUS)</strong> e
+<strong>Lei 12.764/2012 (art. 3º, inciso III)</strong>.</li>
+<li><strong>Documentos necessários:</strong> Cartão SUS + RG/Certidão +
+Comprovante de residência + Encaminhamento/laudo da UBS.</li>
+<li><strong>Onde protocolar:</strong> UBS de referência (para inserção
+na fila de regulação/SISREG) e, em caso de demora abusiva,
+<strong>Ouvidoria do SUS (<code>136</code>)</strong> ou Secretaria
+Municipal de Saúde.</li>
+<li><strong>Passo a passo numerado:</strong>
+<ol type="1">
+<li>Peça na UBS o número do <strong>protocolo de inserção na fila de
+regulação</strong> (nunca fique esperando só “vamos ligar”).</li>
+<li>Guarde o comprovante com a data de entrada na fila.</li>
+<li>Se passar de prazo razoável sem retorno, formalize reclamação na
+<strong>Ouvidoria Municipal de Saúde / Disque Saúde 136</strong> e
+procure a <strong>Defensoria Pública</strong> ou <strong>Ministério
+Público</strong>.</li>
+</ol></li>
+<li><strong>Frase exata de balcão:</strong> <em>“Preciso do comprovante
+impresso ou número do protocolo de inserção na regulação do SUS com a
+data de hoje para acompanhar o prazo de atendimento.”</em></li>
+<li><strong>Prazo esperado:</strong> Varia conforme município/gravidade
+clínica; o protocolo comprova a data exata do pedido.</li>
+<li><strong>Se negarem ou ficar parado:</strong> Ouvidoria do SUS
+(<code>136</code>) + Defensoria Pública Estadual + Ministério
+Público.</li>
+<li><strong>Checklist final:</strong>
+<ul class="task-list">
+<li><label><input type="checkbox" />Número do protocolo de regulação do
+SUS anotado</label></li>
+</ul></li>
+<li><strong>Próximo passo:</strong> 👉 Avançar para a <strong>Etapa 4 —
+Benefício (INSS / BPC-LOAS)</strong>.</li>
+</ol>
+</div>
+      <div class="etapa-panel__bottom">
+        <button type="button" class="ds-btn ds-btn--secondary" onclick="selectStep(2)">← Etapa Anterior</button>
+        <button type="button" class="ds-btn ds-btn--primary" onclick="selectStep(4)">Ir para Próxima Etapa →</button>
+      </div>
+    </section>
+    
+    <section class="etapa-panel " id="step-4" data-step-title="Etapa 4: Benefício: BPC/LOAS no INSS">
+      <div class="etapa-panel__top">
+        <div>
+          <span class="ds-pill">Etapa 4 de 7</span>
+          <h2>Benefício: BPC/LOAS no INSS</h2>
+        </div>
+        <div class="etapa-panel__actions">
+          <a class="ds-btn ds-btn--secondary" href="./pdfs/05_ETAPA_4_BPC_LOAS.pdf" target="_blank" rel="noopener" download>Baixar PDF para Imprimir</a>
+          <button type="button" class="ds-btn ds-btn--primary check-btn" data-check-idx="4" onclick="toggleDone(4)">Marcar Etapa Concluída</button>
+        </div>
+      </div>
+      <div class="etapa-body"><h1 id="etapa-4-benefício-inss-bpc-loas-1-salário-mínimo-por-mês">ETAPA
+4 — BENEFÍCIO (INSS / BPC-LOAS): 1 SALÁRIO MÍNIMO POR MÊS</h1>
+<p><strong>Você está aqui:</strong>
+<code>Etapa 0 → Etapa 1 → Etapa 2 → Etapa 3 → [ ● Etapa 4 ] → Etapa 5 → Etapa 6</code><br />
+<strong>Objetivo desta etapa:</strong> Montar o pedido de BPC/LOAS com a
+documentação completa e saber usar o abatimento legal de gastos
+contínuos para não perder o benefício por cálculo errado de renda.</p>
+<hr />
+<h2 id="direito-4.1-bpcloas-para-pessoa-autista">DIREITO 4.1 — BPC/LOAS
+PARA PESSOA AUTISTA</h2>
+<ol type="1">
+<li><strong>O que é:</strong> Benefício assistencial de <strong>1
+salário mínimo por mês</strong> pago pelo INSS (não exige ter
+contribuído para a Previdência; não paga 13º nem deixa pensão por
+morte).</li>
+<li><strong>Quem tem direito:</strong> Pessoa com deficiência (autismo é
+PCD por lei federal) de qualquer idade, com impedimentos de longo prazo
+que gerem barreiras, cuja <strong>renda familiar por pessoa</strong>
+atenda ao critério legal (regra geral: até 1/4 do salário mínimo por
+pessoa, podendo chegar a 1/2 salário mínimo ou mais na Justiça/análise
+social conforme despesas comprovadas).</li>
+<li><strong>Lei com número:</strong>
+<ul>
+<li><strong>Constituição Federal (art. 203, inciso V)</strong></li>
+<li><strong>Lei 8.742/1993 — LOAS (art. 20 e art. 20-B)</strong></li>
+<li><strong>Tema 185 da TNU / jurisprudência consolidada do STF e
+STJ</strong> (permite abater gastos contínuos com saúde, medicamentos,
+terapias, alimentação especial e fraldas não fornecidos pelo SUS)</li>
+</ul></li>
+<li><strong>Documentos necessários:</strong>
+<ul>
+<li><strong>CadÚnico atualizado</strong> (nos últimos 24 meses, no CRAS
+da sua cidade — obrigatório!)</li>
+<li>CPF de todos os moradores da mesma casa</li>
+<li>Laudo médico completo (CID, limitações e barreiras no dia a
+dia)</li>
+<li>Relatórios de fonoaudiólogo, terapeuta ocupacional, psicólogo e
+escola (se houver)</li>
+<li><strong>Pasta de notas fiscais e recibos</strong> de remédios,
+fraldas, terapias e transporte para tratamento não fornecidos pelo SUS
+(para comprovar comprometimento da renda!)</li>
+</ul></li>
+<li><strong>Onde protocolar:</strong> Aplicativo ou site <strong>Meu
+INSS</strong> (<code>gov.br/meuinss</code>) ou telefone
+<strong><code>135</code></strong>.</li>
+<li><strong>Passo a passo numerado:</strong>
+<ol type="1">
+<li>Primeiro, vá ao <strong>CRAS</strong> e garanta que o
+<strong>CadÚnico</strong> está atualizado com todos os moradores da
+casa.</li>
+<li>Junte os laudos + recibos de gastos contínuos de saúde dos últimos
+meses.</li>
+<li>Entre no <strong>Meu INSS</strong> → <code>"Novo Pedido"</code> →
+<code>"Benefício Assistencial à Pessoa com Deficiência (BPC)"</code> e
+anexe tudo legível em PDF.</li>
+<li>Compareça às duas etapas marcadas pelo INSS: <strong>Avaliação
+Social</strong> e <strong>Perícia Médica</strong> (leve a pasta física
+organizada com os originais!).</li>
+</ol></li>
+<li><strong>Frase exata na perícia / avaliação social:</strong> <em>“Os
+gastos contínuos com terapias, medicações e cuidados não fornecidos pelo
+SUS comprometem a renda da casa, e as barreiras diárias do autismo
+exigem apoio constante — está tudo documentado nesta pasta.”</em></li>
+<li><strong>Prazo esperado:</strong> Média de 45 a 90 dias após as
+avaliações (o pagamento retroage à data do pedido — DER — se
+concedido!).</li>
+<li><strong>Se negarem na via administrativa:</strong>
+<ul>
+<li>Não desanime: grande parte dos indeferimentos acontece por avaliação
+genérica ou falta de abatimento de gastos no cálculo automático.</li>
+<li>Você tem 30 dias para recurso administrativo no próprio Meu INSS
+<strong>ou</strong> pode levar a carta de indeferimento + toda a pasta
+direto à <strong>Defensoria Pública da União (DPU)</strong> gratuita ou
+aos <strong>Juizados Especiais Federais (JEF)</strong> (ou advogado
+previdenciário) para pedir revisão judicial com perícia especializada e
+abatimento das despesas.</li>
+</ul></li>
+<li><strong>Checklist final:</strong>
+<ul class="task-list">
+<li><label><input type="checkbox" />CadÚnico atualizado no
+CRAS</label></li>
+<li><label><input type="checkbox" />Pasta de notas fiscais de gastos não
+cobertos pelo SUS reunida</label></li>
+<li><label><input type="checkbox" />Pedido protocolado no Meu INSS (DER
+anotada)</label></li>
+</ul></li>
+<li><strong>Próximo passo:</strong> 👉 Avançar para a <strong>Etapa 5 —
+Dinheiro &amp; Patrimônio (Carro PCD, FGTS, IR e Tarifa
+Social)</strong>.</li>
+</ol>
+</div>
+      <div class="etapa-panel__bottom">
+        <button type="button" class="ds-btn ds-btn--secondary" onclick="selectStep(3)">← Etapa Anterior</button>
+        <button type="button" class="ds-btn ds-btn--primary" onclick="selectStep(5)">Ir para Próxima Etapa →</button>
+      </div>
+    </section>
+    
+    <section class="etapa-panel " id="step-5" data-step-title="Etapa 5: Dinheiro: Carro PCD, FGTS, IR e Energia">
+      <div class="etapa-panel__top">
+        <div>
+          <span class="ds-pill">Etapa 5 de 7</span>
+          <h2>Dinheiro: Carro PCD, FGTS, IR e Energia</h2>
+        </div>
+        <div class="etapa-panel__actions">
+          <a class="ds-btn ds-btn--secondary" href="./pdfs/06_ETAPA_5_DINHEIRO_PATRIMONIO.pdf" target="_blank" rel="noopener" download>Baixar PDF para Imprimir</a>
+          <button type="button" class="ds-btn ds-btn--primary check-btn" data-check-idx="5" onclick="toggleDone(5)">Marcar Etapa Concluída</button>
+        </div>
+      </div>
+      <div class="etapa-body"><h1
+id="etapa-5-dinheiro-e-patrimônio-carro-pcd-fgts-ir-e-tarifa-social">ETAPA
+5 — DINHEIRO E PATRIMÔNIO: CARRO PCD, FGTS, IR E TARIFA SOCIAL</h1>
+<p><strong>Você está aqui:</strong>
+<code>Etapa 0 → Etapa 1 → Etapa 2 → Etapa 3 → Etapa 4 → [ ● Etapa 5 ] → Etapa 6</code><br />
+<strong>Objetivo desta etapa:</strong> Evitar dinheiro parado e evitar
+golpes/mitos da internet, sabendo exatamente o que é federal, o que muda
+por estado e qual o caminho honesto para cada benefício.</p>
+<hr />
+<h2
+id="direito-5.1-compra-de-carro-zero-com-isenção-ipi-icms-e-ipva">DIREITO
+5.1 — COMPRA DE CARRO ZERO COM ISENÇÃO (IPI, ICMS E IPVA)</h2>
+<ol type="1">
+<li><strong>O que é:</strong> Redução de impostos na compra de veículo
+novo para pessoa com TEA (condutora ou não condutora, representada pelos
+pais/responsáveis).</li>
+<li><strong>Quem tem direito:</strong> Pessoa com deficiência / TEA que
+preencha os requisitos médicos e fiscais vigentes.</li>
+<li><strong>Lei com número:</strong>
+<ul>
+<li><strong>IPI (Federal):</strong> <strong>Lei 8.989/1995</strong>
+(vigência atual prevista até <strong>31/12/2026</strong>, teto atual de
+<strong>R$ 200.000,00</strong> para o veículo).</li>
+<li><strong>ICMS e IPVA (Estaduais):</strong> <strong>Convênio ICMS
+38/2012</strong> + legislação de cada Estado <em>(tetos, exigência de
+laudo específico do Detran/IMESC e limites variam conforme o seu
+Estado!)</em>.</li>
+</ul></li>
+<li><strong>Documentos necessários:</strong> Laudo médico padrão da
+Receita Federal (para IPI) e do órgão estadual (para ICMS/IPVA) +
+documentos pessoais + comprovante de residência + CNH dos condutores
+autorizados (até 3 condutores quando o autista não dirige).</li>
+<li><strong>Onde protocolar:</strong>
+<ul>
+<li><strong>IPI:</strong> Sistema <strong>SISEN</strong> da Receita
+Federal (<code>gov.br/receitafederal</code>) — 100% digital e
+gratuito!</li>
+<li><strong>ICMS / IPVA:</strong> Portal da <strong>Secretaria da
+Fazenda (SEFAZ)</strong> do seu Estado.</li>
+</ul></li>
+<li><strong>Passo a passo numerado:</strong>
+<ol type="1">
+<li>Consulte no site da SEFAZ do seu Estado qual é o <strong>teto atual
+de ICMS e IPVA</strong> e qual médico/clínica credenciada assina o laudo
+estadual.</li>
+<li>Peça primeiro a isenção de <strong>IPI pelo SISEN</strong> (você
+mesmo faz com <code>gov.br</code> sem pagar despachante!).</li>
+<li>Com o IPI aprovado, solicite o <strong>ICMS</strong> na SEFAZ
+estadual antes de faturar o carro na concessionária, e depois o
+<strong>IPVA</strong>.</li>
+</ol></li>
+<li><strong>Frase exata na concessionária / balcão:</strong> <em>“Já
+estou solicitando a isenção de IPI direto pelo sistema SISEN da Receita
+Federal e vou conferir o faturamento conjunto com a isenção de ICMS da
+SEFAZ do meu estado.”</em></li>
+<li><strong>Prazo esperado:</strong> IPI no SISEN costuma sair em poucos
+dias; ICMS estadual leva em média 15 a 45 dias conforme a SEFAZ.</li>
+<li><strong>Se negarem ou pedirem exigência:</strong> Verifique no
+próprio portal o motivo da pendência (em geral, falta de
+assinatura/campo no formulário médico) e reenvie.</li>
+<li><strong>Checklist final:</strong>
+<ul class="task-list">
+<li><label><input type="checkbox" />Verifiquei as regras e tetos de
+ICMS/IPVA do meu Estado na SEFAZ</label></li>
+<li><label><input type="checkbox" />Protocolei o IPI direto no
+SISEN</label></li>
+</ul></li>
+<li><strong>Próximo passo:</strong> 👉 Conferir o <strong>FGTS</strong>
+e o <strong>Imposto de Renda</strong> abaixo.</li>
+</ol>
+<hr />
+<h2
+id="direito-5.2-saque-do-fgts-deduções-no-ir-e-tarifa-social">DIREITO
+5.2 — SAQUE DO FGTS, DEDUÇÕES NO IR E TARIFA SOCIAL</h2>
+<ol type="1">
+<li><strong>O que é:</strong>
+<ul>
+<li><strong>FGTS:</strong> possibilidade de sacar o saldo para custear
+necessidades ligadas ao tratamento do TEA.</li>
+<li><strong>Imposto de Renda (IRPF):</strong> dedução integral de
+despesas médicas e terapias comprovadas (sem teto!) do titular ou
+dependente com TEA.</li>
+<li><strong>Tarifa Social:</strong> desconto na conta de energia
+elétrica (e água, conforme município/estado) para famílias inscritas no
+CadÚnico ou que recebem BPC.</li>
+</ul></li>
+<li><strong>Quem tem direito:</strong> Trabalhadores com saldo no FGTS
+(para si ou dependente com TEA); contribuintes no IRPF modelo completo;
+famílias no CadÚnico/BPC para Tarifa Social.</li>
+<li><strong>Lei com número:</strong>
+<ul>
+<li><strong>FGTS:</strong> <strong>Circular CAIXA nº 1.016/2023</strong>
+(permite saque administrativo direto na Caixa para <strong>TEA Nível 3 /
+grave</strong>). <em>Transparência honesta:</em> para <strong>TEA Nível
+1 e Nível 2</strong>, a Caixa costuma negar na agência, sendo o caminho
+via <strong>Juizado Especial Federal (JEF)</strong> ou
+<strong>Defensoria Pública da União (DPU)</strong>.</li>
+<li><strong>IRPF:</strong> <strong>Lei 9.250/1995</strong> (art. 8º, II,
+“a” — dedução integral de despesas médicas e terapias com recibo/nota
+fiscal; atenção: isenção de IR sobre aposentadoria aplica-se a doenças
+específicas do rol da Lei 7.713/88, não confundir dedução com
+isenção!).</li>
+<li><strong>Tarifa Social de Energia:</strong> <strong>Lei
+12.212/2010</strong> (automática ao cruzar CPF/NIS do CadÚnico ou BPC
+com a distribuidora).</li>
+</ul></li>
+<li><strong>Documentos necessários:</strong> Laudo médico +
+certidão/comprovante de dependência + recibos/notas fiscais (IR) +
+número do NIS/BPC (Tarifa Social).</li>
+<li><strong>Onde protocolar:</strong> App <strong>FGTS</strong> ou
+agência da Caixa (para Nível 3) / DPU ou JEF (para Níveis 1 e 2);
+Declaração do IRPF; Concessionária de energia/água com NIS/BPC.</li>
+<li><strong>Passo a passo numerado:</strong>
+<ol type="1">
+<li>Guarde todos os recibos de terapias e médicos com CPF do
+profissional para lançar no IRPF completo.</li>
+<li>Confira na conta de luz se a <strong>Tarifa Social</strong> já está
+aplicada; se não estiver, apresente o NIS/BPC na distribuidora.</li>
+<li>Para FGTS: se Nível 3, protocole na Caixa pela Circular 1.016/23; se
+Nível 1 ou 2, leve a negativa da Caixa + laudo + orçamento à
+DPU/JEF.</li>
+</ol></li>
+<li><strong>Frase exata:</strong> <em>“Para FGTS em TEA Nível 3 o pedido
+segue a Circular CAIXA 1.016 de 2023; se for Nível 1 ou 2, preciso da
+negativa formal para ingressar no Juizado Especial Federal.”</em></li>
+<li><strong>Prazo esperado:</strong> Tarifa Social em até 1 ciclo de
+fatura; FGTS administrativo em ~5 a 15 dias úteis após aprovação.</li>
+<li><strong>Se negarem:</strong> Ouvidoria da Caixa / ANEEL (energia) /
+DPU ou JEF (FGTS Níveis 1 e 2).</li>
+<li><strong>Checklist final:</strong>
+<ul class="task-list">
+<li><label><input type="checkbox" />Despesas médicas organizadas para o
+IRPF</label></li>
+<li><label><input type="checkbox" />Tarifa Social conferida na conta de
+luz/água</label></li>
+</ul></li>
+<li><strong>Próximo passo:</strong> 👉 Avançar para a <strong>Etapa 6 —
+Vida Integrada (Passe Livre, Prioridade e Trabalho)</strong>.</li>
+</ol>
+</div>
+      <div class="etapa-panel__bottom">
+        <button type="button" class="ds-btn ds-btn--secondary" onclick="selectStep(4)">← Etapa Anterior</button>
+        <button type="button" class="ds-btn ds-btn--primary" onclick="selectStep(6)">Ir para Próxima Etapa →</button>
+      </div>
+    </section>
+    
+    <section class="etapa-panel " id="step-6" data-step-title="Etapa 6: Vida Integrada: Passe Livre e Trabalho">
+      <div class="etapa-panel__top">
+        <div>
+          <span class="ds-pill">Etapa 6 de 7</span>
+          <h2>Vida Integrada: Passe Livre e Trabalho</h2>
+        </div>
+        <div class="etapa-panel__actions">
+          <a class="ds-btn ds-btn--secondary" href="./pdfs/07_ETAPA_6_VIDA_INTEGRADA.pdf" target="_blank" rel="noopener" download>Baixar PDF para Imprimir</a>
+          <button type="button" class="ds-btn ds-btn--primary check-btn" data-check-idx="6" onclick="toggleDone(6)">Marcar Etapa Concluída</button>
+        </div>
+      </div>
+      <div class="etapa-body"><h1
+id="etapa-6-vida-integrada-passe-livre-prioridade-trabalho-e-cidadania">ETAPA
+6 — VIDA INTEGRADA: PASSE LIVRE, PRIORIDADE, TRABALHO E CIDADANIA</h1>
+<p><strong>Você está aqui:</strong>
+<code>Etapa 0 → Etapa 1 → Etapa 2 → Etapa 3 → Etapa 4 → Etapa 5 → [ ● Etapa 6 ]</code><br />
+<strong>Objetivo desta etapa:</strong> Integrar mobilidade, respeito nas
+filas, proteção no trabalho e concursos em qualquer cidade do
+Brasil.</p>
+<hr />
+<h2
+id="direito-6.1-passe-livre-interestadual-e-municipal-e-prioridade">DIREITO
+6.1 — PASSE LIVRE (INTERESTADUAL E MUNICIPAL) E PRIORIDADE</h2>
+<ol type="1">
+<li><strong>O que é:</strong> Gratuidade no transporte coletivo
+interestadual (e urbano/intermunicipal conforme regra
+estadual/municipal) + atendimento prioritário imediato em filas, bancos,
+mercados, hospitais e órgãos públicos.</li>
+<li><strong>Quem tem direito:</strong>
+<ul>
+<li><strong>Passe Livre Interestadual (Governo Federal):</strong> Pessoa
+com deficiência (TEA) com renda familiar mensal per capita de até
+<strong>1 salário mínimo</strong>.</li>
+<li><strong>Atendimento Prioritário:</strong> Toda pessoa com TEA (com
+ou sem renda baixa), mediante apresentação da CIPTEA, laudo ou cordão
+identificador.</li>
+</ul></li>
+<li><strong>Lei com número:</strong>
+<ul>
+<li><strong>Passe Livre Interestadual:</strong> <strong>Lei
+8.899/1994</strong> e <strong>Decreto 3.691/2000</strong>.</li>
+<li><strong>Atendimento Prioritário:</strong> <strong>Lei
+10.048/2000</strong> + <strong>Lei 12.764/2012</strong> + <strong>Lei
+13.977/2020</strong> (CIPTEA) + <strong>Lei 14.624/2023</strong> (Cordão
+de Girassol).</li>
+</ul></li>
+<li><strong>Documentos necessários:</strong> Laudo médico padrão do
+Passe Livre + CPF/RG + Comprovante de renda/CadÚnico + Foto 3x4.</li>
+<li><strong>Onde protocolar:</strong>
+<ul>
+<li><strong>Interestadual:</strong> Portal <strong>Gov.br — Passe Livre
+(Ministério dos Transportes)</strong> (100% online).</li>
+<li><strong>Municipal/Intermunicipal:</strong> Secretaria de Transportes
+ou concessionária local da sua cidade/região metropolitana.</li>
+</ul></li>
+<li><strong>Passo a passo numerado:</strong>
+<ol type="1">
+<li>Baixe o formulário médico padrão do Passe Livre no
+<code>gov.br</code> e peça ao médico para preencher.</li>
+<li>Envie pelo portal <code>gov.br</code> com os documentos de
+renda/CadÚnico.</li>
+<li>Consulte também na prefeitura/estado o cartão de gratuidade urbana
+(muitos estados dão isenção para o autista + acompanhante!).</li>
+</ol></li>
+<li><strong>Frase exata de balcão:</strong> <em>“A Lei Federal
+10.048/2000 e a Lei 12.764/2012 garantem atendimento prioritário
+imediato à pessoa com TEA. Aqui está a CIPTEA / laudo.”</em></li>
+<li><strong>Prazo esperado:</strong> Passe Livre Federal analisa em
+média em 30 a 60 dias e libera a carteirinha digital no app/site.</li>
+<li><strong>Se negarem prioridade ou embarque:</strong> Chame a
+gerência, registre BO ou denúncia na <strong>ANTT
+(<code>166</code>)</strong> (ônibus interestadual), Procon ou Ministério
+Público.</li>
+<li><strong>Checklist final:</strong>
+<ul class="task-list">
+<li><label><input type="checkbox" />Passe Livre Federal e/ou municipal
+solicitado</label></li>
+<li><label><input type="checkbox" />Cartão/CIPTEA pronto para uso em
+filas e embarques</label></li>
+</ul></li>
+</ol>
+<hr />
+<h2 id="direito-6.2-trabalho-concursos-e-redução-de-jornada">DIREITO 6.2
+— TRABALHO, CONCURSOS E REDUÇÃO DE JORNADA</h2>
+<ol type="1">
+<li><strong>O que é:</strong> Direito a adaptações razoáveis no
+trabalho, reserva de vagas (cotas PCD) em empresas com 100+ empregados e
+em concursos públicos, proteção contra dispensa discriminatória e
+<strong>redução de jornada para servidores públicos</strong> que são
+autistas ou têm dependente autista, sem redução de salário.</li>
+<li><strong>Quem tem direito:</strong> Autistas adultos no mercado de
+trabalho/concursos e pais/responsáveis servidores públicos (estatutários
+federais, e muitos estados/municípios por analogia aplicada pelo
+STF!).</li>
+<li><strong>Lei com número:</strong>
+<ul>
+<li><strong>Lei 13.146/2015 — LBI (art. 34 a 38)</strong> — igualdade de
+oportunidades, adaptação razoável e vedação à discriminação.</li>
+<li><strong>Lei 8.213/1991 (art. 93)</strong> — cotas PCD em empresas
+privadas (100+ empregados).</li>
+<li><strong>Lei 8.112/1990 (art. 98, §§ 2º e 3º)</strong> + <strong>Tema
+1097 do STF</strong> — horário especial / redução de jornada sem
+diminuição de vencimentos e sem exigência de compensação para servidor
+público com deficiência ou dependente com deficiência (aplicável a
+estados e municípios por decisão do STF!).</li>
+</ul></li>
+<li><strong>Documentos necessários:</strong> Laudo médico detalhando a
+necessidade de adaptação razoável ou cuidado contínuo + comprovante de
+vínculo/dependência + cronograma das terapias do filho (no caso de
+redução de jornada).</li>
+<li><strong>Onde protocolar:</strong> Setor de RH / Medicina do Trabalho
+da empresa (por escrito/e-mail) ou Protocolo de RH do órgão público; no
+caso de concursos, anexar laudo no prazo exato do edital para vaga PCD e
+atendimento especial.</li>
+<li><strong>Passo a passo numerado:</strong>
+<ol type="1">
+<li>Formalize o pedido de adaptação razoável (ex.: fone abafador,
+comunicação escrita clara, previsibilidade de rotina, sala mais
+silenciosa) ou de redução de jornada <strong>sempre por
+escrito</strong>.</li>
+<li>Se for servidor público estadual/municipal cujo estatuto não prevê a
+redução, cite expressamente o <strong>Tema 1097 do STF</strong> e o
+<strong>art. 98, § 3º, da Lei 8.112/1990</strong>.</li>
+</ol></li>
+<li><strong>Frase exata no RH:</strong> <em>“Estou protocolando este
+pedido formal de adaptação razoável com base na Lei Brasileira de
+Inclusão (Lei 13.146/2015) / Tema 1097 do STF, e preciso do número de
+protocolo de recebimento.”</em></li>
+<li><strong>Prazo esperado:</strong> 10 a 30 dias para análise
+administrativa no RH/órgão.</li>
+<li><strong>Se negarem ou retaliarem:</strong> Sindicato da categoria,
+<strong>Ministério Público do Trabalho (MPT)</strong> ou
+<strong>Defensoria Pública / advogado
+trabalhista/administrativo</strong>.</li>
+<li><strong>Checklist final:</strong>
+<ul class="task-list">
+<li><label><input type="checkbox" />Direitos integrados mapeados:
+Documentos + Escola + Saúde + BPC + Patrimônio +
+Mobilidade/Trabalho</label></li>
+</ul></li>
+<li><strong>Próximo passo:</strong> 👉 Sempre que encontrar qualquer
+“não” de boca no caminho, abra a <strong>Etapa Permanente — Manual de
+Balcão + Assistente de IA</strong>.</li>
+</ol>
+</div>
+      <div class="etapa-panel__bottom">
+        <button type="button" class="ds-btn ds-btn--secondary" onclick="selectStep(5)">← Etapa Anterior</button>
+        <button type="button" class="ds-btn ds-btn--primary" onclick="selectStep(7)">Ir para Próxima Etapa →</button>
+      </div>
+    </section>
+    
+    <section class="etapa-panel " id="step-7" data-step-title="Balcão &amp; IA: Etapa Permanente: Modelos e Assistente">
+      <div class="etapa-panel__top">
+        <div>
+          <span class="ds-pill">Balcão &amp; IA de 7</span>
+          <h2>Etapa Permanente: Modelos e Assistente</h2>
+        </div>
+        <div class="etapa-panel__actions">
+          <a class="ds-btn ds-btn--secondary" href="./pdfs/08_ETAPA_PERMANENTE_BALCAO_E_IA.pdf" target="_blank" rel="noopener" download>Baixar PDF para Imprimir</a>
+          <button type="button" class="ds-btn ds-btn--primary check-btn" data-check-idx="7" onclick="toggleDone(7)">Marcar Etapa Concluída</button>
+        </div>
+      </div>
+      <div class="etapa-body"><h1 id="etapa-permanente-manual-de-balcão-assistente-de-ia">ETAPA
+PERMANENTE — MANUAL DE BALCÃO + ASSISTENTE DE IA</h1>
+<p><strong>Uso contínuo:</strong> Abra esta página sempre que alguém
+tentar te vencer pelo cansaço com um <strong>“não” só de
+boca</strong>.</p>
+<hr />
+<h2 id="as-3-regras-de-ouro-do-balcão">AS 3 REGRAS DE OURO DO
+BALCÃO</h2>
+<ol type="1">
+<li><strong>Nunca aceite “não” no ar:</strong> se não está escrito,
+assinado, carimbado ou com número de protocolo, a recusa não existe como
+prova.</li>
+<li><strong>Se recusarem assinar na hora:</strong> não brigue. Envie o
+pedido por <strong>e-mail oficial</strong> ou <strong>Carta com Aviso de
+Recebimento (AR)</strong> no mesmo dia, citando o nome de quem atendeu,
+data e horário.</li>
+<li><strong>Escale pelo canal certo:</strong>
+<ul>
+<li><strong>Escola:</strong> Diretoria/Secretaria de Educação · Conselho
+Tutelar · Procon (particular) · Ministério Público Estadual</li>
+<li><strong>Plano de Saúde:</strong> Ouvidoria da operadora ·
+<strong>NIP na ANS</strong> (<code>gov.br/ans</code> ou
+<code>0800 701 9656</code>) · Procon</li>
+<li><strong>SUS:</strong> Ouvidoria Municipal · <strong>Disque Saúde
+136</strong> · Defensoria Pública · MP</li>
+<li><strong>INSS / BPC / FGTS:</strong> Meu INSS (<code>135</code>) ·
+<strong>Defensoria Pública da União (DPU)</strong> · Juizado Especial
+Federal (JEF)</li>
+<li><strong>Transporte:</strong> Ouvidoria local · <strong>ANTT
+(<code>166</code>)</strong> · Procon</li>
+</ul></li>
+</ol>
+<hr />
+<h2
+id="modelo-coringa-de-1º-pedido-registro-de-recusa-copiar-e-preencher">MODELO
+CORINGA DE 1º PEDIDO / REGISTRO DE RECUSA (COPIAR E PREENCHER)</h2>
+<blockquote>
+<p><strong>ASSUNTO:</strong> Solicitação Formal / Registro de
+Atendimento — Pessoa com TEA (Lei 12.764/2012)</p>
+<p>Eu, <strong>[SEU NOME COMPLETO]</strong>, CPF <strong>[SEU
+CPF]</strong>, responsável legal por <strong>[NOME DO AUTISTA]</strong>
+(ou em nome próprio), pessoa com Transtorno do Espectro Autista —
+legalmente equiparada a Pessoa com Deficiência pela <strong>Lei Federal
+nº 12.764/2012 (art. 1º, § 2º)</strong> e protegida pela <strong>Lei nº
+13.146/2015 (LBI)</strong> — venho requerer formalmente:
+<strong>[DESCREVER O PEDIDO: ex. disponibilização de profissional de
+apoio escolar / cobertura de terapias prescritas sem limite arbitrário
+conforme RN ANS 539/2022]</strong>.</p>
+<p>Seguem em anexo os documentos comprobatórios (laudo médico /
+pedido).</p>
+<p>Caso este pedido não seja atendido integralmente, requeiro a
+<strong>resposta formal por escrito, fundamentada e com número de
+protocolo</strong>, no prazo legal aplicável, para fins de ciência e
+eventual encaminhamento aos órgãos de fiscalização competentes.</p>
+<p><strong>[CIDADE/UF]</strong>, <strong>[DATA]</strong>.<br />
+Assinatura / E-mail / Telefone.</p>
+</blockquote>
+<hr />
+<h2
+id="assistente-de-ia-defensor-dos-autistas-24h-no-celular">ASSISTENTE DE
+IA “DEFENSOR DOS AUTISTAS” (24h NO CELULAR)</h2>
+<p>Você não precisa saber nada de tecnologia: 1. Acesse a
+<strong>Página-Manual do Assistente</strong> dentro da Área de Membros.
+2. Clique no botão grande <strong>“Copiar Texto do Assistente”</strong>.
+3. Cole no seu <strong>ChatGPT</strong>, <strong>Gemini</strong> ou
+<strong>Claude</strong>. 4. Pergunte em linguagem normal: <em>“A escola
+do meu filho disse que não tem mediador e pediu pra eu pagar. O que eu
+falo e onde protocolo?”</em> — e ele responde na hora com base nas leis
+do curso!</p>
+<p><em>(Aviso ético transparente: este manual e o Assistente de IA têm
+caráter educacional e prático para orientar seus pedidos administrativos
+e formar provas documentais; eles não substituem acompanhamento de
+advogado caso seja necessário ingressar com ação judicial.)</em></p>
+</div>
+      <div class="etapa-panel__bottom">
+        <button type="button" class="ds-btn ds-btn--secondary" onclick="selectStep(6)">← Etapa Anterior</button>
+        <a class="ds-btn ds-btn--primary" href="../agente/">Abrir Página do Assistente de IA →</a>
+      </div>
+    </section>
+    
+    </div>
+  </main>
+
+  <footer class="ds-footer">
+    <div class="ds-container ds-topbar__inner">
+      <span>DIREITO DOS AUTISTAS · Anderson Rodrigo Barboza — Material educacional informativo.</span>
+      <a href="../">Página principal</a>
+    </div>
+  </footer>
+
+  <script src="../assets/cpf-gate.js"></script>
+  <script>
+    let currentCPF = '';
+    const TOTAL = 8;
+    function storageKey(suffix) { return `da_${currentCPF || 'anon'}_${suffix}`; }
+    function getDoneSet() {
+      try { return new Set(JSON.parse(localStorage.getItem(storageKey('done')) || '[]')); }
+      catch { return new Set(); }
+    }
+    function saveDoneSet(set) {
+      localStorage.setItem(storageKey('done'), JSON.stringify([...set]));
+      renderProgress();
+    }
+    function toggleDone(idx) {
+      const s = getDoneSet();
+      if (s.has(idx)) s.delete(idx); else s.add(idx);
+      saveDoneSet(s);
+    }
+    function selectStep(idx) {
+      localStorage.setItem(storageKey('step'), String(idx));
+      document.querySelectorAll('.etapa-tab').forEach((b, i) => b.classList.toggle('is-active', i === idx));
+      document.querySelectorAll('.etapa-panel').forEach((p, i) => p.classList.toggle('is-active', i === idx));
+      const activePanel = document.getElementById(`step-${idx}`);
+      const label = activePanel?.getAttribute('data-step-title') || '';
+      const w = document.getElementById('where-am-i');
+      if (w && label) w.textContent = label;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    function renderProgress() {
+      const done = getDoneSet();
+      const pct = Math.round((done.size / TOTAL) * 100);
+      const fill = document.getElementById('progress-fill');
+      const lbl = document.getElementById('progress-label');
+      if (fill) fill.style.width = pct + '%';
+      if (lbl) lbl.textContent = `${done.size} de ${TOTAL} etapas concluídas (${pct}%)`;
+      document.querySelectorAll('.etapa-tab').forEach((b, i) => b.classList.toggle('is-done', done.has(i)));
+      document.querySelectorAll('.check-btn').forEach((btn) => {
+        const i = Number(btn.getAttribute('data-check-idx'));
+        btn.textContent = done.has(i) ? '✓ Etapa Concluída (clique para desmarcar)' : 'Marcar Etapa Concluída';
+      });
+    }
+    DireitoAutistasCPF.initGate({
+      onUnlock: function (cpf) {
+        currentCPF = cpf;
+        const savedStep = Number(localStorage.getItem(storageKey('step')) || '0');
+        selectStep(isNaN(savedStep) ? 0 : Math.min(Math.max(savedStep, 0), TOTAL - 1));
+        renderProgress();
+      }
+    });
+  </script>
+</body>
+</html>

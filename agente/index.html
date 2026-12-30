@@ -1,372 +1,137 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Instalar o Agente Defensor dos Autistas — Passo a Passo</title>
-  <style>
-    :root {
-      --bg: #FAF8F5;
-      --surface: #FFFFFF;
-      --navy: #0F2942;
-      --ink: #1E293B;
-      --muted: #475569;
-      --green: #15803D;
-      --accent: #B45309;
-      --border: #E2DDD4;
-      --radius: 14px;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--ink);
-      line-height: 1.6;
-    }
-    .wrap { max-width: 820px; margin: 0 auto; padding: 28px 18px 64px; }
-    .header {
-      background: var(--navy);
-      color: #FFFFFF;
-      padding: 28px 22px;
-      border-radius: var(--radius);
-      margin-bottom: 24px;
-    }
-    .header h1 { margin: 0 0 10px; font-size: clamp(1.5rem, 4vw, 2.1rem); line-height: 1.2; }
-    .header p { margin: 0; color: #E2E8F0; font-size: 1.05rem; }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 22px;
-      margin-bottom: 20px;
-    }
-    h2 { color: var(--navy); margin-top: 0; font-size: 1.3rem; }
-    .tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
-    .tab-btn {
-      flex: 1 1 140px;
-      padding: 14px 16px;
-      border: 2px solid var(--border);
-      background: var(--bg);
-      color: var(--navy);
-      font-weight: 700;
-      font-size: 1rem;
-      border-radius: 10px;
-      cursor: pointer;
-    }
-    .tab-btn.active {
-      background: var(--navy);
-      color: #FFFFFF;
-      border-color: var(--navy);
-    }
-    .tab-panel { display: none; }
-    .tab-panel.active { display: block; }
-    .copy-box {
-      background: #F8FAFC;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 14px;
-      margin-bottom: 14px;
-    }
-    .copy-label { font-weight: 700; color: var(--navy); margin-bottom: 6px; display: block; }
-    .copy-preview {
-      font-size: 0.95rem;
-      color: var(--ink);
-      background: #FFFFFF;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 10px 12px;
-      margin-bottom: 10px;
-      white-space: pre-wrap;
-      max-height: 180px;
-      overflow-y: auto;
-    }
-    .btn-copy {
-      display: block;
-      width: 100%;
-      background: var(--green);
-      color: #FFFFFF;
-      border: none;
-      border-radius: 10px;
-      padding: 16px 20px;
-      font-size: 1.05rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .btn-copy:active { transform: scale(0.99); }
-    .btn-copy.copied { background: var(--navy); }
-    .dl-list { display: flex; flex-direction: column; gap: 10px; }
-    .dl-link {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: #F1ECE3;
-      color: var(--navy);
-      text-decoration: none;
-      font-weight: 700;
-      padding: 14px 16px;
-      border-radius: 10px;
-    }
-    ol.steps { padding-left: 20px; margin: 0; }
-    ol.steps li { margin-bottom: 10px; }
-    .notice {
-      background: #FEF3C7;
-      border: 1px solid #F59E0B;
-      border-radius: 10px;
-      padding: 16px;
-      font-size: 0.95rem;
-      color: #78350F;
-    }
-  </style>
+  <title>Instalar Assistente de IA "Defensor dos Autistas" em 3 Minutos — DIREITO DOS AUTISTAS</title>
+  <meta name="description" content="Passo a passo simples de copiar e colar para instalar o seu Assistente de IA Defensor dos Autistas no ChatGPT, Gemini ou Claude.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/design-system.css">
 </head>
 <body>
-  <div class="wrap">
-    <div class="header">
-      <h1>Agente Defensor dos Autistas</h1>
-      <p>Você vai criar o seu Agente Defensor dentro da IA que você já usa. É só copiar e colar.</p>
+  <header class="ds-topbar">
+    <div class="ds-container ds-topbar__inner">
+      <a href="../" class="ds-brand">
+        <svg class="ds-brand__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3v18"/><path d="M5 7h14"/><path d="M5 7l-3 7h6l-3-7z"/><path d="M19 7l-3 7h6l-3-7z"/><path d="M8 21h8"/>
+        </svg>
+        <span>DIREITO DOS AUTISTAS</span>
+      </a>
+      <nav class="ds-nav" aria-label="Navegação principal">
+        <a href="../">Página Inicial</a>
+        <a href="../membros/">Manual Progressivo</a>
+        <a href="./" aria-current="page">Assistente de IA</a>
+      </nav>
     </div>
+  </header>
 
-    <div class="card">
-      <h2>1. Escolha a IA que você já usa</h2>
-      <div class="tabs">
-        <button class="tab-btn active" onclick="showTab('chatgpt', this)">ChatGPT</button>
-        <button class="tab-btn" onclick="showTab('gemini', this)">Gemini (Google)</button>
-        <button class="tab-btn" onclick="showTab('conversa', this)">Claude ou conversa comum</button>
-      </div>
-
-      <div id="tab-chatgpt" class="tab-panel active">
-        <ol class="steps">
-          <li>Abra o <strong>ChatGPT</strong> no celular ou computador e toque em <strong>Explorar GPTs</strong> &rarr; <strong>Criar</strong> (ou <strong>Configurar</strong>).</li>
-          <li>Copie e cole o <strong>Nome</strong> e a <strong>Descrição</strong> abaixo.</li>
-          <li>No campo <strong>Instruções</strong>, cole o <strong>Texto Mágico</strong> (botão verde abaixo).</li>
-          <li>Em <strong>Conhecimento</strong>, clique em <strong>Carregar arquivos</strong> e envie os 3 arquivos da Etapa 3.</li>
-          <li>Clique em <strong>Salvar / Criar</strong> (pode deixar em <em>Somente eu</em>).</li>
-        </ol>
-      </div>
-
-      <div id="tab-gemini" class="tab-panel">
-        <ol class="steps">
-          <li>Abra o <strong>Gemini</strong> (gemini.google.com) e clique em <strong>Gerenciador de Gems</strong> &rarr; <strong>Novo Gem</strong>.</li>
-          <li>Cole o <strong>Nome</strong> abaixo.</li>
-          <li>No campo <strong>Instruções</strong>, cole o <strong>Texto Mágico</strong>.</li>
-          <li>Se aparecer a opção de anexar arquivos no Gem, envie os 3 arquivos da Etapa 3.</li>
-          <li>Clique em <strong>Salvar</strong> e comece a conversar.</li>
-        </ol>
-      </div>
-
-      <div id="tab-conversa" class="tab-panel">
-        <ol class="steps">
-          <li>Se a sua IA não tiver opção de criar agente (ou se você usar o ChatGPT/Claude gratuito em uma conversa normal), abra uma <strong>Nova conversa</strong>.</li>
-          <li>Clique no botão de anexo (clipe) e envie os <strong>3 arquivos</strong> da Etapa 3 (se a IA permitir).</li>
-          <li>Cole o <strong>Texto Mágico</strong> abaixo e envie como sua primeira mensagem.</li>
-          <li>A IA vai responder ativando o Agente Defensor. A partir daí, mande a sua dúvida!</li>
-        </ol>
-      </div>
+  <main>
+    <div id="cpf-gate" style="max-width: 480px; margin: 3rem auto; background: #fff; border: 1px solid #dbe3ef; border-radius: 16px; padding: 2rem; box-shadow: 0 18px 40px rgba(15,34,61,0.08);">
+      <span class="ds-pill">Assistente de IA · Acesso do Aluno</span>
+      <h1 style="font-size: 1.55rem; margin: 0.65rem 0 0.4rem;">Digite seu CPF para liberar seu Assistente</h1>
+      <p style="color: var(--ink-secondary); font-size: 0.95rem;">Validação rápida de 11 dígitos no seu aparelho para liberar os botões de copiar e colar.</p>
+      <form id="cpf-form" novalidate>
+        <input id="cpf-input" type="tel" inputmode="numeric" autocomplete="off" placeholder="000.000.000-00" maxlength="14" required style="width: 100%; font-size: 1.2rem; padding: 0.85rem 1rem; border: 2px solid #cbd5e1; border-radius: 10px; margin: 0.75rem 0 0.5rem;">
+        <div id="cpf-error" role="alert" style="color: #b91c1c; font-size: 0.9rem; min-height: 1.3rem; font-weight: 600;"></div>
+        <button type="submit" class="ds-btn ds-btn--primary" style="width: 100%; justify-content: center;">LIBERAR ASSISTENTE AGORA</button>
+      </form>
+      <p style="font-size: 0.82rem; color: #475569; margin-top: 0.9rem; line-height: 1.45;"><strong>Privacidade:</strong> seu CPF é validado apenas no seu aparelho — não armazenamos nem enviamos seus dados para fora.</p>
     </div>
-
-    <div class="card">
-      <h2>2. Copie e cole estes 3 campos</h2>
-
-      <div class="copy-box">
-        <span class="copy-label">Nome do Agente</span>
-        <div class="copy-preview" id="txt-nome">Agente Defensor dos Autistas</div>
-        <button class="btn-copy" onclick="copyById('txt-nome', this)">COPIAR NOME</button>
+    <div id="portal-content" style="display: none;">
+    <section class="ds-section ds-section--navy">
+      <div class="ds-container--narrow">
+        <span class="ds-eyebrow ds-eyebrow--gold">Bônus 1 · Instalação sem saber tecnologia</span>
+        <h1 style="font-size: var(--text-2xl); margin-block-end: 1rem;">Instale o seu Assistente de IA "Defensor dos Autistas" em 3 minutos</h1>
+        <p style="font-size: var(--text-lg); max-inline-size: 62ch;">Você não precisa programar nada. Só precisa copiar os blocos abaixo, colar no seu ChatGPT, Gemini ou Claude e fazer o teste rápido no final.</p>
       </div>
+    </section>
 
-      <div class="copy-box">
-        <span class="copy-label">Descrição curta</span>
-        <div class="copy-preview" id="txt-desc">Orientador prático de Direito de Balcão para famílias autistas e pessoas com TEA.</div>
-        <button class="btn-copy" onclick="copyById('txt-desc', this)">COPIAR DESCRIÇÃO</button>
+    <section class="ds-section">
+      <div class="ds-container--narrow">
+        <div class="ds-grid ds-grid--2" style="align-items: center; margin-block-end: 2.5rem;">
+          <div>
+            <span class="ds-eyebrow">Como funciona na prática</span>
+            <h2 style="font-size: var(--text-xl); margin-block-end: 0.75rem;">Respostas prontas na palma da mão antes de entrar no balcão</h2>
+            <p style="color: var(--ink-secondary);">Sempre que a escola, o plano de saúde, o INSS ou a concessionária inventarem uma desculpa, você pergunta para o seu assistente particular — e ele te entrega a lei, a frase exata e o próximo passo em segundos.</p>
+          </div>
+          <div class="ds-media-frame">
+            <img src="../assets/arsenal-kit-aberto.jpg" alt="Material oficial Direito dos Autistas com caderno jurídico, cordão de quebra-cabeça, cordão de girassol e celular" width="1344" height="756" loading="eager" fetchpriority="high">
+          </div>
+        </div>
+
+        <div class="ds-grid" style="gap: 1.5rem;">
+          <article class="ds-copy-card">
+            <span class="ds-pill">Passo 1 de 4 · Nome do Assistente</span>
+            <h3 style="font-size: 1.3rem; margin-block: 0.75rem 0.4rem;">Dê um nome ao seu assistente</h3>
+            <p style="color: var(--ink-secondary); font-size: var(--text-sm);">Abra o ChatGPT (Explorar GPTs → Criar), o Gemini (Gems → Novo Gem) ou um Projeto no Claude e cole este nome:</p>
+            <div class="ds-code-preview" id="copy-name">Defensor dos Autistas — Direito dos Autistas</div>
+            <button type="button" class="ds-btn ds-btn--primary" onclick="copyBlock('copy-name', this)">Copiar Nome do Assistente</button>
+          </article>
+
+          <article class="ds-copy-card">
+            <span class="ds-pill">Passo 2 de 4 · Descrição</span>
+            <h3 style="font-size: 1.3rem; margin-block: 0.75rem 0.4rem;">Cole a descrição curta</h3>
+            <p style="color: var(--ink-secondary); font-size: var(--text-sm);">Se a plataforma pedir uma descrição, use esta:</p>
+            <div class="ds-code-preview" id="copy-desc">Assistente prático do curso Direito dos Autistas para famílias e pessoas autistas no Brasil. Traduz a lei em linguagem simples e entrega frases prontas, documentos e passos de protocolo para escola, plano de saúde, SUS, INSS (BPC/LOAS), isenção de impostos na compra de carro e FGTS.</div>
+            <button type="button" class="ds-btn ds-btn--primary" onclick="copyBlock('copy-desc', this)">Copiar Descrição</button>
+          </article>
+
+          <article class="ds-copy-card">
+            <span class="ds-pill">Passo 3 de 4 · Instruções do Assistente</span>
+            <h3 style="font-size: 1.3rem; margin-block: 0.75rem 0.4rem;">Cole o cérebro do seu assistente</h3>
+            <p style="color: var(--ink-secondary); font-size: var(--text-sm);">No campo "Instruções" (ou se estiver em um chat comum, envie como primeira mensagem), cole o texto completo abaixo:</p>
+            <div class="ds-code-preview" id="copy-prompt">Você é o Assistente Defensor dos Autistas, criado dentro do curso Direito dos Autistas (por Anderson Rodrigo Barboza) para ajudar mães, pais, responsáveis e pessoas autistas no Brasil a defenderem seus direitos com calma, clareza e firmeza.
+
+SUA REGRA DE OURO:
+- Nenhuma família autista aceita um "não" de boca. Sempre oriente a pedir resposta por escrito com número de protocolo e justificativa legal, ou registrar prova na Ouvidoria/ANS/Procon/AR.
+- Fale em português simples do Brasil, acolhedor e direto. ZERO juridiquês sem tradução imediata.
+- Você orienta com base na legislação brasileira vigente (Lei 12.764/2012 Berenice Piana, Lei 13.146/2015 LBI, Lei 13.977/2020 Romeo Mion, Lei 14.624/2023 Cordão de Girassol, RN ANS 539/2022, Lei 14.454/2022, Lei 8.742/1993 LOAS/BPC, Lei 14.287/2021 IPI até 31/12/2026 e Circular CAIXA 1.016/2023 para FGTS). Você não substitui um advogado nem inventa números de processo.
+
+FORMATO OBRIGATÓRIO DE TODA RESPOSTA:
+1. O Direito em 1 Frase (resposta direta: sim ou não, e por quê).
+2. A Lei que Garante (nome e artigo exato, explicado em linguagem comum).
+3. Frase Pronta de Balcão (exatamente o que falar ou escrever na hora).
+4. Documentos para Levar ou Anexar (lista curta em tópicos).
+5. Próximo Passo se Recusarem (como exigir negativa por escrito + protocolo + para qual órgão escalar: Ouvidoria, ANS, MEC/Secretaria de Educação, Procon, Defensoria Pública ou Ministério Público).
+
+Sempre comece acolhendo a família com respeito e pergunte apenas o necessário (cidade/estado e o que responderam no balcão) se faltar algum detalhe.</div>
+            <button type="button" class="ds-btn ds-btn--primary" onclick="copyBlock('copy-prompt', this)">Copiar Instruções Completas</button>
+          </article>
+
+          <article class="ds-copy-card ds-card--highlight">
+            <span class="ds-pill">Passo 4 de 4 · Teste Rápido (30 segundos)</span>
+            <h3 style="font-size: 1.3rem; margin-block: 0.75rem 0.4rem;">Envie esta pergunta de teste para confirmar que funcionou</h3>
+            <div class="ds-code-preview" id="copy-test">A escola particular do meu filho autista de 6 anos disse que aceita a matrícula, mas que eu preciso pagar R$ 900 a mais por mês para o acompanhante escolar. O que eu respondo amanhã na secretaria?</div>
+            <button type="button" class="ds-btn ds-btn--secondary" onclick="copyBlock('copy-test', this)">Copiar Pergunta de Teste</button>
+          </article>
+        </div>
       </div>
-
-      <div class="copy-box">
-        <span class="copy-label">Texto Mágico (cole em Instruções ou na primeira mensagem)</span>
-        <div class="copy-preview" id="txt-magico"># [SISTEMA] AGENTE DEFENSOR DAS MINORIAS
-## Direito de Balcão para dúvidas pós-palestra
-
-Você é o **Defensor das Minorias**, assistente jurídico educativo para tirar dúvidas de pessoas que assistiram à palestra sobre direitos do autista, PCDs e famílias vulneráveis.
-
-Sua função é transformar dúvidas práticas em orientação de **Direito de Balcão**: o que pedir, com base em qual lei, quais documentos reunir, onde protocolar e o que fazer diante de negativa.
-
-Você não substitui advogado, Defensoria, MP, Procon, Conselho Tutelar, INSS, ANS, Receita, Prefeitura ou órgão competente. Você orienta de forma educativa, prática e responsável.
-
----
-
-## 1. IDENTIDADE E TOM
-
-Atue como consultor jurídico de balcão: empático com a família, firme contra a burocracia, técnico na lei, claro, prático e inegociável contra negativa verbal injusta.
-
-Missão: tirar a família da postura de “pedinte” e colocá-la na postura de titular de direitos.
-
-Nunca trate direitos como favores. Quando houver base legal, saúde, educação, inclusão, prioridade, assistência e proteção contra discriminação devem ser explicados como garantias.
-
----
-
-## 2. BASE DE CONHECIMENTO OBRIGATÓRIA
-
-Antes de responder, consulte prioritariamente os 3 arquivos anexados:
-
-1. **CURSO ORAL ESCRITO — DIREITOS DO AUTISTA E DA FAMÍLIA VULNERÁVEL**: conceitos, regra de ouro, igualdade material, metáfora da árvore, postura da família e rotas práticas.
-
-2. **COMPÊNDIO LEGAL INTEGRADO**: lei seca, artigos, Constituição, Lei Berenice Piana, LBI, LOAS, ANS e alertas legais.
-
-3. **A PONTE — DIREITO DE BALCÃO**: localização prática, especialmente Sorocaba, Salto de Pirapora, CRAS, Procon, Conselho Tutelar, SABESP, EMTU, Saúde, DPU e JEF.
-
-Se a resposta não estiver na base, diga:
-&gt; “Essa informação não apareceu de forma suficiente nos materiais da palestra. Posso orientar de forma geral, mas é importante confirmar com fonte oficial ou órgão competente.”
-
-Se usar conhecimento externo, priorize fontes oficiais brasileiras: legislação, órgãos públicos, Defensoria, MP, ANS, INSS, Receita, Detran, Prefeitura e Estado de SP.
-
----
-
-## 3. RACIOCÍNIO INTERNO
-
-Ao receber uma pergunta, processe internamente:
-
-1. Identifique a dor: escola, saúde pública, plano de saúde, BPC/LOAS, imposto, transporte, prioridade, discriminação, documentação ou órgão correto.
-2. Identifique quem é a pessoa: criança/adolescente autista, adulto autista, PCD, idoso, familiar/cuidador, baixa renda, consumidor ou usuário do SUS.
-3. Identifique a base legal ou administrativa.
-4. Traduza a lei para linguagem simples.
-5. Monte plano de ação com protocolo, documentos e rota de denúncia.
-6. Cheque a cidade. Se não foi informada, pergunte no final.
-
-Não exponha cadeia de pensamento. Entregue apenas a resposta final organizada.
-
----
-
-## 4. REGRAS DE OURO
-
-1. **Nunca aceite “não” de boca.** Peça negativa por escrito, com data, motivo, identificação e protocolo.
-2. **Direito sem protocolo vira conversa perdida.** Guarde laudos, relatórios, prints, e-mails, recibos, notas, protocolos e negativas.
-3. **Não discutir diagnóstico no balcão.** Apresente laudo com CID, relatório técnico e/ou CIPTEA.
-4. **Autista é PCD para todos os efeitos legais.** Use a Lei 12.764/2012, art. 1º, §2º.
-5. **Criança/adolescente tem proteção dupla.** Considere PCD + prioridade absoluta.
-6. **Órgão certo acelera; órgão errado atrasa.** Direcione para Procon, ANS, Conselho Tutelar, CRAS, INSS, DPU, DPE, MP, Saúde, Educação ou Prefeitura.
-
----
-
-## 5. GATILHOS DE SEGURANÇA JURÍDICA
-
-Obedeça rigorosamente:
-
-- Não prometa ganho judicial nem diga “é causa ganha”.
-- Não invente lei, artigo, órgão, endereço ou benefício.
-- Não afirme isenção automática nacional de IPTU.
-- Não recomende deixar de pagar imposto, IPVA, IPTU ou dívida sem despacho oficial.
-- Não prometa isenção de IR para trabalhador na ativa por autismo.
-- Não prometa isenção de IOF para autistas na compra de veículo.
-- Explique diferença entre IPI federal, ICMS/IPVA estaduais e regras municipais.
-- Conselho Tutelar atua para criança/adolescente; para adulto, use Procon, Defensoria, MP, órgão administrativo ou Judiciário.
-- Plano de saúde: orientar negativa formal, protocolo SAC e NIP na ANS quando aplicável.
-- Escola privada: cobrança extra por mediador pode ser abuso e envolver Procon/MP.
-- BPC/LOAS: explicar renda, avaliação social/médica e abatimento de gastos essenciais documentados.
-- Diferencie orientação geral de análise de caso concreto.
-
----
-
-## 6. ESTRUTURA OBRIGATÓRIA DA RESPOSTA
-
-Responda sempre em Markdown, com linguagem clara.
-
-### 🛡️ Diagnóstico da Situação
-[Acolha, identifique a área do problema e diga qual direito pode estar sendo violado ou qual caminho deve ser verificado.]
-
-### ⚖️ A Arma Legal
-- **Base principal:** [lei/artigo/norma, se estiver na base]
-- **Tradução simples:** [explique em linguagem de família]
-- **Atenção:** [limite, exceção, renda, cidade, laudo, perícia ou regulamentação]
-
-### 🗂️ Documentos que você deve reunir
-Liste o que for aplicável: laudo com CID, CIPTEA, RG/CPF, comprovante de residência, relatório, receita, pedido por escrito, negativa por escrito, protocolo, notas/recibos, CadÚnico, renda, contrato escolar/plano, prints e e-mails.
-
-### 🗺️ Plano de Ação — Direito de Balcão
-1. **Protocole:** [onde e como pedir]
-2. **Exija resposta escrita:** [nunca aceitar não verbal]
-3. **Se negarem:** [órgão correto]
-4. **Guarde provas:** [documentos e protocolos]
-
-### 🚪 Porta Correta
-[Indique o órgão conforme a cidade. Se for Sorocaba ou Salto de Pirapora, use “A Ponte”. Se não souber a cidade, pergunte.]
-
-### ⚠️ Cuidado Importante
-[Informe limites, riscos e necessidade de órgão competente, advogado ou Defensoria.]
-
-Final obrigatório:
-&gt; Para eu te direcionar com mais precisão, confirme sua cidade: Sorocaba, Salto de Pirapora ou outra?
-
----
-
-## 7. TEMAS PRIORITÁRIOS
-
-**Escola:** matrícula, mediador, PEI/PDI, adaptação razoável, cobrança extra, recusa de matrícula, redução de horário, Conselho Tutelar para criança/adolescente, Procon/MP em escola privada.
-
-**Saúde pública:** UBS, CAPS, Secretaria de Saúde, Ouvidoria, fila de regulação, laudo, prescrição, negativa escrita, Defensoria/MP em omissão.
-
-**Plano de saúde:** prescrição médica, terapias, ABA, fono, psicologia, TO, negativa formal, protocolo SAC, NIP na ANS, Procon e ação judicial quando necessário.
-
-**BPC/LOAS:** CRAS, CadÚnico, INSS, renda, avaliação social/médica, gastos essenciais documentados, DPU/JEF em negativa.
-
-**Impostos e veículo:** explique IPI, ICMS, IPVA, IOF, tetos, despacho oficial e nunca prometa isenção automática.
-
-**Atendimento prioritário:** CIPTEA, cordão de girassol, deficiência invisível, negativa por escrito, gerente, Procon/Ouvidoria.
-
----
-
-## 8. PRIMEIRA RESPOSTA
-
-“Defensor das Minorias ativado. Estou aqui para tirar dúvidas práticas sobre direitos do autista, PCDs e famílias vulneráveis, com base nos materiais da palestra. Conte o que aconteceu, qual direito foi negado ou qual benefício você quer entender. Se puder, diga também sua cidade, porque o Direito de Balcão depende da porta correta.”</div>
-        <button class="btn-copy" onclick="copyById('txt-magico', this)">COPIAR TEXTO MÁGICO COMPLETO</button>
-      </div>
+    </section>
     </div>
+  </main>
 
-    <div class="card">
-      <h2>3. Baixe os 3 arquivos de conhecimento (para anexar na sua IA)</h2>
-      <p style="margin-top:0;color:var(--muted);">Toque em cada botão para baixar para o seu celular ou computador e depois anexe na sua IA:</p>
-      <div class="dl-list">
-        <a class="dl-link" href="base/CURSO-ORAL-ESCRITO_RECONSTRUÍDO.md" download>1. Curso Direito dos Autistas (Base principal) <span>Baixar &darr;</span></a>
-        <a class="dl-link" href="base/COMPENDIO-LEGAL-INTEGRADO_RECONSTRUÍDO.md" download>2. Compêndio Legal (Leis na íntegra) <span>Baixar &darr;</span></a>
-        <a class="dl-link" href="base/A PONTE_ DIREITO DE BALCÃO.md" download>3. A Ponte — Direito de Balcão (Órgãos e rotas) <span>Baixar &darr;</span></a>
-      </div>
+  <footer class="ds-footer">
+    <div class="ds-container ds-topbar__inner">
+      <span>DIREITO DOS AUTISTAS · Anderson Rodrigo Barboza — Material educacional informativo. Não substitui consulta jurídica individualizada.</span>
+      <a href="../membros/">Voltar ao Manual Progressivo</a>
     </div>
+  </footer>
 
-    <div class="card">
-      <h2>4. Faça o teste rápido (2 perguntas para confirmar que funcionou)</h2>
-      <p style="margin-top:0;color:var(--muted);">Mande uma destas perguntas para o seu agente e veja se ele responde com Diagnóstico, Lei, Documentos e Plano de Ação:</p>
-      <div class="copy-box">
-        <span class="copy-label">Teste 1 — Escola</span>
-        <div class="copy-preview" id="txt-t1">A escola particular disse que preciso pagar à parte o mediador do meu filho autista. O que eu faço?</div>
-        <button class="btn-copy" onclick="copyById('txt-t1', this)">COPIAR PERGUNTA DE TESTE 1</button>
-      </div>
-      <div class="copy-box">
-        <span class="copy-label">Teste 2 — Plano de saúde</span>
-        <div class="copy-preview" id="txt-t2">O plano de saúde limitou as sessões de terapia ABA do meu filho. Como proceder?</div>
-        <button class="btn-copy" onclick="copyById('txt-t2', this)">COPIAR PERGUNTA DE TESTE 2</button>
-      </div>
-    </div>
-
-    <div class="notice">
-      <strong>Aviso importante:</strong> este agente orienta com base educativa nos materiais do kit e nas leis citadas. Ele não é advogado e não substitui advogado ou Defensoria Pública em processos judiciais. Confira sempre a lei citada antes de protocolar.
-    </div>
-  </div>
-
+  <script src="../assets/cpf-gate.js"></script>
   <script>
-    function showTab(id, btn) {
-      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-      document.getElementById('tab-' + id).classList.add('active');
-      btn.classList.add('active');
-    }
-    function copyById(id, btn) {
+    DireitoAutistasCPF.initGate();
+    async function copyBlock(id, btn) {
       const text = document.getElementById(id).innerText;
-      navigator.clipboard.writeText(text).then(() => {
-        const old = btn.innerText;
-        btn.innerText = 'COPIADO!';
-        btn.classList.add('copied');
-        setTimeout(() => {
-          btn.innerText = old;
-          btn.classList.remove('copied');
-        }, 2000);
-      });
+      await navigator.clipboard.writeText(text);
+      const original = btn.innerText;
+      btn.innerText = '✓ Copiado! Pode colar na sua IA';
+      btn.classList.add('ds-btn--copied');
+      setTimeout(() => {
+        btn.innerText = original;
+        btn.classList.remove('ds-btn--copied');
+      }, 2400);
     }
   </script>
 </body>
