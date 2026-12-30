@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Direito de Balcão — Kit Direito dos Autistas</title>
-  <meta name="description" content="Transforme negativa em protocolo e protocolo em direito garantido. Curso completo (6 módulos, 21 aulas), Manual de Balcão, Compêndio Legal, Modelos Prontos e Agente Defensor dos Autistas.">
+  <meta name="description" content="A escola, o plano e o INSS dizem não. A lei diz o contrário. Kit Direito de Balcão por R$ 97: áudios de 5 min, modelos prontos, compêndio legal e Agente Defensor copiar-e-colar.">
   <meta property="og:title" content="Movimento Direito de Balcão — Kit Direito dos Autistas">
-  <meta property="og:description" content="Nenhuma família autista aceita um não de boca. Curso + Manual + Modelos Prontos + Agente Defensor dos Autistas por R$ 97.">
+  <meta property="og:description" content="Libere terapia sem limite de sessões, garanta mediador sem custo e destrave o BPC. Turma fundadora R$ 97.">
   <meta property="og:type" content="website">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -21,14 +21,12 @@
       --ink: #1E293B;
       --muted: #475569;
       --accent: #B45309;
-      --accent-hover: #92400E;
       --green: #15803D;
       --green-bg: #DCFCE7;
       --border: #E2DDD4;
       --radius: 14px;
       --shadow: 0 10px 30px rgba(15, 41, 66, 0.08);
     }
-
     *, *::before, *::after { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
@@ -39,22 +37,13 @@
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
     }
-
     h1, h2, h3 {
       font-family: 'Fraunces', Georgia, serif;
       color: var(--navy);
       line-height: 1.18;
       margin-top: 0;
     }
-
-    .container {
-      width: 100%;
-      max-width: 1040px;
-      margin: 0 auto;
-      padding: 0 20px;
-    }
-
-    /* Top bar */
+    .container { width: 100%; max-width: 1040px; margin: 0 auto; padding: 0 20px; }
     .topbar {
       background: var(--navy-deep);
       color: #F8FAFC;
@@ -62,22 +51,14 @@
       padding: 10px 16px;
       font-size: 0.875rem;
       font-weight: 500;
-      letter-spacing: 0.01em;
     }
     .topbar strong { color: #FCD34D; }
-
-    /* Hero */
     .hero {
       padding: 48px 0 56px;
       background: linear-gradient(180deg, #FFFFFF 0%, var(--bg) 100%);
       border-bottom: 1px solid var(--border);
     }
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 32px;
-      align-items: center;
-    }
+    .hero-grid { display: grid; grid-template-columns: 1fr; gap: 32px; align-items: center; }
     @media (min-width: 860px) {
       .hero { padding: 68px 0 72px; }
       .hero-grid { grid-template-columns: 1.12fr 0.88fr; gap: 44px; }
@@ -94,15 +75,8 @@
       border-radius: 999px;
       margin-bottom: 16px;
     }
-    .hero h1 {
-      font-size: clamp(2rem, 4.2vw, 3rem);
-      margin-bottom: 18px;
-    }
-    .hero-sub {
-      font-size: 1.125rem;
-      color: var(--muted);
-      margin-bottom: 28px;
-    }
+    .hero h1 { font-size: clamp(2rem, 4.2vw, 3rem); margin-bottom: 18px; }
+    .hero-sub { font-size: 1.125rem; color: var(--muted); margin-bottom: 28px; }
     .cta-btn {
       display: inline-flex;
       align-items: center;
@@ -120,14 +94,8 @@
       text-align: center;
     }
     .cta-btn:hover { background: #166534; transform: translateY(-1px); }
-    @media (min-width: 640px) {
-      .cta-btn { width: auto; min-width: 340px; }
-    }
-    .microcopy {
-      margin-top: 12px;
-      font-size: 0.875rem;
-      color: var(--muted);
-    }
+    @media (min-width: 640px) { .cta-btn { width: auto; min-width: 340px; } }
+    .microcopy { margin-top: 12px; font-size: 0.875rem; color: var(--muted); }
     .mockup-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -135,77 +103,35 @@
       padding: 12px;
       box-shadow: var(--shadow);
     }
-    .mockup-card img {
-      display: block;
-      width: 100%;
-      height: auto;
-      border-radius: 10px;
-    }
-
-    /* Sections */
+    .mockup-card img { display: block; width: 100%; height: auto; border-radius: 10px; }
     section { padding: 56px 0; }
     .section-alt { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
     .section-navy { background: var(--navy); color: #F8FAFC; }
     .section-navy h2, .section-navy h3 { color: #FFFFFF; }
-    .section-title {
-      font-size: clamp(1.65rem, 3vw, 2.25rem);
-      margin-bottom: 14px;
-    }
-    .section-lead {
-      font-size: 1.08rem;
-      color: var(--muted);
-      max-width: 700px;
-      margin-bottom: 32px;
-    }
-
-    /* Story */
+    .section-title { font-size: clamp(1.65rem, 3vw, 2.25rem); margin-bottom: 14px; }
+    .section-lead { font-size: 1.08rem; color: var(--muted); max-width: 720px; margin-bottom: 32px; }
     .story-box {
       background: var(--surface);
       border-left: 4px solid var(--accent);
       border-radius: 0 var(--radius) var(--radius) 0;
-      padding: 28px 28px;
+      padding: 28px;
       box-shadow: var(--shadow);
       max-width: 820px;
     }
     .story-box p { margin: 0 0 16px; font-size: 1.06rem; }
     .story-box p:last-child { margin-bottom: 0; }
-
-    /* Pains */
-    .pain-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 16px;
-    }
-    @media (min-width: 720px) {
-      .pain-grid { grid-template-columns: repeat(2, 1fr); }
-    }
+    .pain-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    @media (min-width: 720px) { .pain-grid { grid-template-columns: repeat(2, 1fr); } }
     .pain-item {
       background: var(--bg);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 20px 22px;
     }
-    .pain-quote {
-      font-weight: 700;
-      color: var(--navy);
-      font-size: 1.05rem;
-      margin-bottom: 6px;
-    }
-    .pain-law {
-      font-size: 0.95rem;
-      color: var(--muted);
-    }
-
-    /* Mechanism */
-    .steps-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 18px;
-      margin-bottom: 28px;
-    }
-    @media (min-width: 760px) {
-      .steps-grid { grid-template-columns: repeat(4, 1fr); }
-    }
+    .pain-quote { font-weight: 700; color: var(--navy); font-size: 1.05rem; margin-bottom: 6px; }
+    .pain-law { font-size: 0.95rem; color: var(--muted); }
+    .steps-grid { display: grid; grid-template-columns: 1fr; gap: 18px; margin-bottom: 28px; }
+    @media (min-width: 760px) { .steps-grid { grid-template-columns: repeat(4, 1fr); } }
     .step-card {
       background: rgba(255, 255, 255, 0.08);
       border: 1px solid rgba(255, 255, 255, 0.16);
@@ -231,14 +157,16 @@
       font-size: 1.08rem;
       color: #FEF3C7;
     }
-
-    /* Stack */
-    .stack-list {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 16px;
-      margin-bottom: 32px;
+    .exec-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    @media (min-width: 720px) { .exec-grid { grid-template-columns: repeat(2, 1fr); } }
+    .exec-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
     }
+    .stack-list { display: grid; grid-template-columns: 1fr; gap: 16px; margin-bottom: 32px; }
     .stack-item {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -249,12 +177,7 @@
       gap: 6px;
     }
     @media (min-width: 700px) {
-      .stack-item {
-        flex-direction: row;
-        justify-content: space-between;
-        align-items: flex-start;
-        gap: 24px;
-      }
+      .stack-item { flex-direction: row; justify-content: space-between; align-items: flex-start; gap: 24px; }
     }
     .stack-item h3 { font-size: 1.18rem; margin-bottom: 4px; }
     .stack-item p { margin: 0; color: var(--muted); font-size: 0.96rem; }
@@ -267,7 +190,6 @@
       border-radius: 999px;
       font-size: 0.875rem;
     }
-
     .offer-box {
       background: var(--navy);
       color: #FFFFFF;
@@ -276,29 +198,16 @@
       text-align: center;
       box-shadow: var(--shadow);
     }
-    .offer-box .anchor {
-      color: #CBD5E1;
-      font-size: 1rem;
-      text-decoration: line-through;
-      margin-bottom: 4px;
-    }
+    .offer-box .anchor { color: #CBD5E1; font-size: 1rem; text-decoration: line-through; margin-bottom: 4px; }
     .offer-box .price {
       font-family: 'Fraunces', Georgia, serif;
       font-size: clamp(2.4rem, 5vw, 3.25rem);
       font-weight: 700;
       color: #FCD34D;
-      margin: 0 0 18px;
+      margin: 0 0 12px;
     }
-
-    /* Audience & Guarantee */
-    .two-col {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 24px;
-    }
-    @media (min-width: 760px) {
-      .two-col { grid-template-columns: 1fr 1fr; }
-    }
+    .two-col { display: grid; grid-template-columns: 1fr; gap: 24px; }
+    @media (min-width: 760px) { .two-col { grid-template-columns: 1fr 1fr; } }
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -316,8 +225,6 @@
       margin-bottom: 12px;
       text-transform: uppercase;
     }
-
-    /* FAQ */
     .faq-list { max-width: 820px; }
     details.faq-item {
       background: var(--surface);
@@ -338,40 +245,34 @@
     details.faq-item summary::after { content: '+'; font-size: 1.25rem; color: var(--accent); }
     details.faq-item[open] summary::after { content: '−'; }
     details.faq-item p { margin: 12px 0 0; color: var(--muted); }
-
-    /* Footer */
     footer {
       background: var(--navy-deep);
       color: #CBD5E1;
       padding: 48px 20px;
       text-align: center;
     }
-    footer h2 { color: #FFFFFF; margin-bottom: 20px; }
-    .legal {
-      margin-top: 28px;
-      font-size: 0.82rem;
-      color: #94A3B8;
-    }
+    footer h2 { color: #FFFFFF; margin-bottom: 16px; }
+    .legal { margin-top: 28px; font-size: 0.82rem; color: #94A3B8; }
   </style>
 </head>
 <body>
   <div class="topbar">
-    <strong>Movimento Direito de Balcão</strong> · Kit prático para famílias atípicas e autistas adultos
+    <strong>Turma Fundadora · Movimento Direito de Balcão</strong> — R$ 97 com Agente Defensor incluso (depois R$ 147)
   </div>
 
   <header class="hero">
     <div class="container hero-grid">
       <div>
         <span class="eyebrow">Direito dos Autistas · Da lei ao balcão</span>
-        <h1>&ldquo;Não temos vaga.&rdquo; &ldquo;O plano não cobre.&rdquo; &ldquo;O sistema não permite.&rdquo;</h1>
+        <h1>A escola, o plano e o INSS dizem &ldquo;não&rdquo;. A lei diz o contrário.</h1>
         <p class="hero-sub">
-          Descobri aos 36 anos que sou autista. Entrei no Direito, fui atrás dos meus direitos e aprendi uma coisa: nenhum desses &ldquo;nãos&rdquo; precisa ser aceito de boca. Este kit ensina você a transformar negativa em protocolo — e protocolo em direito garantido.
+          Descobri aos 36 anos que sou autista. Entrei no Direito, fui atrás dos meus direitos e montei o kit que ensina sua família a liberar terapia sem limite de sessões, garantir mediador sem custo, destravar o BPC e nunca mais sair de um balcão de cabeça baixa.
         </p>
-        <a class="cta-btn" href="#oferta">Quero entrar para o Movimento Direito de Balcão — R$ 97</a>
-        <p class="microcopy">Acesso imediato · Pix ou cartão · Garantia de 7 dias</p>
+        <a class="cta-btn" href="https://pay.cakto.com.br/i4mtprv_1590720">Quero o Kit Direito de Balcão — R$ 97</a>
+        <p class="microcopy">Acesso imediato · Pix ou cartão em até 12x · Garantia incondicional de 7 dias</p>
       </div>
       <div class="mockup-card">
-        <img src="assets/mockup-kit.png" alt="Kit Direito de Balcão: Manual de Balcão, Modelos Prontos, Compêndio Legal e Agente Defensor dos Autistas no celular" loading="eager">
+        <img src="assets/mockup-kit.png" alt="Kit Direito de Balcão: Manual de Balcão, Modelos Prontos, Compêndio Legal e Agente Defensor dos Autistas" loading="eager">
       </div>
     </div>
   </header>
@@ -381,37 +282,37 @@
       <h2 class="section-title">Por que eu criei o Movimento Direito de Balcão</h2>
       <div class="story-box">
         <p>Meu nome é Anderson. Descobri que era autista aos 36 anos.</p>
-        <p>Passei a vida ouvindo &ldquo;não&rdquo; sem saber que a lei estava do meu lado. Quando descobri, entrei no curso de Direito e fui atrás de cada direito meu, um por um.</p>
-        <p>Foi aí que eu vi o tamanho do problema: mães de autistas vivendo o mesmo &ldquo;não&rdquo; todos os dias — na escola que cobra pelo mediador, no plano que limita as sessões de terapia, no INSS que nega o BPC — sem saber como fazer valer o que a lei já garante aos filhos delas.</p>
-        <p>Eu criei o <strong>Movimento Direito de Balcão</strong> para nenhuma família autista sair de um balcão de cabeça baixa. E montei o kit que eu queria ter recebido no dia do meu diagnóstico.</p>
+        <p>Passei a vida ouvindo &ldquo;não&rdquo; sem saber que a lei estava do meu lado. Quando descobri, entrei no curso de Direito e fui atrás de cada direito meu, um por um — com artigo de lei, documento e protocolo.</p>
+        <p>Foi aí que eu vi o tamanho do problema: mães de autistas vivendo o mesmo &ldquo;não&rdquo; todos os dias, sem saber como fazer valer o que a lei já garante aos filhos delas.</p>
+        <p>Eu criei o <strong>Movimento Direito de Balcão</strong> para nenhuma família autista aceitar um não de boca. Este kit é o que eu queria ter recebido no dia do meu diagnóstico.</p>
       </div>
     </div>
   </section>
 
   <section class="section-alt">
     <div class="container">
-      <h2 class="section-title">Se você já ouviu alguma dessas frases, este kit é para você</h2>
-      <p class="section-lead">O &ldquo;não&rdquo; no balcão costuma soar definitivo. Na prática, quase sempre esbarra em lei federal expressa.</p>
+      <h2 class="section-title">Se você já ouviu isso, a lei está do seu lado</h2>
+      <p class="section-lead">Cada negativa comum no balcão já tem resposta expressa na lei federal.</p>
       <div class="pain-grid">
         <div class="pain-item">
-          <div class="pain-quote">&ldquo;Não temos vaga para o seu filho.&rdquo;</div>
-          <div class="pain-law">Recusa de matrícula é crime — Lei Berenice Piana, art. 7º.</div>
+          <div class="pain-quote">&ldquo;Não temos vaga.&rdquo;</div>
+          <div class="pain-law">Recusar matrícula de autista é crime. Lei Berenice Piana, art. 7º.</div>
         </div>
         <div class="pain-item">
           <div class="pain-quote">&ldquo;O mediador é por conta da família.&rdquo;</div>
-          <div class="pain-law">Profissional de apoio escolar sem custo extra — LBI, art. 28.</div>
+          <div class="pain-law">Profissional de apoio é direito, sem custo extra. LBI, art. 28.</div>
         </div>
         <div class="pain-item">
-          <div class="pain-quote">&ldquo;O plano só cobre X sessões por mês.&rdquo;</div>
-          <div class="pain-law">O limite de sessões para TEA acabou — RN ANS 539/2022.</div>
+          <div class="pain-quote">&ldquo;O plano só cobre X sessões.&rdquo;</div>
+          <div class="pain-law">Limite de sessões para TEA acabou. RN ANS 539/2022 — vale a prescrição do médico.</div>
         </div>
         <div class="pain-item">
           <div class="pain-quote">&ldquo;A renda passou um pouquinho, BPC negado.&rdquo;</div>
-          <div class="pain-law">Gastos médicos e terapias abatem da renda — Portaria Conjunta INSS/MDS 3/2018.</div>
+          <div class="pain-law">Gastos com tratamento abatem da renda. Portaria Conjunta INSS/MDS 3/2018.</div>
         </div>
         <div class="pain-item">
-          <div class="pain-quote">&ldquo;Aqui não tem fila preferencial para isso.&rdquo;</div>
-          <div class="pain-law">Prioridade garantida em lei, com CIPTEA e cordão de girassol.</div>
+          <div class="pain-quote">&ldquo;Aqui não tem prioridade para isso.&rdquo;</div>
+          <div class="pain-law">Prioridade é lei — CIPTEA e cordão de girassol provam no ato.</div>
         </div>
       </div>
     </div>
@@ -419,134 +320,159 @@
 
   <section class="section-navy">
     <div class="container">
-      <h2 class="section-title">O método Direito de Balcão em 4 passos</h2>
-      <p class="section-lead" style="color: #CBD5E1;">Sem improviso e sem discussão vazia no balcão. Você chega sabendo o que pedir, qual lei citar e o que exigir por escrito.</p>
+      <h2 class="section-title">O mecanismo: Direito de Balcão em 4 passos</h2>
+      <p class="section-lead" style="color: #CBD5E1;">Você não precisa improvisar nem discutir. Chegue com a lei certa, o papel certo e exija protocolo.</p>
       <div class="steps-grid">
         <div class="step-card">
           <span class="step-num">Passo 1</span>
           <h3>Direito</h3>
-          <p>Saber exatamente o que a lei garante para o caso concreto.</p>
+          <p>Saber exatamente o que a lei garante.</p>
         </div>
         <div class="step-card">
           <span class="step-num">Passo 2</span>
           <h3>Lei</h3>
-          <p>Citar a norma certa, com o artigo exato na mão.</p>
+          <p>Citar a norma certa, com artigo.</p>
         </div>
         <div class="step-card">
           <span class="step-num">Passo 3</span>
           <h3>Documento</h3>
-          <p>Provar o direito com o laudo, requerimento e papel certo.</p>
+          <p>Provar com o papel certo.</p>
         </div>
         <div class="step-card">
           <span class="step-num">Passo 4</span>
           <h3>Protocolo</h3>
-          <p>Nunca sair sem número de protocolo. Negativa só por escrito e fundamentada (Lei 13.460/2017).</p>
+          <p>Nunca sair sem número. Negativa só por escrito, fundamentada (Lei 13.460/2017).</p>
         </div>
       </div>
       <div class="golden-rule">
-        <strong>Regra de ouro:</strong> quem aceita &ldquo;não&rdquo; de boca, volta para casa sem direito e sem prova.
-      </div>
-    </div>
-  </section>
-
-  <section id="oferta">
-    <div class="container">
-      <h2 class="section-title">Tudo o que você recebe hoje no Kit Direito de Balcão</h2>
-      <p class="section-lead">Um sistema completo para estudar no seu ritmo, imprimir para levar na pasta e consultar na hora da negativa.</p>
-
-      <div class="stack-list">
-        <div class="stack-item">
-          <div>
-            <h3>1. Curso completo escrito + áudio (6 módulos, 21 aulas)</h3>
-            <p>Fundamentos e equidade; a raiz jurídica (Constituição, Berenice Piana, LBI, planos de saúde); direitos práticos (SUS, educação/PEI, BPC/LOAS, CIPTEA); matemática do cuidado (isenções de veículo, FGTS, IR, tarifa social); manual tático de balcão; cidadania ativa.</p>
-          </div>
-          <span class="stack-val">Valor R$ 297</span>
-        </div>
-        <div class="stack-item">
-          <div>
-            <h3>2. Agente Defensor dos Autistas</h3>
-            <p>Agente de IA pronto para instalar no seu celular ou computador, que orienta você na hora da negativa: diagnóstico da situação, arma legal, documentos necessários e plano de ação com protocolo.</p>
-          </div>
-          <span class="stack-val">Valor R$ 497</span>
-        </div>
-        <div class="stack-item">
-          <div>
-            <h3>3. Manual de Balcão em PDF</h3>
-            <p>Guia prático e direto ao ponto para imprimir e levar na pasta.</p>
-          </div>
-          <span class="stack-val">Valor R$ 97</span>
-        </div>
-        <div class="stack-item">
-          <div>
-            <h3>4. Compêndio Legal</h3>
-            <p>As leis citadas, na íntegra, prontas para consultar e mostrar no balcão.</p>
-          </div>
-          <span class="stack-val">Valor R$ 67</span>
-        </div>
-        <div class="stack-item">
-          <div>
-            <h3>5. Kit Modelos Prontos</h3>
-            <p>Requerimentos e frases prontas por situação: escola, plano de saúde, SUS, INSS e fila prioritária.</p>
-          </div>
-          <span class="stack-val">Valor R$ 147</span>
-        </div>
-        <div class="stack-item">
-          <div>
-            <h3>6. Diretório de Sobrevivência + modelo para mapear sua cidade</h3>
-            <p>Saiba exatamente onde protocolar cada pedido e organize os órgãos da sua região.</p>
-          </div>
-          <span class="stack-val">Valor R$ 67</span>
-        </div>
-      </div>
-
-      <div class="offer-box">
-        <div class="anchor">Valor total do kit: R$ 1.172</div>
-        <div class="price">Hoje por R$ 97</div>
-        <a class="cta-btn" href="https://pay.cakto.com.br/i4mtprv_1590720">Quero entrar para o Movimento Direito de Balcão — R$ 97</a>
-        <p class="microcopy" style="color: #CBD5E1;">Acesso imediato · Pix ou cartão · Garantia incondicional de 7 dias</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="section-alt">
-    <div class="container two-col">
-      <div class="card">
-        <h3>Para quem é (e para quem não é)</h3>
-        <p><strong>É para</strong> mães, pais, cuidadores e autistas adultos que já ouviram &ldquo;não&rdquo; e querem o caminho prático, com lei, documento e protocolo.</p>
-        <p style="margin-bottom:0;"><strong>Não é</strong> consultoria jurídica individual e não substitui advogado ou defensoria em casos judiciais concretos — é conhecimento aplicado, com protocolo.</p>
-      </div>
-      <div class="card">
-        <span class="guarantee-badge">Dupla garantia</span>
-        <h3>7 dias incondicional + 30 dias de execução</h3>
-        <p><strong>7 dias incondicional:</strong> se não for para você, devolvemos 100% do valor.</p>
-        <p style="margin-bottom:0;"><strong>30 dias de execução:</strong> aplique o protocolo em uma negativa real; se não conseguir ao menos a negativa por escrito com número de protocolo, devolvemos seu dinheiro.</p>
+        <strong>Regra de ouro:</strong> quem aceita &ldquo;não&rdquo; de boca volta para casa sem direito e sem prova.
       </div>
     </div>
   </section>
 
   <section>
     <div class="container">
+      <h2 class="section-title">Você não vai estudar Direito. Vai executar.</h2>
+      <p class="section-lead">Sem dever de casa. Um atalho prático para usar amanhã no próximo balcão.</p>
+      <div class="exec-grid">
+        <div class="exec-card">
+          <h3>Áudio de 5 minutos no carro</h3>
+          <p style="margin:0;color:var(--muted);">Ouça o áudio exato da sua dor antes de entrar na escola, no plano ou no INSS.</p>
+        </div>
+        <div class="exec-card">
+          <h3>Modelo pronto para copiar</h3>
+          <p style="margin:0;color:var(--muted);">Pegue o requerimento pronto, troque só os seus dados e leve impresso.</p>
+        </div>
+        <div class="exec-card">
+          <h3>Frase de balcão decorada</h3>
+          <p style="margin:0;color:var(--muted);">Saiba exatamente o que responder com calma e firmeza quando ouvirem um &ldquo;não&rdquo;.</p>
+        </div>
+        <div class="exec-card">
+          <h3>Agente Defensor copiar-e-colar</h3>
+          <p style="margin:0;color:var(--muted);">Kit pronto para copiar e colar na sua IA (ChatGPT, Gemini ou Claude), em minutos, sem saber nada de tecnologia.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-alt" id="oferta">
+    <div class="container">
+      <h2 class="section-title">O que você recebe</h2>
+      <div class="stack-list">
+        <div class="stack-item">
+          <div>
+            <h3>1. Kit completo escrito + áudio (6 módulos, 21 aulas consultáveis por dor)</h3>
+            <p>Fundamentos, raiz jurídica, direitos práticos (SUS, escola/PEI, BPC, CIPTEA), matemática do cuidado (isenções, FGTS, IR), manual tático e cidadania ativa.</p>
+          </div>
+          <span class="stack-val">R$ 297</span>
+        </div>
+        <div class="stack-item">
+          <div>
+            <h3>2. Agente Defensor dos Autistas (kit copiar-e-colar)</h3>
+            <p>Kit pronto para copiar e colar na sua IA, em minutos, sem saber nada de tecnologia — sua defesa na hora da negativa.</p>
+          </div>
+          <span class="stack-val">R$ 497</span>
+        </div>
+        <div class="stack-item">
+          <div>
+            <h3>3. Manual de Balcão em PDF</h3>
+            <p>Para imprimir e levar na pasta.</p>
+          </div>
+          <span class="stack-val">R$ 97</span>
+        </div>
+        <div class="stack-item">
+          <div>
+            <h3>4. Compêndio Legal</h3>
+            <p>As leis na íntegra, para mostrar no balcão.</p>
+          </div>
+          <span class="stack-val">R$ 67</span>
+        </div>
+        <div class="stack-item">
+          <div>
+            <h3>5. Kit Modelos Prontos</h3>
+            <p>Requerimentos e frases por situação.</p>
+          </div>
+          <span class="stack-val">R$ 147</span>
+        </div>
+        <div class="stack-item">
+          <div>
+            <h3>6. Diretório de Sobrevivência + modelo da sua cidade</h3>
+            <p>Onde protocolar cada pedido na sua região.</p>
+          </div>
+          <span class="stack-val">R$ 67</span>
+        </div>
+      </div>
+
+      <div class="offer-box">
+        <div class="anchor">Total: R$ 1.172</div>
+        <div class="price">Turma fundadora: R$ 97</div>
+        <p style="max-width:640px;margin:0 auto 22px;color:#E2E8F0;">
+          Uma única consulta com advogado custa mais que este kit inteiro. Um mês de BPC (R$ 1.518) paga o kit mais de 15 vezes. R$ 97 à vista no Pix ou em até 12x no cartão.
+        </p>
+        <a class="cta-btn" href="https://pay.cakto.com.br/i4mtprv_1590720">Quero o Kit Direito de Balcão — R$ 97</a>
+        <p class="microcopy" style="color: #CBD5E1;">Garantia dupla: 7 dias incondicional + 30 dias de execução · Preço sobe para R$ 147 depois da turma fundadora</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container two-col">
+      <div class="card">
+        <h3>Por que confiar</h3>
+        <p style="margin-bottom:0;">Material nascido em projeto de extensão universitário e entregue presencialmente a famílias em palestra — agora organizado em kit, com cada direito ligado ao artigo de lei correspondente. Autor autista, estudante de Direito, que viveu cada &ldquo;não&rdquo; que este kit ensina a virar.</p>
+      </div>
+      <div class="card">
+        <span class="guarantee-badge">Garantia dupla</span>
+        <h3>7 dias incondicional + 30 dias de execução</h3>
+        <p><strong>7 dias incondicional:</strong> sem perguntas.</p>
+        <p style="margin-bottom:0;"><strong>30 dias de execução:</strong> aplique o protocolo numa negativa real; se não conseguir ao menos a negativa por escrito com protocolo, devolvemos 100%.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-alt">
+    <div class="container">
       <h2 class="section-title">Perguntas frequentes</h2>
       <div class="faq-list">
         <details class="faq-item">
-          <summary>Preciso de advogado para usar?</summary>
-          <p>Não. O kit foi feito para a família executar sozinha no balcão; se o caso precisar ir à Justiça depois, você já chega com dossiê e protocolos prontos.</p>
+          <summary>Preciso de advogado?</summary>
+          <p>Não para executar o kit. Se o caso for à Justiça, você chega com dossiê e protocolos prontos.</p>
         </details>
         <details class="faq-item">
           <summary>Serve para autista adulto?</summary>
-          <p>Sim. Direitos, benefícios, isenções, prioridade e protocolos valem para autistas adultos também.</p>
+          <p>Sim — benefícios, isenções e prioridade valem para adultos.</p>
         </details>
         <details class="faq-item">
-          <summary>Serve fora de São Paulo?</summary>
-          <p>Sim. A base do kit é lei federal; onde a regra varia por estado ou município, ensinamos a mapear os órgãos da sua cidade.</p>
+          <summary>Serve fora de SP?</summary>
+          <p>Sim. Base em lei federal; onde é estadual, você mapeia sua cidade com o modelo incluso.</p>
         </details>
         <details class="faq-item">
-          <summary>Como recebo o acesso?</summary>
-          <p>Acesso imediato após a confirmação do pagamento, direto na área de membros, com PDFs, áudios e o Agente Defensor dos Autistas.</p>
+          <summary>Como recebo?</summary>
+          <p>Acesso imediato na área de membros: áudios, PDFs, modelos e o kit copiar-e-colar do Agente Defensor.</p>
         </details>
         <details class="faq-item">
-          <summary>E se eu não gostar?</summary>
-          <p>Você tem 7 dias de garantia incondicional para testar tudo sem risco.</p>
+          <summary>E se não for para mim?</summary>
+          <p>7 dias de garantia incondicional.</p>
         </details>
       </div>
     </div>
@@ -554,9 +480,10 @@
 
   <footer>
     <div class="container">
-      <h2>Nenhuma família autista aceita um não de boca.</h2>
+      <h2>Seu filho não pode esperar você se formar em Direito. Ele precisa que você saiba a frase certa amanhã, no próximo balcão.</h2>
       <a class="cta-btn" href="https://pay.cakto.com.br/i4mtprv_1590720">Entrar para o Movimento Direito de Balcão — R$ 97</a>
-      <p class="legal">Aviso legal: conteúdo informativo e educacional. Não constitui consultoria jurídica individual.</p>
+      <p class="microcopy" style="color:#CBD5E1;">Garantia de 7 dias · Acesso imediato · Pix ou cartão</p>
+      <p class="legal">Aviso: conteúdo informativo e educacional; não substitui advogado ou defensoria em casos concretos.</p>
     </div>
   </footer>
 </body>
