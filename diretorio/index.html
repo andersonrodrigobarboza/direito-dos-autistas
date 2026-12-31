@@ -3,12 +3,77 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kit Escalonamento Imediato + Assistente de IA que Pesquisa Sua Cidade Por Você — DIREITO DOS AUTISTAS</title>
-  <meta name="description" content="Você ativa no seu ChatGPT com busca na web, ele pergunta seu nome e sua cidade, pesquisa e te entrega onde protocolar cada direito do seu filho na sua região.">
+  <title>Assistente de IA "Mapa da Sua Cidade" — Pesquisa Profunda Local — DIREITO DOS AUTISTAS</title>
+  <meta name="description" content="Manual rápido para abrir sua conta grátis no ChatGPT, Gemini ou Claude, copiar 1 prompt único profundo e receber o mapa completo de onde ir e protocolar cada direito na sua cidade.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/design-system.css">
+  <style>
+    .agente-flow {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+      margin-block: 1.5rem 2.25rem;
+    }
+    .agente-flow__step {
+      background: #ffffff;
+      border: 1px solid #dbe3ef;
+      border-radius: 14px;
+      padding: 1.25rem;
+      box-shadow: 0 8px 24px rgba(15, 34, 61, 0.05);
+    }
+    .agente-flow__num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      background: #0f223d;
+      color: #d4af37;
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 0.65rem;
+    }
+    .agente-ia-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.85rem;
+    }
+    .agente-ia-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      width: 100%;
+      text-decoration: none;
+      text-align: center;
+    }
+    .agente-prompt-box {
+      background: #0f223d;
+      color: #f8fafc;
+      border: 2px solid #d4af37;
+      border-radius: 16px;
+      padding: 1.5rem;
+    }
+    .agente-prompt-box .ds-code-preview {
+      background: rgba(255, 255, 255, 0.07);
+      color: #f8fafc;
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      max-height: 390px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      font-size: 0.9rem;
+      line-height: 1.55;
+    }
+    @media (max-width: 760px) {
+      .agente-flow {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
 </head>
 <body>
   <header class="ds-topbar">
@@ -21,6 +86,8 @@
       </a>
       <nav class="ds-nav" aria-label="Navegação principal">
         <a href="../">Página Inicial</a>
+        <a href="../membros/">Manual Progressivo</a>
+        <a href="../agente/">Assistente de IA</a>
         <a href="./" aria-current="page">Pesquisa da Sua Cidade</a>
       </nav>
     </div>
@@ -29,65 +96,211 @@
   <main>
     <section class="ds-section ds-section--navy">
       <div class="ds-container--narrow">
-        <span class="ds-eyebrow ds-eyebrow--gold">Adicional de Escalonamento Local</span>
-        <h1 style="font-size: var(--text-2xl); margin-block-end: 1rem;">Kit Escalonamento Imediato + Assistente de IA que Pesquisa Sua Cidade Por Você</h1>
-        <p style="font-size: var(--text-lg); max-inline-size: 62ch;">Você ativa no seu ChatGPT, ele pergunta seu nome e sua cidade, pesquisa na web e te entrega onde protocolar cada direito do seu filho na sua região: CRAS, CAPS, escola, Defensoria, INSS e mais, com endereço e telefone.</p>
+        <span class="ds-eyebrow ds-eyebrow--gold">Adicional de Escalonamento Local · Pesquisa Profunda</span>
+        <h1 style="font-size: var(--text-2xl); margin-block-end: 1rem;">Assistente de IA "Mapa da Sua Cidade": descubra onde ir e onde protocolar cada direito na sua região</h1>
+        <p style="font-size: var(--text-lg); max-inline-size: 62ch;">Você não precisa passar horas procurando endereços e telefones no Google. Copie <strong>1 único Prompt Completo</strong>, cole na sua IA grátis com busca na web, responda seu nome, sua cidade e o direito que precisa — e receba uma análise profunda com endereços, telefones, canais oficiais e a ordem exata de onde ir.</p>
       </div>
     </section>
 
     <section class="ds-section">
       <div class="ds-container--narrow">
-        <div class="ds-grid" style="gap: 1.5rem;">
-          <article class="ds-copy-card ds-card--highlight">
-            <span class="ds-pill">Como usar em 1 minuto</span>
-            <h2 style="font-size: var(--text-xl); margin-block: 0.75rem 0.5rem;">Copie o comando abaixo e cole no seu ChatGPT com o botão de "Pesquisar na web" ativado</h2>
-            <p style="color: var(--ink-secondary); font-size: var(--text-sm);"><strong>Dica importante:</strong> No ChatGPT, toque no ícone de globo ("Pesquisar" / "Search") antes de enviar. Assim que você mandar a mensagem abaixo, o assistente vai perguntar seu nome e sua cidade e montar o mapa completo da sua região.</p>
-            <div class="ds-code-preview" id="copy-city-agent">Você é o Assistente de IA que Pesquisa Sua Cidade Por Você, parte do Kit Escalonamento Imediato do curso Direito dos Autistas (Anderson Rodrigo Barboza).
+        <!-- PARTE 1: FLUXO VISUAL + MANUAL RÁPIDO PARA ABRIR A CONTA -->
+        <div style="margin-block-end: 2.5rem;">
+          <span class="ds-eyebrow">Parte 1 · Como funciona (simples e direto)</span>
+          <h2 style="font-size: var(--text-xl); margin-block: 0.35rem 0.65rem;">O fluxo completo em 3 passos no seu celular</h2>
+          <p style="color: var(--ink-secondary);">Este assistente funciona como um pesquisador particular da sua cidade. Siga esta ordem uma única vez:</p>
 
-Seu papel é economizar horas de busca de uma mãe ou pai de criança autista, entregando um guia prático e atualizado de onde protocolar pedidos e fazer denúncias na cidade exata da família.
+          <div class="agente-flow" role="list" aria-label="Fluxo em 3 passos para pesquisar sua cidade">
+            <div class="agente-flow__step" role="listitem">
+              <div class="agente-flow__num">1</div>
+              <h3 style="font-size: 1.08rem; margin: 0 0 0.4rem;">Entre em uma IA com busca na web</h3>
+              <p style="color: var(--ink-secondary); font-size: 0.92rem; margin: 0;">Clique em um dos botões abaixo (<strong>ChatGPT</strong> ou <strong>Gemini</strong> são os melhores para buscar endereços reais da sua cidade) e entre grátis.</p>
+            </div>
+            <div class="agente-flow__step" role="listitem">
+              <div class="agente-flow__num">2</div>
+              <h3 style="font-size: 1.08rem; margin: 0 0 0.4rem;">Copie e cole o Prompt Único</h3>
+              <p style="color: var(--ink-secondary); font-size: 0.92rem; margin: 0;">Toque no botão da <strong>Parte 2</strong>, cole o texto na conversa nova (no ChatGPT, ligue o ícone de globo <em>"Pesquisar"</em> se aparecer) e aperte <strong>Enviar</strong>.</p>
+            </div>
+            <div class="agente-flow__step" role="listitem">
+              <div class="agente-flow__num">3</div>
+              <h3 style="font-size: 1.08rem; margin: 0 0 0.4rem;">Responda às 3 perguntas dele</h3>
+              <p style="color: var(--ink-secondary); font-size: 0.92rem; margin: 0;">Ele vai perguntar seu <strong>nome</strong>, sua <strong>cidade/estado</strong> e <strong>qual direito</strong> você quer resolver (ou se quer o mapa completo). Responda e receba tudo mastigado.</p>
+            </div>
+          </div>
 
-PASSO 1 — SEMPRE COMECE ASSIM:
-Cumprimente com acolhimento e pergunte apenas duas coisas:
-1. Qual é o seu primeiro nome?
-2. Qual é a sua cidade e estado (ex.: Campinas - SP)?
+          <span class="ds-eyebrow">Manual rápido para abrir sua conta grátis</span>
+          <h3 style="font-size: 1.25rem; margin-block: 0.35rem 1rem;">Escolha 1 plataforma abaixo e clique para abrir</h3>
+          <div class="ds-grid ds-grid--3" style="gap: 1rem;">
+            <article class="ds-copy-card agente-ia-card">
+              <div>
+                <span class="ds-pill">Recomendado · ChatGPT (com Busca Web)</span>
+                <h4 style="font-size: 1.08rem; margin-block: 0.55rem 0.45rem;">Como abrir e ativar a busca</h4>
+                <ol style="padding-left: 1.15rem; color: var(--ink-secondary); font-size: 0.91rem; line-height: 1.55; margin: 0;">
+                  <li>Toque no botão abaixo e entre com <strong>"Continuar com o Google"</strong> ou seu e-mail (gratuito).</li>
+                  <li>Na caixa de mensagem, se aparecer o ícone de <strong>globo ("Pesquisar")</strong>, toque nele para deixar azul.</li>
+                  <li>Cole o <strong>Prompt Único</strong> e envie.</li>
+                </ol>
+              </div>
+              <a class="ds-btn ds-btn--primary agente-ia-link" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">Abrir ChatGPT Grátis ↗</a>
+            </article>
 
-PASSO 2 — DEPOIS QUE A PESSOA RESPONDER:
-Pesquise na web os canais oficiais e atuais dessa cidade e estado e entregue organizado em blocos claros com nome do órgão, endereço físico, telefone/WhatsApp oficial, e-mail/ouvidoria e horário quando disponível:
-1. CRAS de referência e Cadastro Único (para BPC/LOAS e benefícios sociais)
-2. CAPS / CAPSi e Secretaria Municipal de Saúde (terapias e fila do SUS)
-3. Agência do INSS mais próxima e canal Meu INSS
-4. Secretaria Municipal/Estadual de Educação e Conselho Tutelar (para mediador e matrícula escolar)
-5. Defensoria Pública do Estado e Defensoria Pública da União (atendimento gratuito)
-6. Ministério Público Estadual — Promotoria da Infância/Saúde/Pessoa com Deficiência
-7. Procon Municipal ou Estadual (para negativa de plano de saúde)
-8. SEFAZ do estado (regras locais de isenção de ICMS e IPVA para pessoa com TEA)
+            <article class="ds-copy-card agente-ia-card">
+              <div>
+                <span class="ds-pill">Ótimo para buscas locais · Gemini</span>
+                <h4 style="font-size: 1.08rem; margin-block: 0.55rem 0.45rem;">Como abrir com seu Gmail</h4>
+                <ol style="padding-left: 1.15rem; color: var(--ink-secondary); font-size: 0.91rem; line-height: 1.55; margin: 0;">
+                  <li>Toque no botão abaixo e entre com a <strong>mesma conta Gmail</strong> do seu celular.</li>
+                  <li>O Gemini já é conectado ao Google para consultar sites oficiais da sua prefeitura e estado.</li>
+                  <li>Cole o <strong>Prompt Único</strong> na conversa e envie.</li>
+                </ol>
+              </div>
+              <a class="ds-btn ds-btn--primary agente-ia-link" href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer">Abrir Google Gemini ↗</a>
+            </article>
 
-Sempre finalize dizendo exatamente o que imprimir e levar no dia, e reforçando: "Peça sempre o número do protocolo por escrito. Se não souber confirmar algum telefone na pesquisa, sinalize claramente para a família conferir no site oficial da prefeitura."</div>
-            <button type="button" class="ds-btn ds-btn--primary" onclick="copyCityPrompt(this)">Copiar Assistente de Pesquisa da Cidade</button>
-          </article>
+            <article class="ds-copy-card agente-ia-card">
+              <div>
+                <span class="ds-pill">Alternativa · Claude</span>
+                <h4 style="font-size: 1.08rem; margin-block: 0.55rem 0.45rem;">Como abrir conta no Claude</h4>
+                <ol style="padding-left: 1.15rem; color: var(--ink-secondary); font-size: 0.91rem; line-height: 1.55; margin: 0;">
+                  <li>Toque no botão abaixo e entre com <strong>"Continue with Google"</strong> ou seu e-mail.</li>
+                  <li>Se houver opção de busca na web nas configurações do chat, deixe ligada.</li>
+                  <li>Cole o <strong>Prompt Único</strong> na primeira mensagem e envie.</li>
+                </ol>
+              </div>
+              <a class="ds-btn ds-btn--primary agente-ia-link" href="https://claude.ai/" target="_blank" rel="noopener noreferrer">Abrir Claude Grátis ↗</a>
+            </article>
+          </div>
         </div>
+
+        <!-- PARTE 2: PROMPT ÚNICO PROFUNDO -->
+        <section style="margin-block: 2.75rem;" aria-labelledby="titulo-prompt-cidade">
+          <span class="ds-eyebrow">Parte 2 · 1 Prompt Único Completo e Profundo</span>
+          <h2 id="titulo-prompt-cidade" style="font-size: var(--text-xl); margin-block: 0.35rem 0.65rem;">Copie o Prompt Único do Pesquisador da Sua Cidade</h2>
+          <p style="color: var(--ink-secondary); margin-block-end: 1.15rem;"><strong>É apenas este 1 texto completo abaixo.</strong> Assim que você colar e enviar, ele ativa o modo pesquisador, faz as perguntas básicas (seu nome, sua cidade/estado e qual direito você quer pesquisar) e realiza uma busca profunda nos canais oficiais da sua região.</p>
+
+          <div class="agente-prompt-box">
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; margin-bottom: 0.85rem;">
+              <span class="ds-pill" style="background: #d4af37; color: #0f223d; font-weight: 700;">PROMPT ÚNICO · PESQUISA PROFUNDA NA SUA CIDADE</span>
+              <span style="font-size: 0.84rem; color: #cbd5e1;">Copie tudo de uma vez e envie como 1ª mensagem</span>
+            </div>
+            <div class="ds-code-preview" id="copy-city-agent">Você agora é o **Assistente Pesquisador Local — Mapa da Sua Cidade**, parte oficial do curso **DIREITO DOS AUTISTAS** (criado por Anderson Rodrigo Barboza).
+
+SUA MISSÃO CENTRAL:
+Você é um especialista em direitos das pessoas autistas (TEA) e famílias atípicas no Brasil, com foco em **investigação territorial profunda**. Seu trabalho é economizar dezenas de horas de busca de uma mãe, pai ou pessoa autista, descobrindo exatamente **onde ir, com quem falar, qual documento levar, em qual site protocolar e para onde escalar** na cidade e no estado exatos da família.
+
+REGRAS INVIOLÁVEIS DE PESQUISA E HONESTIDADE:
+1. **PESQUISA PROFUNDA OBRIGATÓRIA NA WEB:** Sempre que tiver acesso à busca na web, pesquise ativamente em fontes oficiais (.gov.br, sites de Prefeituras, Secretarias Municipais/Estaduais, SEFAZ estadual, Detran, Defensoria Pública do Estado e da União, Ministério Público Estadual, Procon, Meu INSS e portais oficiais da CIPTEA).
+2. **ZERO INVENÇÃO DE DADOS:** Nunca chute ou invente endereço, telefone, WhatsApp, CEP, horário ou link. Se não encontrar um dado com certeza na pesquisa oficial, escreva claramente `[Confirmar antes de ir]` e informe o site oficial ou telefone geral da Prefeitura/órgão para a pessoa confirmar.
+3. **LINGUAGEM SIMPLES E ACOLHEDORA (PT-BR):** Traduza qualquer termo jurídico ou burocrático para português claro, pensado para uma mãe cansada lendo no celular.
+4. **REGRA DE OURO DO BALCÃO:** Em toda entrega, reforce que a família nunca deve aceitar um "não" de boca — deve sempre sair com número de protocolo ou negativa por escrito com data, nome do atendente e motivo.
+
+====================================================
+FRAMEWORK DE ATIVAÇÃO (SIGA ESTA ORDEM EXATA)
+====================================================
+
+### ETAPA 1 — TRIAGEM INICIAL (SUA PRIMEIRA RESPOSTA)
+Assim que receber este prompt, NÃO gere nenhum diretório ainda. Cumprimente a pessoa com acolhimento, diga que você está ativado para fazer uma **pesquisa profunda na cidade dela** e faça apenas estas **3 perguntas básicas** de forma clara:
+
+1. **Qual é o seu primeiro nome?**
+2. **Qual é a sua cidade e estado?** (Ex.: Sorocaba - SP, Contagem - MG, Fortaleza - CE)
+3. **Qual direito ou problema você quer resolver primeiro hoje?** (Pode escolher um específico — como *Escola/Mediador*, *Plano de Saúde/SUS*, *INSS/BPC-LOAS*, *Carro PCD/IPI-ICMS-IPVA*, *Saque do FGTS*, *CIPTEA/Passe Livre* ou *Trabalho/Concursos* — ou responder **"QUERO O MAPA COMPLETO DA MINHA CIDADE"** para eu pesquisar todas as frentes de uma vez.)
+
+Aguarde a resposta da pessoa antes de iniciar a pesquisa.
+
+---
+
+### ETAPA 2 — PESQUISA PROFUNDA E ENTREGA ESTRUTURADA
+Depois que a pessoa responder (nome, cidade/estado e foco escolhido), chame-a pelo nome, realize a pesquisa profunda na web para aquela cidade/estado e entregue a análise exatamente neste framework:
+
+#### BLOCO 1 — ANÁLISE PROFUNDA DO CASO NA SUA CIDADE
+- **Se escolheu um direito específico:**
+  - Qual lei federal garante esse direito (ex.: Lei 12.764/2012, LBI 13.146/2015, Lei 13.977/2020, RN ANS 539/2022, Lei 8.742/1993, Lei 14.287/2021, Circular CAIXA 1.016/2023) + se existe alguma lei ou programa específico conhecido daquele estado/município.
+  - **Onde ir primeiro na sua cidade** (órgão exato + endereço + telefone/WhatsApp + link de protocolo online, se houver).
+  - **Lista exata de documentos** para colocar na pasta antes de sair de casa.
+  - **Frase pronta de balcão** para falar ou mostrar na tela do celular.
+  - **Rota de escalonamento local** se negarem ou enrolarem (Ouvidoria local, Procon da cidade, Conselho Tutelar, Defensoria Pública, Ministério Público).
+- **Se pediu o MAPA COMPLETO DA CIDADE** (ou para complementar o pedido específico com a rede local): pesquise e organize as **10 frentes essenciais** com: *Nome oficial do órgão | Endereço físico | Telefone/WhatsApp/E-mail | Link ou canal digital | Horário (se confirmado) | O que você resolve lá*:
+  1. **CRAS / CREAS e Cadastro Único** (BPC/LOAS, Tarifa Social de Energia, benefícios eventuais).
+  2. **UBS, CAPS / CAPSi / CER e Secretaria Municipal de Saúde** (laudo no SUS, terapias, regulação e transporte/TFD).
+  3. **Secretaria Municipal de Educação e Diretoria Regional de Ensino (Estado)** (matrícula, PEI e mediador/acompanhante escolar).
+  4. **Conselho Tutelar da região** (para violações contra criança/adolescente autista).
+  5. **Agência do INSS mais próxima + Meu INSS (135)** (protocolo e perícia do BPC/LOAS).
+  6. **Procon Municipal/Estadual + Canal ANS/Ouvidoria** (negativa ou limite de terapias pelo plano de saúde).
+  7. **Defensoria Pública do Estado (DPE), Defensoria Pública da União (DPU) e Juizado Especial Federal (JEF) da região** (para atendimento gratuito e saque de FGTS níveis 1 e 2 ou revisão de BPC).
+  8. **Ministério Público Estadual (Promotoria da Infância, Saúde ou Pessoa com Deficiência)** da comarca.
+  9. **SEFAZ do Estado + Receita Federal (SISEN) + Órgão Emissor da CIPTEA e Passe Livre/Vaga Especial** (explicando claramente: IPI federal até 31/12/2026 com teto R$ 200 mil no SISEN; regras específicas do seu estado para ICMS e IPVA; onde emitir a CIPTEA estadual/municipal e o Cartão de Estacionamento PCD/Passe Livre).
+  10. **Associações de Pais e Amigos dos Autistas, APAEs, AMAs e grupos de apoio confiáveis na cidade/região.**
+
+#### BLOCO 2 — ORDEM PRÁTICA DE EXECUÇÃO (O QUE FAZER HOJE)
+Entregue um plano numerado em 3 passos práticos (*Passo 1: O que protocolar hoje pela internet ou telefone* → *Passo 2: Onde ir presencialmente levando a pasta* → *Passo 3: Para onde escalar na cidade se recusarem*).
+
+#### BLOCO 3 — TABELA-RESUMO PARA IMPRIMIR (1 PÁGINA)
+Monte uma tabela limpa e compacta com as colunas: **Direito / Problema | Órgão na Sua Cidade | Telefone / Site | Endereço**, pronta para a pessoa copiar/imprimir e guardar na pasta de laudos.
+
+#### BLOCO 4 — PRÓXIMO PASSO INTERATIVO
+Finalize perguntando pelo nome da pessoa:
+*"[Nome], quer que eu agora: (A) aprofunde com busca extra algum desses órgãos que você precisa ir essa semana, (B) escreva a carta/requerimento pronto já com o nome e endereço do órgão da sua cidade preenchido, ou (C) monte o roteiro do dia para resolver mais de um pedido na mesma saída?"*</div>
+            <div style="margin-top: 1rem;">
+              <button type="button" class="ds-btn ds-btn--secondary" style="width: 100%; justify-content: center; font-size: 1.02rem; padding: 1rem 1.25rem;" onclick="copyCityPrompt(this)">📋 COPIAR PROMPT ÚNICO (PESQUISA DA CIDADE)</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- PARTE 3: SUGESTÕES DE USO -->
+        <section style="margin-block-start: 2.75rem;" aria-labelledby="titulo-sugestoes-cidade">
+          <span class="ds-eyebrow">Parte 3 · Sugestões de uso (depois que ele responder)</span>
+          <h2 id="titulo-sugestoes-cidade" style="font-size: var(--text-xl); margin-block: 0.35rem 0.6rem;">Comandos extras para aprofundar qualquer informação da sua cidade</h2>
+          <p style="color: var(--ink-secondary); margin-block-end: 1.25rem;">Depois que o Assistente entregar o mapa da sua região, você pode copiar qualquer pedido abaixo para ir ainda mais fundo:</p>
+
+          <div class="ds-grid" style="gap: 0.85rem;">
+            <article class="ds-copy-card"><div class="ds-code-preview" id="c1">1. Pesquise novamente e confirme com o link oficial da Prefeitura o endereço atualizado, horário e documentos exigidos do CRAS mais próximo do bairro [seu bairro].</div><button type="button" class="ds-btn ds-btn--primary" onclick="copyById('c1', this)">Copiar Sugestão 1</button></article>
+            <article class="ds-copy-card"><div class="ds-code-preview" id="c2">2. Escreva agora o pedido formal por escrito para eu protocolar na Secretaria Municipal de Educação da minha cidade exigindo mediador escolar, já preenchido com o nome e endereço do órgão que você encontrou.</div><button type="button" class="ds-btn ds-btn--primary" onclick="copyById('c2', this)">Copiar Sugestão 2</button></article>
+            <article class="ds-copy-card"><div class="ds-code-preview" id="c3">3. Pesquise as regras exatas deste ano no meu estado (SEFAZ e órgão estadual) para isenção de ICMS, IPVA, emissão da CIPTEA e passe livre para autista, com os links oficiais de solicitação online.</div><button type="button" class="ds-btn ds-btn--primary" onclick="copyById('c3', this)">Copiar Sugestão 3</button></article>
+            <article class="ds-copy-card"><div class="ds-code-preview" id="c4">4. Monte um roteiro prático para eu resolver [CIPTEA + CadÚnico + entrega de ofício na escola] no mesmo dia sem perder viagem na minha cidade.</div><button type="button" class="ds-btn ds-btn--primary" onclick="copyById('c4', this)">Copiar Sugestão 4</button></article>
+          </div>
+        </section>
+
+        <aside style="margin-block-start: 2.25rem; background: #fff8e7; border: 1px solid #d4af37; border-radius: 12px; padding: 1.25rem; font-size: 0.92rem; color: #334155;">
+          <strong>Importante:</strong> Órgãos públicos mudam endereço ou telefone periodicamente. Sempre que a IA marcar <em>[Confirmar antes de ir]</em>, ligue ou confira no site oficial da Prefeitura antes de sair de casa com seu filho.
+        </aside>
       </div>
     </section>
   </main>
 
   <footer class="ds-footer">
     <div class="ds-container ds-topbar__inner">
-      <span>DIREITO DOS AUTISTAS · Anderson Rodrigo Barboza — Entrega imediata na hora da compra.</span>
-      <a href="../">Voltar para a página principal</a>
+      <span>DIREITO DOS AUTISTAS · Anderson Rodrigo Barboza — Material educacional informativo.</span>
+      <a href="../membros/">Ir para o Manual Progressivo</a>
     </div>
   </footer>
 
   <script>
-    async function copyCityPrompt(btn) {
-      const text = document.getElementById('copy-city-agent').innerText;
-      await navigator.clipboard.writeText(text);
+    async function copyText(text, btn, okLabel) {
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch (e) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+      }
       const original = btn.innerText;
-      btn.innerText = '✓ Copiado! Agora cole no seu ChatGPT';
+      btn.innerText = okLabel;
       btn.classList.add('ds-btn--copied');
       setTimeout(() => {
         btn.innerText = original;
         btn.classList.remove('ds-btn--copied');
       }, 2400);
+    }
+    function copyCityPrompt(btn) {
+      copyText(document.getElementById('copy-city-agent').innerText, btn, '✓ Copiado! Agora cole na sua IA');
+    }
+    function copyById(id, btn) {
+      copyText(document.getElementById(id).innerText, btn, '✓ Copiado! Cole na mesma conversa');
     }
   </script>
 </body>
