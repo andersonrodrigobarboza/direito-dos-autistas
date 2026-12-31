@@ -10,13 +10,39 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/design-system.css">
   <style>
+    .agente-hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(220px, 280px);
+      gap: 2rem;
+      align-items: center;
+    }
+    .agente-hero-img {
+      width: 100%;
+      max-width: 280px;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 16px;
+      border: 2px solid #d4af37;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+      display: block;
+      margin-inline: auto;
+    }
     .agente-flow {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 1rem;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
+      align-items: center;
+      gap: 0.75rem;
       margin-block: 1.5rem 2.25rem;
     }
+    .agente-flow__arrow {
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: #b45309;
+      text-align: center;
+      line-height: 1;
+    }
     .agente-flow__step {
+      height: 100%;
       background: #ffffff;
       border: 1px solid #dbe3ef;
       border-radius: 14px;
@@ -81,10 +107,49 @@
     .btn-pulse {
       animation: pulseCta 1.9s infinite;
     }
+    .btn-cta-ux {
+      background: linear-gradient(135deg, #facc15 0%, #eab308 100%) !important;
+      color: #0f223d !important;
+      font-weight: 800 !important;
+      border: 2px solid #fef08a !important;
+      box-shadow: 0 10px 26px rgba(250, 204, 21, 0.35);
+      display: inline-flex !important;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      letter-spacing: 0.01em;
+    }
+    .btn-cta-ux:hover {
+      background: linear-gradient(135deg, #fde047 0%, #f59e0b 100%) !important;
+    }
+    .btn-cta-chatgpt {
+      background: #0ea5e9 !important;
+      color: #ffffff !important;
+      font-weight: 800 !important;
+      border: 2px solid #7dd3fc !important;
+      display: inline-flex !important;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+    }
+    .agente-cta-hint {
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: #fef08a;
+      margin: 0 0 0.55rem;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .click-icon {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+    }
     .btn-pulse-green {
       background: #16a34a !important;
       color: #ffffff !important;
-      border-color: #15803d !important;
+      border-color: #86efac !important;
       animation: pulseGreen 1.7s infinite;
     }
     .agente-flow-arrows {
@@ -124,8 +189,15 @@
       color: #14532d;
     }
     @media (max-width: 760px) {
+      .agente-hero-grid {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+      }
       .agente-flow {
         grid-template-columns: 1fr;
+      }
+      .agente-flow__arrow {
+        transform: rotate(90deg);
       }
       .agente-flow-arrows {
         grid-template-columns: 1fr;
@@ -157,9 +229,16 @@
   <main>
     <section class="ds-section ds-section--navy">
       <div class="ds-container--narrow">
-        <span class="ds-eyebrow ds-eyebrow--gold">Adicional de Escalonamento Local · Pesquisa Profunda</span>
-        <h1 style="font-size: var(--text-2xl); margin-block-end: 1rem;">Assistente de IA "Mapa da Sua Cidade": descubra onde ir e onde protocolar cada direito na sua região</h1>
-        <p style="font-size: var(--text-lg); max-inline-size: 62ch;">Você não precisa passar horas procurando endereços e telefones no Google. Copie <strong>1 único Prompt Completo</strong>, cole no seu <strong>ChatGPT</strong> grátis com busca na web, responda seu nome, sua cidade e o direito que precisa — e receba uma análise profunda com endereços, telefones, canais oficiais e a ordem exata de onde ir.</p>
+        <div class="agente-hero-grid">
+          <div>
+            <span class="ds-eyebrow ds-eyebrow--gold">Adicional de Escalonamento Local · Pesquisa Profunda</span>
+            <h1 style="font-size: var(--text-2xl); margin-block-end: 1rem;">Assistente de IA "Mapa da Sua Cidade": descubra onde ir e onde protocolar cada direito na sua região</h1>
+            <p style="font-size: var(--text-lg); max-inline-size: 62ch;">Você não precisa passar horas procurando endereços e telefones no Google. Copie <strong>1 único Prompt Completo</strong>, cole no seu <strong>ChatGPT</strong> grátis com busca na web, responda seu nome, sua cidade e o direito que precisa — e receba uma análise profunda com endereços, telefones, canais oficiais e a ordem exata de onde ir.</p>
+          </div>
+          <div>
+            <img class="agente-hero-img" src="../assets/agente-defensor-perfil.png" alt="Assistente Defensor dos Autistas segurando a Constituição Federal e o escudo da justiça ao lado de famílias atípicas" width="280" height="280">
+          </div>
+        </div>
       </div>
     </section>
 
@@ -177,11 +256,13 @@
               <h3 style="font-size: 1.08rem; margin: 0 0 0.4rem;">Entre no ChatGPT grátis</h3>
               <p style="color: var(--ink-secondary); font-size: 0.92rem; margin: 0;">Clique no botão do <strong>ChatGPT</strong> abaixo e entre grátis com sua conta Google ou e-mail em 1 minuto.</p>
             </div>
+            <div class="agente-flow__arrow" aria-hidden="true">➔</div>
             <div class="agente-flow__step" role="listitem">
               <div class="agente-flow__num">2</div>
               <h3 style="font-size: 1.08rem; margin: 0 0 0.4rem;">Copie e cole o Prompt Único</h3>
-              <p style="color: var(--ink-secondary); font-size: 0.92rem; margin: 0;">Toque no botão da <strong>Parte 2</strong>, cole o texto na conversa nova (no ChatGPT, ligue o ícone de globo <em>"Pesquisar"</em> se aparecer) e aperte <strong>Enviar</strong>.</p>
+              <p style="color: var(--ink-secondary); font-size: 0.92rem; margin: 0;">Toque no botão dourado da <strong>Parte 2</strong>, cole o texto na conversa nova (no ChatGPT, ligue o ícone de globo <em>"Pesquisar"</em> se aparecer) e aperte <strong>Enviar</strong>.</p>
             </div>
+            <div class="agente-flow__arrow" aria-hidden="true">➔</div>
             <div class="agente-flow__step" role="listitem">
               <div class="agente-flow__num">3</div>
               <h3 style="font-size: 1.08rem; margin: 0 0 0.4rem;">Responda às 3 perguntas dele</h3>
@@ -202,7 +283,11 @@
                 <li>Cole o <strong>Prompt Único</strong> da Parte 2 e envie.</li>
               </ol>
             </div>
-            <a class="ds-btn ds-btn--primary agente-ia-link" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">Abrir ChatGPT Grátis ↗</a>
+            <p style="font-size: 0.9rem; font-weight: 600; color: #0f223d; margin: 0.75rem 0 0.4rem;">Quando estiver pronto, toque no botão azul abaixo para abrir o site oficial:</p>
+            <a class="ds-btn ds-btn--primary agente-ia-link btn-cta-chatgpt" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">
+              <svg class="click-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11V6a2 2 0 0 1 4 0v5"/><path d="M13 10V5a2 2 0 0 1 4 0v6"/><path d="M17 11V7a2 2 0 0 1 4 0v7a6 6 0 0 1-6 6h-2a6 6 0 0 1-5.2-3l-2.4-4.2a1.8 1.8 0 0 1 2.9-2.1L9 13"/></svg>
+              CLIQUE AQUI PARA ABRIR O CHATGPT GRÁTIS ↗
+            </a>
           </article>
         </div>
 
@@ -288,11 +373,21 @@ Monte uma tabela limpa e compacta com as colunas: **Direito / Problema | Órgão
 Finalize perguntando pelo nome da pessoa:
 *"[Nome], quer que eu agora: (A) aprofunde com busca extra algum desses órgãos que você precisa ir essa semana, (B) escreva a carta/requerimento pronto já com o nome e endereço do órgão da sua cidade preenchido, ou (C) monte o roteiro do dia para resolver mais de um pedido na mesma saída?"*</textarea>
 
-            <button type="button" id="btn-copy-city" class="ds-btn ds-btn--secondary btn-pulse" style="width: 100%; justify-content: center; font-size: 1.08rem; padding: 1.15rem 1.25rem;" onclick="copyCityPrompt(this)">📋 PASSO 1: TOCAR PARA COPIAR O PESQUISADOR</button>
+            <p class="agente-cta-hint">
+              <svg class="click-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+              Passo 1: toque no botão amarelo abaixo para copiar o Pesquisador inteiro para o seu celular:
+            </p>
+            <button type="button" id="btn-copy-city" class="ds-btn btn-cta-ux btn-pulse" style="width: 100%; font-size: 1.08rem; padding: 1.15rem 1.25rem;" onclick="copyCityPrompt(this)">
+              <svg class="click-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11V6a2 2 0 0 1 4 0v5"/><path d="M13 10V5a2 2 0 0 1 4 0v6"/><path d="M17 11V7a2 2 0 0 1 4 0v7a6 6 0 0 1-6 6h-2a6 6 0 0 1-5.2-3l-2.4-4.2a1.8 1.8 0 0 1 2.9-2.1L9 13"/></svg>
+              PASSO 1: CLIQUE AQUI PARA COPIAR O PESQUISADOR
+            </button>
 
             <div id="confirm-copy-city" class="agente-confirm-box" aria-live="polite">
-              <p id="confirm-copy-city-text" style="margin: 0 0 0.85rem; font-size: 0.96rem; line-height: 1.5;"><strong>Aguardando seu clique acima:</strong> assim que tocar no botão dourado, o Pesquisador da Sua Cidade vai direto para a memória do seu celular.</p>
-              <a id="cta-open-chatgpt-city" class="ds-btn ds-btn--primary agente-ia-link" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer" style="padding: 1rem 1.25rem; font-size: 1.02rem;">PASSO 2: Abrir ChatGPT para Colar e Enviar ↗</a>
+              <p id="confirm-copy-city-text" style="margin: 0 0 0.85rem; font-size: 0.96rem; line-height: 1.5;"><strong>Passo 2 (depois de copiar acima):</strong> assim que tocar no botão amarelo, o Pesquisador da Sua Cidade vai para a memória do seu celular e você abre o ChatGPT logo abaixo.</p>
+              <a id="cta-open-chatgpt-city" class="ds-btn agente-ia-link btn-cta-chatgpt" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer" style="padding: 1rem 1.25rem; font-size: 1.02rem;">
+                <svg class="click-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11V6a2 2 0 0 1 4 0v5"/><path d="M13 10V5a2 2 0 0 1 4 0v6"/><path d="M17 11V7a2 2 0 0 1 4 0v7a6 6 0 0 1-6 6h-2a6 6 0 0 1-5.2-3l-2.4-4.2a1.8 1.8 0 0 1 2.9-2.1L9 13"/></svg>
+                PASSO 2: CLIQUE AQUI PARA ABRIR O CHATGPT E COLAR ↗
+              </a>
             </div>
           </div>
         </section>
@@ -304,10 +399,10 @@ Finalize perguntando pelo nome da pessoa:
           <p style="color: var(--ink-secondary); margin-block-end: 1.25rem;">Depois que o Assistente entregar o mapa da sua região, basta tocar para copiar qualquer pedido abaixo e colar direto na mesma conversa:</p>
 
           <div class="ds-grid" style="gap: 0.85rem;">
-            <article class="ds-copy-card"><div class="ds-code-preview" id="c1">1. Pesquise novamente e confirme com o link oficial da Prefeitura os endereços, telefones e horários atualizados dos CRAS e do Cadastro Único na minha cidade.</div><button type="button" class="ds-btn ds-btn--primary" onclick="copyById('c1', this)">Copiar Sugestão 1</button></article>
-            <article class="ds-copy-card"><div class="ds-code-preview" id="c2">2. Escreva agora o pedido formal por escrito para protocolar na Secretaria de Educação da minha cidade exigindo mediador escolar, já preenchido com o nome e endereço do órgão que você encontrou.</div><button type="button" class="ds-btn ds-btn--primary" onclick="copyById('c2', this)">Copiar Sugestão 2</button></article>
-            <article class="ds-copy-card"><div class="ds-code-preview" id="c3">3. Pesquise as regras exatas deste ano no meu estado (SEFAZ e órgão estadual) para isenção de ICMS, IPVA, emissão da CIPTEA e passe livre para autista, com os links oficiais de solicitação online.</div><button type="button" class="ds-btn ds-btn--primary" onclick="copyById('c3', this)">Copiar Sugestão 3</button></article>
-            <article class="ds-copy-card"><div class="ds-code-preview" id="c4">4. Monte um roteiro prático de deslocamento para resolver CIPTEA, Cadastro Único e protocolo na Secretaria de Educação no mesmo dia na minha cidade.</div><button type="button" class="ds-btn ds-btn--primary" onclick="copyById('c4', this)">Copiar Sugestão 4</button></article>
+            <article class="ds-copy-card"><div class="ds-code-preview" id="c1">1. Pesquise novamente e confirme com o link oficial da Prefeitura os endereços, telefones e horários atualizados dos CRAS e do Cadastro Único na minha cidade.</div><button type="button" class="ds-btn ds-btn--primary" onclick="copyById('c1', this)">👆 CLIQUE AQUI PARA COPIAR SUGESTÃO 1</button></article>
+            <article class="ds-copy-card"><div class="ds-code-preview" id="c2">2. Escreva agora o pedido formal por escrito para protocolar na Secretaria de Educação da minha cidade exigindo mediador escolar, já preenchido com o nome e endereço do órgão que você encontrou.</div><button type="button" class="ds-btn ds-btn--primary" onclick="copyById('c2', this)">👆 CLIQUE AQUI PARA COPIAR SUGESTÃO 2</button></article>
+            <article class="ds-copy-card"><div class="ds-code-preview" id="c3">3. Pesquise as regras exatas deste ano no meu estado (SEFAZ e órgão estadual) para isenção de ICMS, IPVA, emissão da CIPTEA e passe livre para autista, com os links oficiais de solicitação online.</div><button type="button" class="ds-btn ds-btn--primary" onclick="copyById('c3', this)">👆 CLIQUE AQUI PARA COPIAR SUGESTÃO 3</button></article>
+            <article class="ds-copy-card"><div class="ds-code-preview" id="c4">4. Monte um roteiro prático de deslocamento para resolver CIPTEA, Cadastro Único e protocolo na Secretaria de Educação no mesmo dia na minha cidade.</div><button type="button" class="ds-btn ds-btn--primary" onclick="copyById('c4', this)">👆 CLIQUE AQUI PARA COPIAR SUGESTÃO 4</button></article>
           </div>
         </section>
 
