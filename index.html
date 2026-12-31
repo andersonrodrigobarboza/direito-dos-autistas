@@ -33,6 +33,35 @@
   <main>
     <!-- SEÇÃO 1: HERO -->
     <section class="hero">
+      <div class="hero-bg-ambient" aria-hidden="true">
+        <!-- Balança da Justiça grande ao fundo -->
+        <svg class="hero-bg-scales" viewBox="0 0 240 240" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M120 26v182"/>
+          <path d="M48 64h144"/>
+          <path d="M48 64l-26 62h52l-26-62z"/>
+          <path d="M192 64l-26 62h52l-26-62z"/>
+          <path d="M20 126c0 14 12 24 28 24s28-10 28-24H20z"/>
+          <path d="M164 126c0 14 12 24 28 24s28-10 28-24h-56z"/>
+          <path d="M78 208h84"/>
+          <circle cx="120" cy="24" r="6"/>
+        </svg>
+        <!-- Cordão Autista (quebra-cabeça) com movimento lento e contínuo -->
+        <svg class="hero-bg-lanyard" viewBox="0 0 1440 220" fill="none" preserveAspectRatio="none">
+          <defs>
+            <pattern id="puzzleRibbon" x="0" y="0" width="96" height="44" patternUnits="userSpaceOnUse">
+              <rect x="0" y="8" width="24" height="28" rx="3" fill="#2563EB"/>
+              <circle cx="24" cy="22" r="5" fill="#2563EB"/>
+              <rect x="24" y="8" width="24" height="28" rx="3" fill="#FACC15"/>
+              <circle cx="48" cy="22" r="5" fill="#FACC15"/>
+              <rect x="48" y="8" width="24" height="28" rx="3" fill="#DC2626"/>
+              <circle cx="72" cy="22" r="5" fill="#DC2626"/>
+              <rect x="72" y="8" width="24" height="28" rx="3" fill="#16A34A"/>
+              <circle cx="96" cy="22" r="5" fill="#16A34A"/>
+            </pattern>
+          </defs>
+          <path d="M-80 155 C 240 40, 520 205, 860 95 C 1120 12, 1300 135, 1520 65" stroke="url(#puzzleRibbon)" stroke-width="22" stroke-linecap="round" opacity="0.85"/>
+        </svg>
+      </div>
       <div class="ds-container hero__grid">
         <div>
           <span class="ds-pill ds-pill--dark">PARA MÃES, PAIS E AUTISTAS ADULTOS · GUIA PRÁTICO DE BALCÃO</span>
@@ -114,34 +143,6 @@
       </div>
     </section>
 
-    <!-- SEÇÃO 3B: EXEMPLO REAL NA PRÁTICA (ANTES X DEPOIS NO BALCÃO) -->
-    <section class="ds-section ds-section--deferred" id="exemplo-real" style="padding-top: 0;">
-      <div class="ds-container">
-        <div style="max-inline-size: 68ch; margin-block-end: 1.75rem;">
-          <span class="ds-eyebrow">VEJA UM EXEMPLO REAL NA PRÁTICA</span>
-          <h2 style="font-size: var(--text-2xl);">O que você fala e entrega no balcão em 2 minutos (sem brigar e sem gaguejar)</h2>
-          <p style="color: var(--ink-secondary); margin-top: 0.5rem;">Em vez de prometer teoria, veja um trecho real de como o guia funciona quando você ouve um "não" na escola:</p>
-        </div>
-        <div class="example-split">
-          <article class="ds-card example-card example-card--before">
-            <span class="ds-benefit-tag" style="background: #fee2e2; color: #991b1b;">✕ COMO ACONTECE HOJE (SEM O GUIA)</span>
-            <h3 style="font-size: 1.15rem; margin-block: 0.85rem 0.5rem;">O atendente olha para você e diz de boca:</h3>
-            <p class="example-quote">"Infelizmente a escola não tem mediador. Se a família quiser acompanhante na sala, precisa pagar por fora."</p>
-            <p style="font-size: var(--text-sm); color: var(--ink-secondary);">Sem saber o artigo da lei e sem um pedido escrito na mão, a mãe sai chorando, sem prova nenhuma de que pediu — e a escola continua negando.</p>
-          </article>
-          <article class="ds-card example-card example-card--after">
-            <span class="ds-benefit-tag">✓ COM O GUIA ABERTO NO SEU CELULAR</span>
-            <h3 style="font-size: 1.15rem; margin-block: 0.85rem 0.5rem;">1. Você mostra a lei e lê a frase pronta:</h3>
-            <p class="example-quote">"Entendi. Só preciso que a escola registre essa resposta por escrito no meu protocolo, porque a Lei Berenice Piana (12.764/2012, art. 3º) e a LBI (13.146/2015, art. 28) proíbem cobrar taxa extra ou negar o acompanhante especializado."</p>
-            <div class="letter-preview">
-              <div class="letter-preview__label">2. Trecho real da Carta Pronta que você entrega em 2 vias:</div>
-              <p>"À Direção da <strong>[Nome da Escola]</strong> — Eu, <strong>[Seu Nome]</strong>, responsável por <strong>[Nome do Filho]</strong>, estudante com diagnóstico de TEA (CID-11 6A02), solicito formalmente a disponibilização de acompanhante especializado (mediador escolar) sem custo adicional, nos termos da Lei 12.764/2012 e Lei 13.146/2015, requerendo resposta formal por escrito em até 5 dias úteis..."</p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
     <!-- SEÇÃO 4: OS 4 CENÁRIOS -->
     <section class="ds-section ds-section--sand ds-section--deferred" id="cenarios">
       <div class="ds-container">
@@ -153,6 +154,9 @@
         <div class="ds-grid ds-grid--2">
           <article class="ds-card cena-card">
             <div>
+              <div class="cena-card__media">
+                <img src="assets/cena-1-escola.jpg" alt="Criança autista com cordão de quebra-cabeça acompanhada por mediadora escolar na sala de aula" width="640" height="360" loading="lazy">
+              </div>
               <span class="ds-pill">1. ESCOLA (PÚBLICA OU PARTICULAR)</span>
               <h3 style="font-size: 1.28rem; margin-block: 0.85rem 0.5rem;">"Não temos mediador escolar; se quiser, os pais pagam por fora."</h3>
               <p style="font-size: var(--text-sm); color: var(--ink-secondary);"><strong>A realidade da lei:</strong> A Lei Berenice Piana (12.764/2012) e a LBI (13.146/2015) proíbem cobrar taxa extra ou mensalidade maior pelo acompanhante especializado.</p>
@@ -163,6 +167,9 @@
 
           <article class="ds-card cena-card">
             <div>
+              <div class="cena-card__media">
+                <img src="assets/cena-2-saude.jpg" alt="Família garantindo terapias de plano de saúde e SUS sem limite arbitrário de sessões" width="640" height="360" loading="lazy">
+              </div>
               <span class="ds-pill">2. PLANO DE SAÚDE E SUS</span>
               <h3 style="font-size: 1.28rem; margin-block: 0.85rem 0.5rem;">"Seu contrato tem limite de 12 sessões de terapia por ano."</h3>
               <p style="font-size: var(--text-sm); color: var(--ink-secondary);"><strong>A realidade da lei:</strong> A Resolução Normativa 539/2022 da ANS e a Lei 14.454/2022 garantem cobertura de terapias com evidência científica indicadas pelo médico (ABA, fono, TO), sem limite arbitrário.</p>
@@ -173,6 +180,9 @@
 
           <article class="ds-card cena-card">
             <div>
+              <div class="cena-card__media">
+                <img src="assets/cena-3-inss.jpg" alt="Família organizando documentos e comprovantes para pedido de BPC/LOAS no INSS" width="640" height="360" loading="lazy">
+              </div>
               <span class="ds-pill">3. INSS E BPC/LOAS</span>
               <h3 style="font-size: 1.28rem; margin-block: 0.85rem 0.5rem;">"Benefício negado porque a renda passou ou a avaliação foi genérica."</h3>
               <p style="font-size: var(--text-sm); color: var(--ink-secondary);"><strong>A realidade da lei:</strong> A avaliação precisa considerar as barreiras reais da pessoa autista — e gastos contínuos com terapias, remédios e fraldas não fornecidos pelo SUS podem ser abatidos da conta (inclusive nos Juizados Especiais Federais ou via Defensoria Pública da União).</p>
@@ -183,6 +193,9 @@
 
           <article class="ds-card cena-card">
             <div>
+              <div class="cena-card__media">
+                <img src="assets/cena-4-carro.jpg" alt="Isenção de IPI, ICMS e IPVA na compra de carro PCD, saque de FGTS e deduções no IR" width="640" height="360" loading="lazy">
+              </div>
               <span class="ds-pill">4. CARRO PCD, FGTS, IR E TARIFA SOCIAL</span>
               <h3 style="font-size: 1.28rem; margin-block: 0.85rem 0.5rem;">"É tudo impossível ou precisa gastar fortunas com despachante."</h3>
               <p style="font-size: var(--text-sm); color: var(--ink-secondary);"><strong>IPI na compra de carro novo:</strong> Lei vigente até <strong>31/12/2026</strong>, teto de <strong>R$ 200 mil</strong> pelo <strong>SISEN</strong>. <strong>ICMS/IPVA:</strong> regras variam conforme o seu estado e você aprende a conferir no seu. <strong>FGTS:</strong> direto na Caixa para <strong>TEA Nível 3</strong> (Circular 1.016/23) e via <strong>Juizado Especial Federal ou Defensoria Pública da União para Níveis 1 e 2</strong>, além de deduções no IR e Tarifa Social.</p>
@@ -192,6 +205,9 @@
 
           <article class="ds-card cena-card">
             <div>
+              <div class="cena-card__media">
+                <img src="assets/cena-5-ciptea.jpg" alt="Emissão de laudo médico, CIPTEA, CadÚnico e acesso a Passe Livre e prioridade" width="640" height="360" loading="lazy">
+              </div>
               <span class="ds-pill">5. CIPTEA, PASSE LIVRE E PRIORIDADE</span>
               <h3 style="font-size: 1.28rem; margin-block: 0.85rem 0.5rem;">"Ter o direito no papel, mas não saber emitir os documentos que abrem portas."</h3>
               <p style="font-size: var(--text-sm); color: var(--ink-secondary);"><strong>A realidade da lei:</strong> A Lei Romeo Mion (13.977/2020) garante a CIPTEA gratuita, atendimento prioritário e acesso a Passe Livre interestadual e municipal conforme regras aplicáveis.</p>
@@ -202,6 +218,9 @@
 
           <article class="ds-card cena-card">
             <div>
+              <div class="cena-card__media">
+                <img src="assets/cena-6-trabalho.jpg" alt="Pedidos formais no RH, adaptação de jornada de trabalho e direitos em concursos públicos" width="640" height="360" loading="lazy">
+              </div>
               <span class="ds-pill">6. TRABALHO, CONCURSOS E CIDADANIA</span>
               <h3 style="font-size: 1.28rem; margin-block: 0.85rem 0.5rem;">"Medo de perder o emprego ou não conseguir adaptar a jornada para cuidar do filho."</h3>
               <p style="font-size: var(--text-sm); color: var(--ink-secondary);"><strong>A realidade da lei:</strong> A legislação brasileira assegura adaptações razoáveis, cotas PCD para autistas adultos, proteção contra discriminação e redução de jornada para servidores que cuidam de dependentes autistas.</p>
@@ -405,8 +424,8 @@
       <div class="ds-container">
         <div style="text-align: center; max-inline-size: 66ch; margin-inline: auto; margin-block-end: 1.75rem;">
           <span class="ds-eyebrow">OLHE POR DENTRO ANTES DE ENTRAR</span>
-          <h2 style="font-size: var(--text-2xl);">Sem surpresa depois que paga: veja como é simples usar no celular</h2>
-          <p style="color: var(--ink-secondary); margin-top: 0.5rem;">Você não recebe um monte de texto difícil. Recebe telas organizadas para quem quer resolver o problema hoje:</p>
+          <h2 style="font-size: var(--text-2xl);">Veja como é simples usar no celular</h2>
+          <p style="color: var(--ink-secondary); margin-top: 0.5rem;">Você recebe telas organizadas para quem quer resolver o problema hoje:</p>
         </div>
         <div class="ds-grid ds-grid--3">
           <article class="ds-card peek-card">
@@ -434,7 +453,6 @@
             <h3 style="font-size: 1.12rem; margin-block: 0.5rem;">1 toque para copiar e perguntar</h3>
             <div class="peek-mock">
               <div class="peek-mock__bar">🤖 Defensor dos Autistas</div>
-              <div class="peek-mock__btn">📋 TOQUE AQUI PARA COPIAR</div>
               <p class="peek-mock__text" style="margin-top: 0.45rem;">"Cole no ChatGPT ou Gemini e escreva sua dúvida com suas palavras."</p>
             </div>
             <p style="font-size: var(--text-sm); color: var(--ink-secondary);">Feito para quem não entende de tecnologia conseguir usar em menos de 3 minutos.</p>
