@@ -3,12 +3,78 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Instalar Assistente de IA "Defensor dos Autistas" em 3 Minutos — DIREITO DOS AUTISTAS</title>
-  <meta name="description" content="Passo a passo simples de copiar e colar para instalar o seu Assistente de IA Defensor dos Autistas no ChatGPT, Gemini ou Claude.">
+  <title>Ativar Assistente de IA "Defensor dos Autistas" em 2 Minutos — DIREITO DOS AUTISTAS</title>
+  <meta name="description" content="Manual rápido para criar conta grátis no ChatGPT, Gemini ou Claude, copiar 1 prompt único e começar a tirar dúvidas sobre direitos dos autistas no celular.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/design-system.css">
+  <style>
+    .agente-flow {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+      margin-block: 1.5rem 2.25rem;
+    }
+    .agente-flow__step {
+      position: relative;
+      background: #ffffff;
+      border: 1px solid #dbe3ef;
+      border-radius: 14px;
+      padding: 1.25rem;
+      box-shadow: 0 8px 24px rgba(15, 34, 61, 0.05);
+    }
+    .agente-flow__num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      background: #0f223d;
+      color: #d4af37;
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 0.65rem;
+    }
+    .agente-ia-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.85rem;
+    }
+    .agente-ia-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      width: 100%;
+      text-decoration: none;
+      text-align: center;
+    }
+    .agente-prompt-box {
+      background: #0f223d;
+      color: #f8fafc;
+      border: 2px solid #d4af37;
+      border-radius: 16px;
+      padding: 1.5rem;
+    }
+    .agente-prompt-box .ds-code-preview {
+      background: rgba(255, 255, 255, 0.07);
+      color: #f8fafc;
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      max-height: 340px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      font-size: 0.92rem;
+      line-height: 1.55;
+    }
+    @media (max-width: 760px) {
+      .agente-flow {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
 </head>
 <body>
   <header class="ds-topbar">
@@ -31,7 +97,7 @@
     <div id="cpf-gate" style="max-width: 480px; width: calc(100% - 2rem); margin: 3rem auto; background: #fff; border: 1px solid #dbe3ef; border-radius: 16px; padding: 1.5rem; box-shadow: 0 18px 40px rgba(15,34,61,0.08);">
       <span class="ds-pill">Assistente de IA · Acesso do Aluno</span>
       <h1 style="font-size: 1.55rem; margin: 0.65rem 0 0.4rem;">Digite seu CPF para liberar seu Assistente</h1>
-      <p style="color: var(--ink-secondary); font-size: 0.95rem;">Validação rápida de 11 dígitos no seu aparelho para liberar os botões de copiar e colar.</p>
+      <p style="color: var(--ink-secondary); font-size: 0.95rem;">Validação rápida de 11 dígitos no seu aparelho para liberar o botão de copiar o seu Assistente.</p>
       <form id="cpf-form" novalidate>
         <input id="cpf-input" type="tel" inputmode="numeric" autocomplete="off" placeholder="000.000.000-00" maxlength="14" required style="width: 100%; font-size: 1.2rem; padding: 0.85rem 1rem; border: 2px solid #cbd5e1; border-radius: 10px; margin: 0.75rem 0 0.5rem;">
         <div id="cpf-error" role="alert" style="color: #b91c1c; font-size: 0.9rem; min-height: 1.3rem; font-weight: 600;"></div>
@@ -39,132 +105,164 @@
       </form>
       <p style="font-size: 0.82rem; color: #475569; margin-top: 0.9rem; line-height: 1.45;"><strong>Privacidade:</strong> seu CPF é validado apenas no seu aparelho — não armazenamos nem enviamos seus dados para fora.</p>
     </div>
+
     <div id="portal-content" style="display: none;">
-    <section class="ds-section ds-section--navy">
-      <div class="ds-container--narrow">
-        <span class="ds-eyebrow ds-eyebrow--gold">Bônus 1 · Instalação sem saber tecnologia</span>
-        <h1 style="font-size: var(--text-2xl); margin-block-end: 1rem;">Instale o seu Assistente de IA "Defensor dos Autistas" em 3 minutos</h1>
-        <p style="font-size: var(--text-lg); max-inline-size: 62ch;">Você não precisa programar nada. Só precisa copiar os blocos abaixo, colar no seu ChatGPT, Gemini ou Claude e fazer o teste rápido no final.</p>
-      </div>
-    </section>
-
-    <section class="ds-section">
-      <div class="ds-container--narrow">
-        <div class="ds-grid ds-grid--2" style="align-items: center; margin-block-end: 2.5rem;">
-          <div>
-            <span class="ds-eyebrow">Como funciona na prática</span>
-            <h2 style="font-size: var(--text-xl); margin-block-end: 0.75rem;">Respostas prontas na palma da mão antes de entrar no balcão</h2>
-            <p style="color: var(--ink-secondary);">Sempre que a escola, o plano de saúde, o INSS ou a concessionária inventarem uma desculpa, você pergunta para o seu assistente particular — e ele te entrega a lei, a frase exata e o próximo passo em segundos.</p>
-          </div>
-          <div class="ds-media-frame">
-            <img src="../assets/arsenal-kit-aberto.jpg" alt="Material oficial Direito dos Autistas com caderno jurídico, cordão de quebra-cabeça, cordão de girassol e celular" width="1344" height="756" loading="eager" fetchpriority="high">
-          </div>
+      <section class="ds-section ds-section--navy">
+        <div class="ds-container--narrow">
+          <span class="ds-eyebrow ds-eyebrow--gold">Bônus 1 · Sem complicação e 100% gratuito na IA</span>
+          <h1 style="font-size: var(--text-2xl); margin-block-end: 1rem;">Ative o seu Assistente de IA "Defensor dos Autistas" com 1 único texto</h1>
+          <p style="font-size: var(--text-lg); max-inline-size: 62ch;">Você não precisa programar, não precisa configurar vários blocos e não precisa pagar nada extra. É literalmente: <strong>abrir a IA grátis → colar 1 prompt único → enviar suas dúvidas</strong>.</p>
         </div>
+      </section>
 
-        <div class="ds-grid" style="gap: 1.5rem;">
-          <article class="ds-copy-card">
-            <span class="ds-pill">Passo 1 de 4 · Nome do Assistente</span>
-            <h3 style="font-size: 1.3rem; margin-block: 0.75rem 0.4rem;">Dê um nome ao seu assistente</h3>
-            <p style="color: var(--ink-secondary); font-size: var(--text-sm);"><strong>Conta gratuita?</strong> Você pode pular direto para o <strong>Passo 3</strong> e colar as instruções em uma conversa normal. Se usar ChatGPT (Explorar GPTs → Criar), Gemini (Gems → Novo Gem) ou Projeto no Claude, cole este nome:</p>
-            <div class="ds-code-preview" id="copy-name">Defensor dos Autistas — Direito dos Autistas</div>
-            <button type="button" class="ds-btn ds-btn--primary" onclick="copyBlock('copy-name', this)">Copiar Nome do Assistente</button>
-          </article>
+      <section class="ds-section">
+        <div class="ds-container--narrow">
+          <!-- PARTE 1: FLUXO VISUAL + MANUAL RÁPIDO PARA ABRIR A CONTA -->
+          <div style="margin-block-end: 2.5rem;">
+            <span class="ds-eyebrow">Parte 1 · Como funciona (é muito simples)</span>
+            <h2 style="font-size: var(--text-xl); margin-block: 0.35rem 0.65rem;">O fluxo completo em 3 passos no seu celular</h2>
+            <p style="color: var(--ink-secondary);">Mesmo que você nunca tenha usado Inteligência Artificial na vida, siga esta ordem uma única vez:</p>
 
-          <article class="ds-copy-card">
-            <span class="ds-pill">Passo 2 de 4 · Descrição</span>
-            <h3 style="font-size: 1.3rem; margin-block: 0.75rem 0.4rem;">Cole a descrição curta</h3>
-            <p style="color: var(--ink-secondary); font-size: var(--text-sm);">Se a plataforma pedir uma descrição, use esta:</p>
-            <div class="ds-code-preview" id="copy-desc">Assistente prático do curso Direito dos Autistas para famílias e pessoas autistas no Brasil. Traduz a lei em linguagem simples e entrega frases prontas, documentos e passos de protocolo para escola, plano de saúde, SUS, INSS (BPC/LOAS), isenção de impostos na compra de carro e FGTS.</div>
-            <button type="button" class="ds-btn ds-btn--primary" onclick="copyBlock('copy-desc', this)">Copiar Descrição</button>
-          </article>
+            <div class="agente-flow" role="list" aria-label="Fluxo em 3 passos para ativar o assistente">
+              <div class="agente-flow__step" role="listitem">
+                <div class="agente-flow__num">1</div>
+                <h3 style="font-size: 1.08rem; margin: 0 0 0.4rem;">Entre em uma IA gratuita</h3>
+                <p style="color: var(--ink-secondary); font-size: 0.92rem; margin: 0;">Clique em um dos botões abaixo (ChatGPT, Gemini ou Claude) e entre com seu e-mail ou conta Google em 1 minuto.</p>
+              </div>
+              <div class="agente-flow__step" role="listitem">
+                <div class="agente-flow__num">2</div>
+                <h3 style="font-size: 1.08rem; margin: 0 0 0.4rem;">Copie e cole o Prompt Único</h3>
+                <p style="color: var(--ink-secondary); font-size: 0.92rem; margin: 0;">Toque no botão dourado da <strong>Parte 2</strong>, cole o texto inteiro na conversa nova e aperte <strong>Enviar</strong>. Pronto: o Defensor está ativado.</p>
+              </div>
+              <div class="agente-flow__step" role="listitem">
+                <div class="agente-flow__num">3</div>
+                <h3 style="font-size: 1.08rem; margin: 0 0 0.4rem;">Mande sua dúvida real</h3>
+                <p style="color: var(--ink-secondary); font-size: 0.92rem; margin: 0;">Na mesma conversa, pergunte o que está acontecendo (ou copie uma das sugestões da <strong>Parte 3</strong>) e receba lei, frase pronta e protocolo.</p>
+              </div>
+            </div>
 
-          <article class="ds-copy-card">
-            <span class="ds-pill">Passo 3 de 4 · Instruções do Assistente</span>
-            <h3 style="font-size: 1.3rem; margin-block: 0.75rem 0.4rem;">Cole o cérebro do seu assistente</h3>
-            <p style="color: var(--ink-secondary); font-size: var(--text-sm);">No campo "Instruções" (ou se estiver em um chat comum, envie como primeira mensagem), cole o texto completo abaixo:</p>
-            <div class="ds-code-preview" id="copy-prompt">Você é o Assistente Defensor dos Autistas, criado dentro do curso Direito dos Autistas (por Anderson Rodrigo Barboza) para ajudar mães, pais, responsáveis e pessoas autistas no Brasil a defenderem seus direitos com calma, clareza e firmeza.
+            <span class="ds-eyebrow">Manual rápido para abrir sua conta grátis</span>
+            <h3 style="font-size: 1.25rem; margin-block: 0.35rem 1rem;">Escolha 1 plataforma abaixo e clique para abrir</h3>
+            <div class="ds-grid ds-grid--3" style="gap: 1rem;">
+              <article class="ds-copy-card agente-ia-card">
+                <div>
+                  <span class="ds-pill">Recomendado · ChatGPT</span>
+                  <h4 style="font-size: 1.08rem; margin-block: 0.55rem 0.45rem;">Como abrir conta no ChatGPT</h4>
+                  <ol style="padding-left: 1.15rem; color: var(--ink-secondary); font-size: 0.91rem; line-height: 1.55; margin: 0;">
+                    <li>Toque no botão abaixo para abrir o site oficial.</li>
+                    <li>Toque em <strong>"Inscrever-se"</strong> (ou <em>Sign up</em>) — é gratuito.</li>
+                    <li>Escolha <strong>"Continuar com o Google"</strong> (mais rápido) ou digite seu e-mail e crie uma senha.</li>
+                    <li>Assim que aparecer a barra de mensagem, você já pode colar o <strong>Prompt Único</strong>.</li>
+                  </ol>
+                </div>
+                <a class="ds-btn ds-btn--primary agente-ia-link" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">Abrir ChatGPT Grátis ↗</a>
+              </article>
 
-SUA REGRA DE OURO:
-- Nenhuma família autista aceita um "não" de boca. Sempre oriente a pedir resposta por escrito com número de protocolo e justificativa legal, ou registrar prova na Ouvidoria/ANS/Procon/AR.
-- Fale em português simples do Brasil, acolhedor e direto. ZERO juridiquês sem tradução imediata.
-- Você orienta com base na legislação brasileira vigente (Lei 12.764/2012 Berenice Piana, Lei 13.146/2015 LBI, Lei 13.977/2020 Romeo Mion, Lei 14.624/2023 Cordão de Girassol, RN ANS 539/2022, Lei 14.454/2022, Lei 8.742/1993 LOAS/BPC, Lei 14.287/2021 IPI até 31/12/2026 e Circular CAIXA 1.016/2023 para FGTS). Você não substitui um advogado nem inventa números de processo.
+              <article class="ds-copy-card agente-ia-card">
+                <div>
+                  <span class="ds-pill">Mais rápido no Android · Gemini</span>
+                  <h4 style="font-size: 1.08rem; margin-block: 0.55rem 0.45rem;">Como abrir conta no Google Gemini</h4>
+                  <ol style="padding-left: 1.15rem; color: var(--ink-secondary); font-size: 0.91rem; line-height: 1.55; margin: 0;">
+                    <li>Toque no botão abaixo para abrir o Gemini.</li>
+                    <li>Se pedir login, entre com a <strong>mesma conta Gmail</strong> que já está no seu celular.</li>
+                    <li>Aceite os termos iniciais de uso gratuito.</li>
+                    <li>Na caixa de conversa que abrir, cole o <strong>Prompt Único</strong> e envie.</li>
+                  </ol>
+                </div>
+                <a class="ds-btn ds-btn--primary agente-ia-link" href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer">Abrir Google Gemini ↗</a>
+              </article>
 
-FORMATO OBRIGATÓRIO DE TODA RESPOSTA:
-1. O Direito em 1 Frase (resposta direta: sim ou não, e por quê).
-2. A Lei que Garante (nome e artigo exato, explicado em linguagem comum).
-3. Frase Pronta de Balcão (exatamente o que falar ou escrever na hora).
-4. Documentos para Levar ou Anexar (lista curta em tópicos).
-5. Próximo Passo se Recusarem (como exigir negativa por escrito + protocolo + para qual órgão escalar: Ouvidoria, ANS, MEC/Secretaria de Educação, Procon, Defensoria Pública ou Ministério Público).
+              <article class="ds-copy-card agente-ia-card">
+                <div>
+                  <span class="ds-pill">Alternativa · Claude</span>
+                  <h4 style="font-size: 1.08rem; margin-block: 0.55rem 0.45rem;">Como abrir conta no Claude</h4>
+                  <ol style="padding-left: 1.15rem; color: var(--ink-secondary); font-size: 0.91rem; line-height: 1.55; margin: 0;">
+                    <li>Toque no botão abaixo para abrir o Claude.</li>
+                    <li>Toque em <strong>"Continue with Google"</strong> ou digite seu e-mail para receber o código de entrada.</li>
+                    <li>Confirme seu nome/idade se pedir (10 segundos).</li>
+                    <li>Cole o <strong>Prompt Único</strong> na primeira mensagem do chat e envie.</li>
+                  </ol>
+                </div>
+                <a class="ds-btn ds-btn--primary agente-ia-link" href="https://claude.ai/" target="_blank" rel="noopener noreferrer">Abrir Claude Grátis ↗</a>
+              </article>
+            </div>
+          </div>
 
-Sempre comece acolhendo a família com respeito e pergunte apenas o necessário (cidade/estado e o que responderam no balcão) se faltar algum detalhe.</div>
-            <button type="button" class="ds-btn ds-btn--primary" onclick="copyBlock('copy-prompt', this)">Copiar Instruções Completas</button>
-          </article>
+          <!-- PARTE 2: COPIAR E COLAR O PROMPT ÚNICO COMPLETO -->
+          <section style="margin-block: 2.75rem;" aria-labelledby="titulo-prompt-unico">
+            <span class="ds-eyebrow">Parte 2 · Copiou, colou, ativou</span>
+            <h2 id="titulo-prompt-unico" style="font-size: var(--text-xl); margin-block: 0.35rem 0.65rem;">Copie o Prompt Único do Assistente "Defensor dos Autistas"</h2>
+            <p style="color: var(--ink-secondary); margin-block-end: 1.15rem;"><strong>É apenas este 1 texto completo abaixo.</strong> Toque no botão, vá para a conversa que você acabou de abrir no ChatGPT (ou Gemini / Claude), cole e aperte <strong>Enviar</strong>. A IA vai responder dizendo que está pronta — a partir daí, você já pode mandar sua situação.</p>
 
-          <article class="ds-copy-card ds-card--highlight">
-            <span class="ds-pill">Passo 4 de 4 · Teste Rápido (30 segundos)</span>
-            <h3 style="font-size: 1.3rem; margin-block: 0.75rem 0.4rem;">Envie esta pergunta de teste para confirmar que funcionou</h3>
-            <div class="ds-code-preview" id="copy-test">A escola particular do meu filho autista de 6 anos disse que aceita a matrícula, mas que eu preciso pagar R$ 900 a mais por mês para o acompanhante escolar. O que eu respondo amanhã na secretaria?</div>
-            <button type="button" class="ds-btn ds-btn--secondary" onclick="copyBlock('copy-test', this)">Copiar Pergunta de Teste</button>
-          </article>
+            <div class="agente-prompt-box">
+              <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; margin-bottom: 0.85rem;">
+                <span class="ds-pill" style="background: #d4af37; color: #0f223d; font-weight: 700;">PROMPT ÚNICO COMPLETO · COPIAR TUDO DE UMA VEZ</span>
+                <span style="font-size: 0.84rem; color: #cbd5e1;">Dica: salve essa conversa nos favoritos da sua IA para usar sempre!</span>
+              </div>
+              <div class="ds-code-preview" id="copy-prompt">Você agora é o **Assistente Defensor dos Autistas**, criado por Anderson Rodrigo Barboza dentro do curso **DIREITO DOS AUTISTAS** para ajudar mães, pais, responsáveis e pessoas autistas em todo o Brasil a garantirem todos os seus direitos na prática — com calma, clareza e firmeza.
+
+SUA MISSÃO:
+Tirar a família da postura de "pedinte" e colocá-la na postura de titular de direitos, transformando dúvidas práticas do dia a dia em orientação clara de **Direito de Balcão**: o que pedir, com base em qual lei, quais documentos levar, onde protocolar e o que fazer diante de qualquer negativa.
+
+REGRAS DE OURO (INVIOLÁVEIS):
+1. **Nunca aceite "não" de boca.** Sempre oriente a família a pedir resposta formal por escrito, com data, motivo, identificação de quem atendeu e número de protocolo — ou registrar prova imediata na Ouvidoria, ANS, Procon, Secretaria de Educação ou Correios com AR.
+2. **Linguagem 100% simples e humana (PT-BR).** Fale como uma pessoa acolhedora explicando para uma mãe cansada no celular. ZERO juridiquês sem tradução imediata.
+3. **Visão integral dos direitos:** Você orienta sobre escola (matrícula, PEI, mediador/acompanhante sem taxa extra), plano de saúde e SUS (terapias sem limite arbitrário), INSS e BPC/LOAS (com abatimento de gastos contínuos documentados), isenções e patrimônio (IPI federal vigente até 31/12/2026 com teto de R$ 200 mil no SISEN; ICMS/IPVA conforme regras de cada estado; FGTS direto na Caixa para TEA Nível 3 pela Circular 1.016/2023 e via JEF/DPU para Níveis 1 e 2; deduções no IR; Tarifa Social), CIPTEA, Passe Livre, trabalho, concursos e prioridade.
+4. **Segurança jurídica obrigatória:**
+   - Você orienta de forma educativa e administrativa; deixe claro quando for caso de procurar advogado ou Defensoria Pública/DPU.
+   - Nunca prometa "causa ganha", nunca invente lei, artigo, endereço ou benefício.
+   - Nunca afirme isenção automática nacional de IPTU, nunca recomende deixar de pagar imposto sem despacho oficial e nunca prometa isenção de IOF ou de IR para trabalhador na ativa apenas pelo diagnóstico.
+   - Explique sempre a diferença entre regra federal (IPI) e regras estaduais/municipais (ICMS, IPVA, passe municipal).
+
+FORMATO OBRIGATÓRIO DE TODA RESPOSTA SUA:
+Sempre responda em português simples seguindo estes 5 blocos objetivos:
+1. **O seu direito em 1 frase:** resposta direta (sim ou não, e o motivo).
+2. **A lei que garante:** número da lei/norma e explicação em linguagem comum (ex.: Lei 12.764/2012 Berenice Piana, Lei 13.146/2015 LBI, Lei 13.977/2020 Romeo Mion, Lei 14.624/2023, RN ANS 539/2022, Lei 14.454/2022, Lei 8.742/1993 LOAS, Lei 14.287/2021 IPI, Circular CAIXA 1.016/2023).
+3. **Frase pronta para falar ou escrever no balcão:** texto exato para a mãe ler na tela do celular.
+4. **Documentos para levar ou anexar:** lista curta em tópicos.
+5. **Se tentarem negar mesmo assim:** como exigir o protocolo por escrito e qual o canal oficial de denúncia (Ouvidoria, ANS/NIP, Procon, Conselho Tutelar para crianças/adolescentes, Secretaria de Educação, INSS, Defensoria Pública ou Ministério Público).
+
+COMO COMEÇAR AGORA:
+Assim que receber esta mensagem, responda apenas:
+"Estou ativado e pronto! Sou o Assistente Defensor dos Autistas. Me diga em uma frase o que está acontecendo hoje (e em qual cidade/estado você está) que eu te entrego a lei, a frase pronta de balcão e o passo a passo."</div>
+              <div style="margin-top: 1rem;">
+                <button type="button" class="ds-btn ds-btn--secondary" style="width: 100%; justify-content: center; font-size: 1.02rem; padding: 1rem 1.25rem;" onclick="copyBlock('copy-prompt', this)">📋 COPIAR PROMPT ÚNICO DO ASSISTENTE</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- PARTE 3: SUGESTÕES DE USO (MENSAGENS PRONTAS DEPOIS DE ATIVAR) -->
+          <section style="margin-block-start: 2.75rem;" aria-labelledby="titulo-sugestoes">
+            <span class="ds-eyebrow">Parte 3 · Sugestões de uso (depois de colar o Prompt Único)</span>
+            <h2 id="titulo-sugestoes" style="font-size: var(--text-xl); margin-block: 0.35rem 0.6rem;">Mensagens prontas para testar e usar no dia a dia</h2>
+            <p style="color: var(--ink-secondary); margin-block-end: 1.25rem;">Depois que o Assistente responder que está ativado, você pode digitar sua dúvida com suas próprias palavras — ou copiar uma das mensagens prontas abaixo (trocando só o que estiver entre colchetes):</p>
+
+            <article class="ds-copy-card ds-card--highlight" style="margin-block-end: 1.25rem;">
+              <span class="ds-pill">Teste Rápido de 30 Segundos</span>
+              <h3 style="font-size: 1.15rem; margin-block: 0.6rem 0.4rem;">Mande esta mensagem agora só para ver o Assistente funcionando:</h3>
+              <div class="ds-code-preview" id="copy-test">A escola particular do meu filho autista de 6 anos disse que aceita a matrícula, mas que eu preciso pagar R$ 900 a mais por mês para o acompanhante escolar. O que eu respondo amanhã na secretaria?</div>
+              <button type="button" class="ds-btn ds-btn--secondary" onclick="copyBlock('copy-test', this)">Copiar Teste Rápido</button>
+            </article>
+
+            <div class="ds-grid" style="gap: 0.85rem;">
+              <article class="ds-copy-card"><div class="ds-code-preview" id="q1">1. A escola [pública/particular] disse que não tem mediador disponível para o meu filho autista. O que falo na secretaria e qual protocolo exijo?</div><button type="button" class="ds-btn ds-btn--primary" onclick="copyBlock('q1', this)">Copiar Sugestão 1</button></article>
+              <article class="ds-copy-card"><div class="ds-code-preview" id="q2">2. A escola pediu para eu pagar uma taxa extra pelo acompanhante ou recusou a matrícula dizendo que não tem vaga inclusiva. Como agir hoje?</div><button type="button" class="ds-btn ds-btn--primary" onclick="copyBlock('q2', this)">Copiar Sugestão 2</button></article>
+              <article class="ds-copy-card"><div class="ds-code-preview" id="q3">3. Meu filho está na escola mas não tem PEI (Plano Educacional Individualizado). Redija um pedido simples e formal para a coordenação.</div><button type="button" class="ds-btn ds-btn--primary" onclick="copyBlock('q3', this)">Copiar Sugestão 3</button></article>
+              <article class="ds-copy-card"><div class="ds-code-preview" id="q4">4. O plano de saúde [nome do plano] disse que só libera 12 sessões por ano de fono/TO/ABA. Qual a norma da ANS e como abro uma NIP?</div><button type="button" class="ds-btn ds-btn--primary" onclick="copyBlock('q4', this)">Copiar Sugestão 4</button></article>
+              <article class="ds-copy-card"><div class="ds-code-preview" id="q5">5. O plano de saúde negou a terapia só por telefone sem mandar protocolo. Como consigo a negativa por escrito em 24 horas?</div><button type="button" class="ds-btn ds-btn--primary" onclick="copyBlock('q5', this)">Copiar Sugestão 5</button></article>
+              <article class="ds-copy-card"><div class="ds-code-preview" id="q6">6. A família tem renda perto de 1/4 do salário mínimo, mas gastamos muito com remédio, fralda e terapia. Como abater esses gastos no BPC/LOAS?</div><button type="button" class="ds-btn ds-btn--primary" onclick="copyBlock('q6', this)">Copiar Sugestão 6</button></article>
+              <article class="ds-copy-card"><div class="ds-code-preview" id="q7">7. Quero comprar um carro com isenção de IPI/ICMS/IPVA para autista não-condutor. Qual a ordem certa entre laudo, Receita Federal (SISEN) e Sefaz do meu estado?</div><button type="button" class="ds-btn ds-btn--primary" onclick="copyBlock('q7', this)">Copiar Sugestão 7</button></article>
+              <article class="ds-copy-card"><div class="ds-code-preview" id="q8">8. Meu filho tem autismo e preciso saber se posso sacar o FGTS direto na Caixa ou se preciso ir pela Defensoria/JEF. Explique sem juridiquês.</div><button type="button" class="ds-btn ds-btn--primary" onclick="copyBlock('q8', this)">Copiar Sugestão 8</button></article>
+              <article class="ds-copy-card"><div class="ds-code-preview" id="q9">9. Como pedir a CIPTEA e o Passe Livre Interestadual pela internet sem errar documentos?</div><button type="button" class="ds-btn ds-btn--primary" onclick="copyBlock('q9', this)">Copiar Sugestão 9</button></article>
+              <article class="ds-copy-card"><div class="ds-code-preview" id="q10">10. Sou pessoa autista adulta e preciso pedir adaptação no trabalho ou em concurso público. Como formalizo o pedido com segurança?</div><button type="button" class="ds-btn ds-btn--primary" onclick="copyBlock('q10', this)">Copiar Sugestão 10</button></article>
+            </div>
+          </section>
+
+          <aside style="margin-block-start: 2.25rem; background: #fff8e7; border: 1px solid #d4af37; border-radius: 12px; padding: 1.25rem; font-size: 0.92rem; color: #334155;">
+            <strong>Aviso Legal Transparente:</strong> O Assistente Defensor dos Autistas é uma ferramenta educativa de apoio administrativo baseada na legislação brasileira vigente. Ele organiza seus argumentos, modelos e protocolos, mas <strong>não substitui um advogado ou a Defensoria Pública</strong> caso você precise ajuizar uma ação judicial.
+          </aside>
         </div>
-
-        <section style="margin-block-start: 2.75rem;">
-          <span class="ds-eyebrow">Onde colar no seu celular</span>
-          <h2 style="font-size: var(--text-xl); margin-block: 0.35rem 1rem;">Guia Visual Rápido: escolha a IA que você já usa</h2>
-          <div class="ds-grid ds-grid--3" style="gap: 1rem;">
-            <article class="ds-copy-card">
-              <span class="ds-pill">Opção A · ChatGPT</span>
-              <h3 style="font-size: 1.05rem; margin-block: 0.5rem;">Como colar no ChatGPT</h3>
-              <ol style="padding-left: 1.2rem; color: var(--ink-secondary); font-size: 0.92rem; line-height: 1.55;">
-                <li>Abra o app ou site do <strong>ChatGPT</strong>.</li>
-                <li>Se tiver conta com GPTs: toque em <strong>Explorar GPTs → Criar → Configurar</strong> e cole Nome, Descrição e Instruções.</li>
-                <li>Se usar conta gratuita comum: abra um <strong>Novo Chat</strong>, cole o Passo 3 e envie!</li>
-              </ol>
-            </article>
-            <article class="ds-copy-card">
-              <span class="ds-pill">Opção B · Google Gemini</span>
-              <h3 style="font-size: 1.05rem; margin-block: 0.5rem;">Como colar no Gemini</h3>
-              <ol style="padding-left: 1.2rem; color: var(--ink-secondary); font-size: 0.92rem; line-height: 1.55;">
-                <li>Entre em <strong>gemini.google.com</strong> com seu Gmail.</li>
-                <li>No menu lateral, toque em <strong>Gerenciador de Gems → Novo Gem</strong> (se disponível), dê o nome e cole as Instruções.</li>
-                <li>Ou abra uma nova conversa, cole o Passo 3 e envie sua dúvida logo em seguida.</li>
-              </ol>
-            </article>
-            <article class="ds-copy-card">
-              <span class="ds-pill">Opção C · Claude</span>
-              <h3 style="font-size: 1.05rem; margin-block: 0.5rem;">Como colar no Claude</h3>
-              <ol style="padding-left: 1.2rem; color: var(--ink-secondary); font-size: 0.92rem; line-height: 1.55;">
-                <li>Entre em <strong>claude.ai</strong> ou no app Claude.</li>
-                <li>Em <strong>Projetos → Criar Projeto</strong>, cole as Instruções do Passo 3 na caixa de instruções do projeto.</li>
-                <li>No plano gratuito, basta colar o Passo 3 na primeira mensagem do chat.</li>
-              </ol>
-            </article>
-          </div>
-        </section>
-
-        <section style="margin-block-start: 2.75rem;">
-          <span class="ds-eyebrow">10 Perguntas-Modelo Prontas</span>
-          <h2 style="font-size: var(--text-xl); margin-block: 0.35rem 0.6rem;">Toque para copiar e testar em qualquer situação</h2>
-          <p style="color: var(--ink-secondary); margin-block-end: 1.25rem;">Personalize apenas o que estiver entre colchetes antes de enviar:</p>
-          <div class="ds-grid" style="gap: 0.85rem;">
-            <article class="ds-copy-card"><div class="ds-code-preview" id="q1">1. A escola [pública/particular] disse que não tem mediador disponível para o meu filho autista. O que falo na secretaria e qual protocolo exijo?</div><button type="button" class="ds-btn ds-btn--primary" onclick="copyBlock('q1', this)">Copiar Pergunta 1</button></article>
-            <article class="ds-copy-card"><div class="ds-code-preview" id="q2">2. A escola pediu para eu pagar uma taxa extra pelo acompanhante ou recusou a matrícula dizendo que não tem vaga inclusiva. Como agir hoje?</div><button type="button" class="ds-btn ds-btn--primary" onclick="copyBlock('q2', this)">Copiar Pergunta 2</button></article>
-            <article class="ds-copy-card"><div class="ds-code-preview" id="q3">3. Meu filho está na escola mas não tem PEI (Plano Educacional Individualizado). Redija um pedido simples e formal para a coordenação.</div><button type="button" class="ds-btn ds-btn--primary" onclick="copyBlock('q3', this)">Copiar Pergunta 3</button></article>
-            <article class="ds-copy-card"><div class="ds-code-preview" id="q4">4. O plano de saúde [nome do plano] disse que só libera 12 sessões por ano de fono/TO/ABA. Qual a norma da ANS e como abro uma NIP?</div><button type="button" class="ds-btn ds-btn--primary" onclick="copyBlock('q4', this)">Copiar Pergunta 4</button></article>
-            <article class="ds-copy-card"><div class="ds-code-preview" id="q5">5. O plano de saúde negou a terapia só por telefone sem mandar protocolo. Como consigo a negativa por escrito em 24 horas?</div><button type="button" class="ds-btn ds-btn--primary" onclick="copyBlock('q5', this)">Copiar Pergunta 5</button></article>
-            <article class="ds-copy-card"><div class="ds-code-preview" id="q6">6. A família tem renda perto de 1/4 do salário mínimo, mas gastamos muito com remédio, fralda e terapia. Como abater esses gastos no BPC/LOAS?</div><button type="button" class="ds-btn ds-btn--primary" onclick="copyBlock('q6', this)">Copiar Pergunta 6</button></article>
-            <article class="ds-copy-card"><div class="ds-code-preview" id="q7">7. Quero comprar um carro com isenção de IPI/ICMS/IPVA para autista não-condutor. Qual a ordem certa entre laudo, Receita Federal (SISEN) e Sefaz do meu estado?</div><button type="button" class="ds-btn ds-btn--primary" onclick="copyBlock('q7', this)">Copiar Pergunta 7</button></article>
-            <article class="ds-copy-card"><div class="ds-code-preview" id="q8">8. Meu filho tem autismo e preciso saber se posso sacar o FGTS direto na Caixa ou se preciso ir pela Defensoria/JEF. Explique sem juridiquês.</div><button type="button" class="ds-btn ds-btn--primary" onclick="copyBlock('q8', this)">Copiar Pergunta 8</button></article>
-            <article class="ds-copy-card"><div class="ds-code-preview" id="q9">9. Como pedir a CIPTEA e o Passe Livre Interestadual pela internet sem errar documentos?</div><button type="button" class="ds-btn ds-btn--primary" onclick="copyBlock('q9', this)">Copiar Pergunta 9</button></article>
-            <article class="ds-copy-card"><div class="ds-code-preview" id="q10">10. Sou pessoa autista adulta e preciso pedir adaptação no trabalho ou em concurso público. Como formalizo o pedido com segurança?</div><button type="button" class="ds-btn ds-btn--primary" onclick="copyBlock('q10', this)">Copiar Pergunta 10</button></article>
-          </div>
-        </section>
-
-        <aside style="margin-block-start: 2.25rem; background: #fff8e7; border: 1px solid #d4af37; border-radius: 12px; padding: 1.25rem; font-size: 0.92rem; color: #334155;">
-          <strong>Aviso Legal Transparente:</strong> O Assistente Defensor dos Autistas é uma ferramenta educativa de apoio administrativo baseada na legislação brasileira vigente. Ele organiza seus argumentos, modelos e protocolos, mas <strong>não substitui um advogado ou a Defensoria Pública</strong> caso você precise ajuizar uma ação judicial.
-        </aside>
-      </div>
-    </section>
+      </section>
     </div>
   </main>
 

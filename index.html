@@ -99,7 +99,7 @@
           <h2 style="font-size: var(--text-2xl);">A única virada de postura que faz o atendente parar de sorrir, pegar o telefone e chamar o supervisor na hora.</h2>
         </div>
         <div class="vsl-shell">
-          <video controls preload="metadata" poster="assets/vsl-thumb-direito-autistas.jpg">
+          <video id="vsl-player" controls preload="metadata" playsinline poster="assets/vsl-thumb-direito-autistas.jpg">
             <source src="assets/vsl.mp4" type="video/mp4">
             Seu navegador não suporta vídeo HTML5.
           </video>
@@ -775,6 +775,31 @@
       });
       resetTimer();
     })();
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.18/dist/hls.min.js" defer></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', function () {
+      var video = document.getElementById('vsl-player');
+      var hlsSrc = 'assets/vsl_hls/vsl.m3u8';
+      if (!video) return;
+      if (video.canPlayType('application/vnd.apple.mpegurl')) {
+        video.src = hlsSrc;
+      } else {
+        function attachHls() {
+          if (window.Hls && window.Hls.isSupported()) {
+            var hls = new window.Hls({ maxBufferLength: 30, enableWorker: true });
+            hls.loadSource(hlsSrc);
+            hls.attachMedia(video);
+          }
+        }
+        if (window.Hls) {
+          attachHls();
+        } else {
+          var s = document.querySelector('script[src*="hls.min.js"]');
+          if (s) s.addEventListener('load', attachHls);
+        }
+      }
+    });
   </script>
 </body>
 </html>
