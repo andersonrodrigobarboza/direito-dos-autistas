@@ -10,7 +10,54 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/design-system.css">
   <style>
+    .gps-hero {
+      position: relative;
+      overflow: hidden;
+      background-image:
+        radial-gradient(circle at 82% 28%, rgba(212, 175, 55, 0.14) 0%, transparent 45%),
+        linear-gradient(rgba(212, 175, 55, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(212, 175, 55, 0.06) 1px, transparent 1px);
+      background-size: 100% 100%, 42px 42px, 42px 42px;
+    }
+    .gps-compass-bg {
+      position: absolute;
+      right: -40px;
+      top: -30px;
+      width: 340px;
+      height: 340px;
+      opacity: 0.08;
+      color: #d4af37;
+      pointer-events: none;
+    }
+    .gps-route-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #fde047;
+      background: rgba(15, 34, 61, 0.78);
+      border: 1px solid rgba(212, 175, 55, 0.55);
+      border-radius: 999px;
+      padding: 0.35rem 0.85rem;
+      margin-bottom: 0.75rem;
+    }
+    .gps-map-canvas {
+      background-color: #f8fafc;
+      background-image:
+        linear-gradient(rgba(15, 34, 61, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(15, 34, 61, 0.035) 1px, transparent 1px);
+      background-size: 32px 32px;
+      border: 1px dashed rgba(15, 34, 61, 0.18);
+      border-radius: 18px;
+      padding: 1.25rem;
+      margin-block: 1.5rem 2.25rem;
+    }
     .agente-hero-grid {
+      position: relative;
+      z-index: 1;
       display: grid;
       grid-template-columns: minmax(0, 1.35fr) minmax(220px, 280px);
       gap: 2rem;
@@ -32,7 +79,7 @@
       grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
       align-items: center;
       gap: 0.75rem;
-      margin-block: 1.5rem 2.25rem;
+      margin: 0;
     }
     .agente-flow__arrow {
       font-size: 1.85rem;
@@ -78,11 +125,30 @@
       text-align: center;
     }
     .agente-prompt-box {
-      background: #0f223d;
+      background-color: #0f223d;
+      background-image:
+        radial-gradient(circle at 12% 15%, rgba(14, 165, 233, 0.14) 0%, transparent 45%),
+        linear-gradient(rgba(212, 175, 55, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(212, 175, 55, 0.05) 1px, transparent 1px);
+      background-size: 100% 100%, 28px 28px, 28px 28px;
       color: #f8fafc;
       border: 2px solid #d4af37;
       border-radius: 16px;
       padding: 1.5rem;
+    }
+    .gps-panel-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding-bottom: 0.85rem;
+      margin-bottom: 0.85rem;
+      border-bottom: 1px dashed rgba(212, 175, 55, 0.35);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #7dd3fc;
+      letter-spacing: 0.03em;
     }
     .agente-prompt-box .ds-code-preview {
       background: rgba(255, 255, 255, 0.07);
@@ -227,16 +293,26 @@
   </header>
 
   <main>
-    <section class="ds-section ds-section--navy">
+    <section class="ds-section ds-section--navy gps-hero">
+      <svg class="gps-compass-bg" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+        <circle cx="50" cy="50" r="44"/>
+        <circle cx="50" cy="50" r="32" stroke-dasharray="3 3"/>
+        <polygon points="50,10 58,44 50,50 42,44" fill="currentColor"/>
+        <polygon points="50,90 58,56 50,50 42,56" opacity="0.5"/>
+        <path d="M10 50h80M50 10v80" opacity="0.4"/>
+      </svg>
       <div class="ds-container--narrow">
         <div class="agente-hero-grid">
           <div>
-            <span class="ds-eyebrow ds-eyebrow--gold">Adicional de Escalonamento Local · Pesquisa Profunda</span>
+            <div class="gps-route-badge">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
+              MODO MAPA &amp; GPS · PESQUISA LOCAL PROFUNDA
+            </div>
             <h1 style="font-size: var(--text-2xl); margin-block-end: 1rem;">Agente de IA "Mapa da Sua Cidade": descubra onde ir e onde protocolar cada direito na sua região</h1>
-            <p style="font-size: var(--text-lg); max-inline-size: 62ch;">Você não precisa passar horas procurando endereços e telefones no Google. Ative este <strong>Agente de IA Pesquisador</strong> no seu <strong>ChatGPT</strong> grátis com 1 clique, responda seu nome, sua cidade e o direito que precisa — e receba uma análise profunda com endereços, telefones, canais oficiais e a ordem exata de onde ir.</p>
+            <p style="font-size: var(--text-lg); max-inline-size: 62ch;">Você não precisa passar horas procurando endereços e telefones no Google. Ative este <strong>Agente de IA Pesquisador</strong> no seu <strong>ChatGPT</strong> grátis com 1 clique, responda seu nome, sua cidade e o direito que precisa — e receba o mapa completo com endereços, telefones, canais oficiais e a rota exata de onde ir.</p>
           </div>
           <div>
-            <img class="agente-hero-img" src="../assets/agente-defensor-perfil.png" alt="Assistente Defensor dos Autistas segurando a Constituição Federal e o escudo da justiça ao lado de famílias atípicas" width="280" height="280">
+            <img class="agente-hero-img" src="../assets/agente-mapa-cidade.jpg" alt="Agente de IA Mapa da Sua Cidade segurando a balança da justiça e uma lupa de pesquisa local" width="280" height="280">
           </div>
         </div>
       </div>
@@ -250,23 +326,29 @@
           <h2 style="font-size: var(--text-xl); margin-block: 0.35rem 0.65rem;">O fluxo completo em 3 passos no seu celular</h2>
           <p style="color: var(--ink-secondary);">Este assistente funciona como um pesquisador particular da sua cidade. Siga esta ordem uma única vez:</p>
 
-          <div class="agente-flow" role="list" aria-label="Fluxo em 3 passos para pesquisar sua cidade">
-            <div class="agente-flow__step" role="listitem">
-              <div class="agente-flow__num">1</div>
-              <h3 style="font-size: 1.08rem; margin: 0 0 0.4rem;">Entre no ChatGPT grátis</h3>
-              <p style="color: var(--ink-secondary); font-size: 0.92rem; margin: 0;">Clique no botão do <strong>ChatGPT</strong> abaixo e entre grátis com sua conta Google ou e-mail em 1 minuto.</p>
+          <div class="gps-map-canvas">
+            <div style="display:flex;align-items:center;gap:0.45rem;font-size:0.82rem;font-weight:700;color:#0f223d;margin-bottom:0.85rem;text-transform:uppercase;letter-spacing:0.04em;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#b45309" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+              Rota GPS em 3 paradas para mapear sua cidade
             </div>
-            <div class="agente-flow__arrow" aria-hidden="true">➔</div>
-            <div class="agente-flow__step" role="listitem">
-              <div class="agente-flow__num">2</div>
-              <h3 style="font-size: 1.08rem; margin: 0 0 0.4rem;">Ative o Agente Pesquisador</h3>
-              <p style="color: var(--ink-secondary); font-size: 0.92rem; margin: 0;">Toque no botão amarelo da <strong>Parte 2</strong>, cole na conversa nova do ChatGPT (ligue o ícone de globo <em>"Pesquisar"</em> se aparecer) e aperte <strong>Enviar</strong>.</p>
-            </div>
-            <div class="agente-flow__arrow" aria-hidden="true">➔</div>
-            <div class="agente-flow__step" role="listitem">
-              <div class="agente-flow__num">3</div>
-              <h3 style="font-size: 1.08rem; margin: 0 0 0.4rem;">Responda às 3 perguntas dele</h3>
-              <p style="color: var(--ink-secondary); font-size: 0.92rem; margin: 0;">Ele vai perguntar seu <strong>nome</strong>, sua <strong>cidade/estado</strong> e <strong>qual direito</strong> você quer resolver (ou se quer o mapa completo). Responda e receba tudo mastigado.</p>
+            <div class="agente-flow" role="list" aria-label="Fluxo em 3 passos para pesquisar sua cidade">
+              <div class="agente-flow__step" role="listitem">
+                <div class="agente-flow__num">1</div>
+                <h3 style="font-size: 1.08rem; margin: 0 0 0.4rem;">Entre no ChatGPT grátis</h3>
+                <p style="color: var(--ink-secondary); font-size: 0.92rem; margin: 0;">Clique no botão do <strong>ChatGPT</strong> abaixo e entre grátis com sua conta Google ou e-mail em 1 minuto.</p>
+              </div>
+              <div class="agente-flow__arrow" aria-hidden="true">➔</div>
+              <div class="agente-flow__step" role="listitem">
+                <div class="agente-flow__num">2</div>
+                <h3 style="font-size: 1.08rem; margin: 0 0 0.4rem;">Ative o Agente Pesquisador</h3>
+                <p style="color: var(--ink-secondary); font-size: 0.92rem; margin: 0;">Toque no botão amarelo da <strong>Parte 2</strong>, cole na conversa nova do ChatGPT (ligue o ícone de globo <em>"Pesquisar"</em> se aparecer) e aperte <strong>Enviar</strong>.</p>
+              </div>
+              <div class="agente-flow__arrow" aria-hidden="true">➔</div>
+              <div class="agente-flow__step" role="listitem">
+                <div class="agente-flow__num">3</div>
+                <h3 style="font-size: 1.08rem; margin: 0 0 0.4rem;">Responda às 3 perguntas dele</h3>
+                <p style="color: var(--ink-secondary); font-size: 0.92rem; margin: 0;">Ele vai perguntar seu <strong>nome</strong>, sua <strong>cidade/estado</strong> e <strong>qual direito</strong> você quer resolver (ou se quer o mapa completo). Responda e receba tudo mastigado.</p>
+              </div>
             </div>
           </div>
 
@@ -298,6 +380,10 @@
           <p style="color: var(--ink-secondary); margin-block-end: 1.15rem;">Você não precisa ler nem editar nada: este Agente de IA completo já foi treinado e está pronto para usar por dentro do botão abaixo. Siga as setas:</p>
 
           <div class="agente-prompt-box">
+            <div class="gps-panel-bar">
+              <span>📍 PAINEL DE ROTA · AGENTE PESQUISADOR LOCAL</span>
+              <span>🧭 BUSCA WEB POR CIDADE E ESTADO</span>
+            </div>
             <div class="agente-flow-arrows" role="list" aria-label="Fluxo de ativação em 3 passos">
               <div class="agente-step-mini" role="listitem">
                 <strong style="color: #d4af37; display: block; margin-bottom: 0.25rem;">1. Toque em Copiar</strong>
