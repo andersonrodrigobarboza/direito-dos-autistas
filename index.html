@@ -274,7 +274,7 @@
                 <div class="relato-stars" aria-label="5 de 5 estrelas">★★★★★</div>
                 <p class="relato-quote">"Depois que descobri os meus direitos, parei de achar que estava pedindo favor."</p>
                 <div class="relato-author">
-                  <img src="assets/relato-1.jpg" alt="Participante da palestra OSASP" width="200" height="200" loading="lazy">
+                  <img src="assets/relato-1.jpg" alt="Participante da palestra OSASP" width="200" height="200" loading="eager">
                   <div>
                     <strong>Camila F.</strong>
                     <span>Mãe atípica · OSASP</span>
@@ -286,7 +286,7 @@
                 <div class="relato-stars" aria-label="5 de 5 estrelas">★★★★★</div>
                 <p class="relato-quote">"Eu finalmente aceitei que tenho os direitos e vou atrás do que é meu — sem aceitar eles olharem pra minha cara e falarem 'não' com cara de deboche."</p>
                 <div class="relato-author">
-                  <img src="assets/relato-2.jpg" alt="Participante da palestra OSASP" width="200" height="200" loading="lazy">
+                  <img src="assets/relato-2.jpg" alt="Participante da palestra OSASP" width="200" height="200" loading="eager">
                   <div>
                     <strong>Renata S.</strong>
                     <span>Mãe e participante · OSASP</span>
@@ -298,7 +298,7 @@
                 <div class="relato-stars" aria-label="5 de 5 estrelas">★★★★★</div>
                 <p class="relato-quote">"O agente de IA que o Anderson fez responde na hora tudo que precisamos, certeiro."</p>
                 <div class="relato-author">
-                  <img src="assets/relato-3.jpg" alt="Participante da palestra OSASP" width="200" height="200" loading="lazy">
+                  <img src="assets/relato-3.jpg" alt="Participante da palestra OSASP" width="200" height="200" loading="eager">
                   <div>
                     <strong>Marcos A.</strong>
                     <span>Pai atípico · OSASP</span>
@@ -313,7 +313,7 @@
                 <div class="relato-stars" aria-label="5 de 5 estrelas">★★★★★</div>
                 <p class="relato-quote">"Cheguei na secretaria da escola com o pedido por escrito e a lei na tela do celular. Pela primeira vez não me enrolaram nem mandaram pagar mediador por fora."</p>
                 <div class="relato-author">
-                  <img src="assets/relato-4.jpg" alt="Participante da palestra OSASP" width="200" height="200" loading="lazy">
+                  <img src="assets/relato-4.jpg" alt="Participante da palestra OSASP" width="200" height="200" loading="eager">
                   <div>
                     <strong>Patrícia M.</strong>
                     <span>Mãe de aluno TEA · OSASP</span>
@@ -325,7 +325,7 @@
                 <div class="relato-stars" aria-label="5 de 5 estrelas">★★★★★</div>
                 <p class="relato-quote">"Eu já estava cansada de ouvir que o plano só cobria 12 sessões. Com a folha pronta e a orientação do guia, registrei o protocolo no mesmo dia."</p>
                 <div class="relato-author">
-                  <img src="assets/relato-5.jpg" alt="Participante da palestra OSASP" width="200" height="200" loading="lazy">
+                  <img src="assets/relato-5.jpg" alt="Participante da palestra OSASP" width="200" height="200" loading="eager">
                   <div>
                     <strong>Luciana R.</strong>
                     <span>Mãe atípica · OSASP</span>
@@ -337,7 +337,7 @@
                 <div class="relato-stars" aria-label="5 de 5 estrelas">★★★★★</div>
                 <p class="relato-quote">"Eu não fazia ideia de quanto dinheiro a gente deixava parado no imposto do carro, no FGTS e no IR por falta de explicação simples e passo a passo."</p>
                 <div class="relato-author">
-                  <img src="assets/relato-6.jpg" alt="Participante da palestra OSASP" width="200" height="200" loading="lazy">
+                  <img src="assets/relato-6.jpg" alt="Participante da palestra OSASP" width="200" height="200" loading="eager">
                   <div>
                     <strong>Juliana C.</strong>
                     <span>Família atípica · OSASP</span>
@@ -734,6 +734,7 @@
       if (!track || !dots.length) return;
       var current = 0;
       var total = dots.length;
+      var timer = null;
       function goTo(idx) {
         current = (idx + total) % total;
         track.style.transform = 'translateX(-' + (current * 100) + '%)';
@@ -741,14 +742,19 @@
           d.classList.toggle('is-active', i === current);
         });
       }
-      if (prev) prev.addEventListener('click', function () { goTo(current - 1); });
-      if (next) next.addEventListener('click', function () { goTo(current + 1); });
+      function resetTimer() {
+        if (timer) clearInterval(timer);
+        timer = setInterval(function () { goTo(current + 1); }, 6000);
+      }
+      if (prev) prev.addEventListener('click', function () { goTo(current - 1); resetTimer(); });
+      if (next) next.addEventListener('click', function () { goTo(current + 1); resetTimer(); });
       dots.forEach(function (d) {
         d.addEventListener('click', function () {
           goTo(parseInt(d.getAttribute('data-slide') || '0', 10));
+          resetTimer();
         });
       });
-      setInterval(function () { goTo(current + 1); }, 6000);
+      resetTimer();
     })();
   </script>
 </body>
