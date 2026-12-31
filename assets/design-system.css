@@ -574,12 +574,17 @@ a {
 .story-grid {
   display: grid;
   gap: 2.25rem;
-  align-items: center;
+  align-items: start;
 }
 
 @media (min-width: 820px) {
   .story-grid {
     grid-template-columns: 0.92fr 1.08fr;
+  }
+
+  .story-grid > .ds-media-frame {
+    position: sticky;
+    top: 5.5rem;
   }
 }
 
