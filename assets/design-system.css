@@ -992,3 +992,148 @@ a {
     color: rgba(255, 255, 255, 0.85);
   }
 }
+
+/* Resumo VSL + Respostas rápidas na oferta */
+.vsl-summary {
+  list-style: none;
+  padding: 0;
+  margin: 1rem auto 0;
+  max-inline-size: 56ch;
+  display: grid;
+  gap: 0.45rem;
+  font-size: var(--text-sm);
+  color: var(--ink-primary);
+  text-align: start;
+}
+
+.offer-quick-answers {
+  display: grid;
+  gap: 0.45rem;
+  margin-block-end: 1.25rem;
+  padding: 0.85rem 1rem;
+  background: var(--surface-sand);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  font-size: var(--text-xs);
+  color: var(--ink-secondary);
+  text-align: start;
+}
+
+.offer-quick-answers strong {
+  color: var(--surface-navy);
+}
+
+/* Carrossel de Relatos Sociais (3 em 3) */
+.relatos-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+  margin-block-end: 1.75rem;
+}
+
+.relatos-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.relatos-nav-btn {
+  inline-size: 2.25rem;
+  block-size: 2.25rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-paper);
+  color: var(--surface-navy);
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.relatos-dots {
+  display: inline-flex;
+  gap: 0.4rem;
+}
+
+.relatos-dot {
+  inline-size: 0.6rem;
+  block-size: 0.6rem;
+  border-radius: 999px;
+  border: 0;
+  padding: 0;
+  background: var(--border-strong);
+  cursor: pointer;
+}
+
+.relatos-dot.is-active {
+  background: var(--accent-action);
+  inline-size: 1.35rem;
+}
+
+.relatos-viewport {
+  overflow: hidden;
+  inline-size: 100%;
+}
+
+.relatos-track {
+  display: flex;
+  transition: transform 420ms ease;
+}
+
+.relatos-slide {
+  flex: 0 0 100%;
+  min-inline-size: 100%;
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+}
+
+.relato-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.relato-stars {
+  color: #D49A2A;
+  font-size: 1.05rem;
+  letter-spacing: 0.08em;
+}
+
+.relato-quote {
+  font-size: var(--text-sm);
+  color: var(--ink-primary);
+  line-height: 1.55;
+  margin: 0;
+}
+
+.relato-author {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding-block-start: 0.75rem;
+  border-block-start: 1px solid var(--border-hairline);
+}
+
+.relato-author img {
+  inline-size: 48px;
+  block-size: 48px;
+  border-radius: 999px;
+  object-fit: cover;
+  object-position: center top;
+  border: 2px solid var(--accent-gold);
+  flex-shrink: 0;
+}
+
+.relato-author strong {
+  display: block;
+  font-size: var(--text-sm);
+  color: var(--surface-navy);
+}
+
+.relato-author span {
+  font-size: var(--text-xs);
+  color: var(--ink-secondary);
+}
