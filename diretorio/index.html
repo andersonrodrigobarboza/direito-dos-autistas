@@ -125,16 +125,29 @@
       text-align: center;
     }
     .agente-prompt-box {
+      position: relative;
       background-color: #0f223d;
       background-image:
-        radial-gradient(circle at 12% 15%, rgba(14, 165, 233, 0.14) 0%, transparent 45%),
-        linear-gradient(rgba(212, 175, 55, 0.05) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(212, 175, 55, 0.05) 1px, transparent 1px);
-      background-size: 100% 100%, 28px 28px, 28px 28px;
+        linear-gradient(rgba(15, 34, 61, 0.78), rgba(15, 34, 61, 0.84)),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='360' viewBox='0 0 480 360'%3E%3Crect width='480' height='360' fill='%23102744'/%3E%3Cpath d='M0 60 Q140 85 240 40 T480 75' fill='none' stroke='%2338bdf8' stroke-width='12' stroke-opacity='0.28'/%3E%3Cpolygon points='290,170 380,155 410,235 315,245' fill='%2322c55e' fill-opacity='0.14'/%3E%3Cpolygon points='30,190 120,175 135,255 45,270' fill='%2322c55e' fill-opacity='0.12'/%3E%3Cg stroke='%2364748b' stroke-opacity='0.42' fill='none'%3E%3Cpath d='M0 120 L480 95' stroke-width='4'/%3E%3Cpath d='M0 215 L480 245' stroke-width='3'/%3E%3Cpath d='M0 305 L480 285' stroke-width='4'/%3E%3Cpath d='M85 0 L65 360' stroke-width='4'/%3E%3Cpath d='M195 0 L225 360' stroke-width='3'/%3E%3Cpath d='M330 0 L305 360' stroke-width='4'/%3E%3Cpath d='M425 0 L445 360' stroke-width='3'/%3E%3C/g%3E%3Cpath d='M0 168 L185 152 L285 190 L480 148' fill='none' stroke='%23facc15' stroke-width='6' stroke-opacity='0.45'/%3E%3Cpath d='M255 0 L265 158 L160 360' fill='none' stroke='%23f59e0b' stroke-width='5' stroke-opacity='0.4'/%3E%3Ccircle cx='265' cy='158' r='16' fill='%23102744' stroke='%23facc15' stroke-width='4' stroke-opacity='0.5'/%3E%3Ccircle cx='185' cy='152' r='6' fill='%23ef4444' fill-opacity='0.7'/%3E%3Ccircle cx='355' cy='175' r='6' fill='%2338bdf8' fill-opacity='0.7'/%3E%3C/svg%3E");
+      background-size: cover;
+      background-position: center;
       color: #f8fafc;
       border: 2px solid #d4af37;
       border-radius: 16px;
       padding: 1.5rem;
+    }
+    .gps-gmaps-block3 {
+      background-color: #eef2f6;
+      background-image:
+        linear-gradient(rgba(251, 249, 245, 0.72), rgba(251, 249, 245, 0.76)),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='380' viewBox='0 0 520 380'%3E%3Crect width='520' height='380' fill='%23e8ecef'/%3E%3Cpath d='M0 55 Q160 95 290 42 T520 82' fill='none' stroke='%23a3d5ff' stroke-width='16'/%3E%3Cpolygon points='315,180 425,165 445,260 335,270' fill='%23c8e6c9'/%3E%3Cpolygon points='35,195 135,180 150,275 45,288' fill='%23c8e6c9'/%3E%3Cg stroke='%23ffffff' fill='none'%3E%3Cpath d='M0 130 L520 105' stroke-width='8'/%3E%3Cpath d='M0 230 L520 258' stroke-width='7'/%3E%3Cpath d='M0 325 L520 300' stroke-width='7'/%3E%3Cpath d='M95 0 L72 380' stroke-width='8'/%3E%3Cpath d='M215 0 L248 380' stroke-width='7'/%3E%3Cpath d='M355 0 L328 380' stroke-width='8'/%3E%3Cpath d='M460 0 L482 380' stroke-width='6'/%3E%3C/g%3E%3Cpath d='M0 180 L205 162 L305 202 L520 156' fill='none' stroke='%23fdd835' stroke-width='10'/%3E%3Cpath d='M0 180 L205 162 L305 202 L520 156' fill='none' stroke='%23f9a825' stroke-width='2' stroke-opacity='0.55'/%3E%3Cpath d='M275 0 L282 170 L175 380' fill='none' stroke='%23ffe082' stroke-width='8'/%3E%3Ccircle cx='282' cy='170' r='18' fill='%23e8ecef' stroke='%23fdd835' stroke-width='6'/%3E%3Ccircle cx='205' cy='162' r='7' fill='%23ea4335'/%3E%3Ccircle cx='390' cy='192' r='7' fill='%231a73e8'/%3E%3C/svg%3E");
+      background-size: 520px 380px;
+      background-repeat: repeat;
+      border: 1px solid #cbd5e1;
+      border-radius: 18px;
+      padding: 1.5rem;
+      margin-block-start: 2.75rem;
     }
     .gps-panel-bar {
       display: flex;
@@ -479,7 +492,7 @@ Finalize perguntando pelo nome da pessoa:
         </section>
 
         <!-- PARTE 3: SUGESTÕES DE USO (100% ABERTAS, SEM EDITAR NADA) -->
-        <section style="margin-block-start: 2.75rem;" aria-labelledby="titulo-sugestoes-cidade">
+        <section class="gps-gmaps-block3" aria-labelledby="titulo-sugestoes-cidade">
           <span class="ds-eyebrow">Parte 3 · Sugestões reais de uso (depois que o Agente responder)</span>
           <h2 id="titulo-sugestoes-cidade" style="font-size: var(--text-xl); margin-block: 0.35rem 0.6rem;">Pedidos prontos para copiar e usar na conversa</h2>
           <p style="color: var(--ink-secondary); margin-block-end: 1.25rem;">Depois que o Assistente entregar o mapa da sua região, basta tocar para copiar qualquer pedido abaixo e colar direto na mesma conversa:</p>
