@@ -69,9 +69,70 @@
       font-size: 0.92rem;
       line-height: 1.55;
     }
+    @keyframes pulseCta {
+      0% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.72); transform: scale(1); }
+      70% { box-shadow: 0 0 0 14px rgba(212, 175, 55, 0); transform: scale(1.015); }
+      100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0); transform: scale(1); }
+    }
+    @keyframes pulseGreen {
+      0% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.65); }
+      70% { box-shadow: 0 0 0 14px rgba(22, 163, 74, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0); }
+    }
+    .btn-pulse {
+      animation: pulseCta 1.9s infinite;
+    }
+    .btn-pulse-green {
+      background: #16a34a !important;
+      color: #ffffff !important;
+      border-color: #15803d !important;
+      animation: pulseGreen 1.7s infinite;
+    }
+    .agente-flow-arrows {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr auto 1fr;
+      align-items: center;
+      gap: 0.65rem;
+      margin-block: 1.1rem 1.5rem;
+    }
+    .agente-flow-arrows__arrow {
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: #d4af37;
+      text-align: center;
+      line-height: 1;
+    }
+    .agente-step-mini {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      border-radius: 12px;
+      padding: 0.9rem;
+      color: #f8fafc;
+      font-size: 0.92rem;
+    }
+    .agente-confirm-box {
+      margin-top: 1rem;
+      padding: 1rem 1.15rem;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #e2e8f0;
+      transition: all 0.25s ease;
+    }
+    .agente-confirm-box.is-done {
+      background: #ecfdf5;
+      border: 2px solid #16a34a;
+      color: #14532d;
+    }
     @media (max-width: 760px) {
       .agente-flow {
         grid-template-columns: 1fr;
+      }
+      .agente-flow-arrows {
+        grid-template-columns: 1fr;
+      }
+      .agente-flow-arrows__arrow {
+        transform: rotate(90deg);
       }
     }
   </style>
@@ -158,18 +219,31 @@
             </article>
           </div>
 
-          <!-- PARTE 2: COPIAR E COLAR O PROMPT ÚNICO COMPLETO -->
+          <!-- PARTE 2: COPIAR E COLAR O PROMPT ÚNICO (SEM TEXTO ASSUSTADOR NA TELA) -->
           <section style="margin-block: 2.75rem;" aria-labelledby="titulo-prompt-unico">
-            <span class="ds-eyebrow">Parte 2 · Copiou, colou, ativou</span>
-            <h2 id="titulo-prompt-unico" style="font-size: var(--text-xl); margin-block: 0.35rem 0.65rem;">Copie o Prompt Único do Assistente "Defensor dos Autistas"</h2>
-            <p style="color: var(--ink-secondary); margin-block-end: 1.15rem;"><strong>É apenas este 1 texto completo abaixo.</strong> Toque no botão, vá para a conversa nova que você acabou de abrir no <strong>ChatGPT</strong>, cole e aperte <strong>Enviar</strong>. Ele vai responder dizendo que está pronto — a partir daí, você já pode mandar sua situação.</p>
+            <span class="ds-eyebrow">Parte 2 · Copiou, abriu o ChatGPT, colou</span>
+            <h2 id="titulo-prompt-unico" style="font-size: var(--text-xl); margin-block: 0.35rem 0.65rem;">Ative o seu Assistente com 1 clique</h2>
+            <p style="color: var(--ink-secondary); margin-block-end: 1.15rem;">Você não precisa ler nem editar nenhum código: o texto completo já está pronto por dentro do botão abaixo. Siga as setas:</p>
 
             <div class="agente-prompt-box">
-              <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; margin-bottom: 0.85rem;">
-                <span class="ds-pill" style="background: #d4af37; color: #0f223d; font-weight: 700;">PROMPT ÚNICO COMPLETO · COPIAR TUDO DE UMA VEZ</span>
-                <span style="font-size: 0.84rem; color: #cbd5e1;">Dica: salve essa conversa nos favoritos da sua IA para usar sempre!</span>
+              <div class="agente-flow-arrows" role="list" aria-label="Fluxo de ativação em 3 passos">
+                <div class="agente-step-mini" role="listitem">
+                  <strong style="color: #d4af37; display: block; margin-bottom: 0.25rem;">1. Toque em Copiar</strong>
+                  O botão abaixo já copia o Assistente completo escondido para você.
+                </div>
+                <div class="agente-flow-arrows__arrow" aria-hidden="true">➔</div>
+                <div class="agente-step-mini" role="listitem">
+                  <strong style="color: #d4af37; display: block; margin-bottom: 0.25rem;">2. Abra o ChatGPT</strong>
+                  Toque no botão de abrir o ChatGPT logo abaixo da confirmação.
+                </div>
+                <div class="agente-flow-arrows__arrow" aria-hidden="true">➔</div>
+                <div class="agente-step-mini" role="listitem">
+                  <strong style="color: #d4af37; display: block; margin-bottom: 0.25rem;">3. Cole e Envie</strong>
+                  Toque na barra de mensagem, escolha <strong>Colar</strong> e aperte Enviar.
+                </div>
               </div>
-              <div class="ds-code-preview" id="copy-prompt">Você agora é o **Assistente Defensor dos Autistas**, criado por Anderson Rodrigo Barboza dentro do curso **DIREITO DOS AUTISTAS** para ajudar mães, pais, responsáveis e pessoas autistas em todo o Brasil a garantirem todos os seus direitos na prática — com calma, clareza e firmeza.
+
+              <textarea id="copy-prompt" hidden aria-hidden="true">Você agora é o **Assistente Defensor dos Autistas**, criado por Anderson Rodrigo Barboza dentro do curso **DIREITO DOS AUTISTAS** para ajudar mães, pais, responsáveis e pessoas autistas em todo o Brasil a garantirem todos os seus direitos na prática — com calma, clareza e firmeza.
 
 SUA MISSÃO:
 Tirar a família da postura de "pedinte" e colocá-la na postura de titular de direitos, transformando dúvidas práticas do dia a dia em orientação clara de **Direito de Balcão**: o que pedir, com base em qual lei, quais documentos levar, onde protocolar e o que fazer diante de qualquer negativa.
@@ -194,37 +268,41 @@ Sempre responda em português simples seguindo estes 5 blocos objetivos:
 
 COMO COMEÇAR AGORA:
 Assim que receber esta mensagem, responda apenas:
-"Estou ativado e pronto! Sou o Assistente Defensor dos Autistas. Me diga em uma frase o que está acontecendo hoje (e em qual cidade/estado você está) que eu te entrego a lei, a frase pronta de balcão e o passo a passo."</div>
-              <div style="margin-top: 1rem;">
-                <button type="button" class="ds-btn ds-btn--secondary" style="width: 100%; justify-content: center; font-size: 1.02rem; padding: 1rem 1.25rem;" onclick="copyBlock('copy-prompt', this)">📋 COPIAR PROMPT ÚNICO DO ASSISTENTE</button>
+"Estou ativado e pronto! Sou o Assistente Defensor dos Autistas. Me diga em uma frase o que está acontecendo hoje (e em qual cidade/estado você está) que eu te entrego a lei, a frase pronta de balcão e o passo a passo."</textarea>
+
+              <button type="button" id="btn-copy-main" class="ds-btn ds-btn--secondary btn-pulse" style="width: 100%; justify-content: center; font-size: 1.08rem; padding: 1.15rem 1.25rem;" onclick="activateCopyMain(this)">📋 PASSO 1: TOCAR PARA COPIAR O ASSISTENTE</button>
+
+              <div id="confirm-copy-main" class="agente-confirm-box" aria-live="polite">
+                <p id="confirm-copy-text" style="margin: 0 0 0.85rem; font-size: 0.96rem; line-height: 1.5;"><strong>Aguardando seu clique acima:</strong> assim que tocar no botão dourado, o texto do Assistente vai direto para a memória do seu celular.</p>
+                <a id="cta-open-chatgpt-after" class="ds-btn ds-btn--primary agente-ia-link" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer" style="padding: 1rem 1.25rem; font-size: 1.02rem;">PASSO 2: Abrir ChatGPT para Colar e Enviar ↗</a>
               </div>
             </div>
           </section>
 
-          <!-- PARTE 3: SUGESTÕES DE USO (MENSAGENS PRONTAS DEPOIS DE ATIVAR) -->
+          <!-- PARTE 3: SUGESTÕES DE USO (100% ABERTAS, SEM EDITAR NADA) -->
           <section style="margin-block-start: 2.75rem;" aria-labelledby="titulo-sugestoes">
-            <span class="ds-eyebrow">Parte 3 · Sugestões de uso (depois de colar o Prompt Único)</span>
-            <h2 id="titulo-sugestoes" style="font-size: var(--text-xl); margin-block: 0.35rem 0.6rem;">Mensagens prontas para testar e usar no dia a dia</h2>
-            <p style="color: var(--ink-secondary); margin-block-end: 1.25rem;">Depois que o Assistente responder que está ativado, você pode digitar sua dúvida com suas próprias palavras — ou copiar uma das mensagens prontas abaixo (trocando só o que estiver entre colchetes):</p>
+            <span class="ds-eyebrow">Parte 3 · Sugestões prontas (depois que ativar no ChatGPT)</span>
+            <h2 id="titulo-sugestoes" style="font-size: var(--text-xl); margin-block: 0.35rem 0.6rem;">Perguntas prontas para copiar e mandar direto</h2>
+            <p style="color: var(--ink-secondary); margin-block-end: 1.25rem;">Depois que o Assistente responder no ChatGPT dizendo que está ativado, você pode perguntar qualquer coisa com suas palavras — ou apenas tocar em qualquer botão abaixo e colar direto, sem precisar alterar nada:</p>
 
             <article class="ds-copy-card ds-card--highlight" style="margin-block-end: 1.25rem;">
               <span class="ds-pill">Teste Rápido de 30 Segundos</span>
               <h3 style="font-size: 1.15rem; margin-block: 0.6rem 0.4rem;">Mande esta mensagem agora só para ver o Assistente funcionando:</h3>
-              <div class="ds-code-preview" id="copy-test">A escola particular do meu filho autista de 6 anos disse que aceita a matrícula, mas que eu preciso pagar R$ 900 a mais por mês para o acompanhante escolar. O que eu respondo amanhã na secretaria?</div>
+              <div class="ds-code-preview" id="copy-test">Uma escola particular disse que aceita a matrícula de estudante autista, mas que a família precisa pagar um valor extra por mês para o acompanhante escolar. O que responder na secretaria e qual lei proíbe essa cobrança?</div>
               <button type="button" class="ds-btn ds-btn--secondary" onclick="copyBlock('copy-test', this)">Copiar Teste Rápido</button>
             </article>
 
             <div class="ds-grid" style="gap: 0.85rem;">
-              <article class="ds-copy-card"><div class="ds-code-preview" id="q1">1. A escola [pública/particular] disse que não tem mediador disponível para o meu filho autista. O que falo na secretaria e qual protocolo exijo?</div><button type="button" class="ds-btn ds-btn--primary" onclick="copyBlock('q1', this)">Copiar Sugestão 1</button></article>
-              <article class="ds-copy-card"><div class="ds-code-preview" id="q2">2. A escola pediu para eu pagar uma taxa extra pelo acompanhante ou recusou a matrícula dizendo que não tem vaga inclusiva. Como agir hoje?</div><button type="button" class="ds-btn ds-btn--primary" onclick="copyBlock('q2', this)">Copiar Sugestão 2</button></article>
-              <article class="ds-copy-card"><div class="ds-code-preview" id="q3">3. Meu filho está na escola mas não tem PEI (Plano Educacional Individualizado). Redija um pedido simples e formal para a coordenação.</div><button type="button" class="ds-btn ds-btn--primary" onclick="copyBlock('q3', this)">Copiar Sugestão 3</button></article>
-              <article class="ds-copy-card"><div class="ds-code-preview" id="q4">4. O plano de saúde [nome do plano] disse que só libera 12 sessões por ano de fono/TO/ABA. Qual a norma da ANS e como abro uma NIP?</div><button type="button" class="ds-btn ds-btn--primary" onclick="copyBlock('q4', this)">Copiar Sugestão 4</button></article>
-              <article class="ds-copy-card"><div class="ds-code-preview" id="q5">5. O plano de saúde negou a terapia só por telefone sem mandar protocolo. Como consigo a negativa por escrito em 24 horas?</div><button type="button" class="ds-btn ds-btn--primary" onclick="copyBlock('q5', this)">Copiar Sugestão 5</button></article>
-              <article class="ds-copy-card"><div class="ds-code-preview" id="q6">6. A família tem renda perto de 1/4 do salário mínimo, mas gastamos muito com remédio, fralda e terapia. Como abater esses gastos no BPC/LOAS?</div><button type="button" class="ds-btn ds-btn--primary" onclick="copyBlock('q6', this)">Copiar Sugestão 6</button></article>
-              <article class="ds-copy-card"><div class="ds-code-preview" id="q7">7. Quero comprar um carro com isenção de IPI/ICMS/IPVA para autista não-condutor. Qual a ordem certa entre laudo, Receita Federal (SISEN) e Sefaz do meu estado?</div><button type="button" class="ds-btn ds-btn--primary" onclick="copyBlock('q7', this)">Copiar Sugestão 7</button></article>
-              <article class="ds-copy-card"><div class="ds-code-preview" id="q8">8. Meu filho tem autismo e preciso saber se posso sacar o FGTS direto na Caixa ou se preciso ir pela Defensoria/JEF. Explique sem juridiquês.</div><button type="button" class="ds-btn ds-btn--primary" onclick="copyBlock('q8', this)">Copiar Sugestão 8</button></article>
-              <article class="ds-copy-card"><div class="ds-code-preview" id="q9">9. Como pedir a CIPTEA e o Passe Livre Interestadual pela internet sem errar documentos?</div><button type="button" class="ds-btn ds-btn--primary" onclick="copyBlock('q9', this)">Copiar Sugestão 9</button></article>
-              <article class="ds-copy-card"><div class="ds-code-preview" id="q10">10. Sou pessoa autista adulta e preciso pedir adaptação no trabalho ou em concurso público. Como formalizo o pedido com segurança?</div><button type="button" class="ds-btn ds-btn--primary" onclick="copyBlock('q10', this)">Copiar Sugestão 10</button></article>
+              <article class="ds-copy-card"><div class="ds-code-preview" id="q1">1. A escola disse que não tem mediador escolar disponível para estudante autista. O que falar na secretaria e qual protocolo exigir?</div><button type="button" class="ds-btn ds-btn--primary" onclick="copyBlock('q1', this)">Copiar Sugestão 1</button></article>
+              <article class="ds-copy-card"><div class="ds-code-preview" id="q2">2. A escola pediu taxa extra pelo acompanhante ou recusou a matrícula dizendo que não tem vaga inclusiva. Como agir hoje com base na lei?</div><button type="button" class="ds-btn ds-btn--primary" onclick="copyBlock('q2', this)">Copiar Sugestão 2</button></article>
+              <article class="ds-copy-card"><div class="ds-code-preview" id="q3">3. Como pedir formalmente o PEI (Plano Educacional Individualizado) na escola quando a coordenação ainda não apresentou nenhum plano?</div><button type="button" class="ds-btn ds-btn--primary" onclick="copyBlock('q3', this)">Copiar Sugestão 3</button></article>
+              <article class="ds-copy-card"><div class="ds-code-preview" id="q4">4. O plano de saúde disse que só libera 12 sessões por ano de terapia para autismo. Qual a norma da ANS e como abrir uma reclamação NIP?</div><button type="button" class="ds-btn ds-btn--primary" onclick="copyBlock('q4', this)">Copiar Sugestão 4</button></article>
+              <article class="ds-copy-card"><div class="ds-code-preview" id="q5">5. O plano de saúde negou a terapia só por telefone sem mandar protocolo. Como exigir a negativa por escrito em 24 horas?</div><button type="button" class="ds-btn ds-btn--primary" onclick="copyBlock('q5', this)">Copiar Sugestão 5</button></article>
+              <article class="ds-copy-card"><div class="ds-code-preview" id="q6">6. Quando a renda da família passa um pouco de 1/4 do salário mínimo, mas há gastos contínuos com remédio, fralda e terapia, como abater esses gastos no BPC/LOAS?</div><button type="button" class="ds-btn ds-btn--primary" onclick="copyBlock('q6', this)">Copiar Sugestão 6</button></article>
+              <article class="ds-copy-card"><div class="ds-code-preview" id="q7">7. Como funciona a compra de carro com isenção de IPI, ICMS e IPVA para pessoa autista não-condutora e qual a ordem certa entre laudo, Receita Federal (SISEN) e Sefaz estadual?</div><button type="button" class="ds-btn ds-btn--primary" onclick="copyBlock('q7', this)">Copiar Sugestão 7</button></article>
+              <article class="ds-copy-card"><div class="ds-code-preview" id="q8">8. Quando é possível sacar o FGTS direto na Caixa para necessidades ligadas ao autismo e quando é preciso buscar a Defensoria Pública ou o Juizado Especial Federal?</div><button type="button" class="ds-btn ds-btn--primary" onclick="copyBlock('q8', this)">Copiar Sugestão 8</button></article>
+              <article class="ds-copy-card"><div class="ds-code-preview" id="q9">9. Como emitir a CIPTEA e solicitar o Passe Livre e o cartão de estacionamento especial pela internet sem errar documentos?</div><button type="button" class="ds-btn ds-btn--primary" onclick="copyBlock('q9', this)">Copiar Sugestão 9</button></article>
+              <article class="ds-copy-card"><div class="ds-code-preview" id="q10">10. Quais direitos garantem adaptação razoável no trabalho, redução de jornada para servidor responsável e reservas em concursos públicos para pessoas autistas?</div><button type="button" class="ds-btn ds-btn--primary" onclick="copyBlock('q10', this)">Copiar Sugestão 10</button></article>
             </div>
           </section>
 
@@ -246,8 +324,7 @@ Assim que receber esta mensagem, responda apenas:
   <script src="../assets/cpf-gate.js"></script>
   <script>
     DireitoAutistasCPF.initGate();
-    async function copyBlock(id, btn) {
-      const text = document.getElementById(id).innerText;
+    async function writeClipboard(text) {
       try {
         await navigator.clipboard.writeText(text);
       } catch (e) {
@@ -260,8 +337,27 @@ Assim que receber esta mensagem, responda apenas:
         document.execCommand('copy');
         document.body.removeChild(ta);
       }
+    }
+    async function activateCopyMain(btn) {
+      const el = document.getElementById('copy-prompt');
+      const text = el.value !== undefined ? el.value : el.innerText;
+      await writeClipboard(text);
+      btn.innerText = '✓ ASSISTENTE COPIADO COM SUCESSO!';
+      btn.classList.remove('btn-pulse');
+      btn.classList.add('btn-pulse-green');
+      const box = document.getElementById('confirm-copy-main');
+      const msg = document.getElementById('confirm-copy-text');
+      const cta = document.getElementById('cta-open-chatgpt-after');
+      box.classList.add('is-done');
+      msg.innerHTML = '<strong>✓ Pronto, já está copiado!</strong> Agora toque no botão abaixo para abrir o ChatGPT, toque na caixa de mensagem, escolha <strong>Colar</strong> e aperte <strong>Enviar</strong>.';
+      cta.classList.add('btn-pulse');
+    }
+    async function copyBlock(id, btn) {
+      const el = document.getElementById(id);
+      const text = el.value !== undefined ? el.value : el.innerText;
+      await writeClipboard(text);
       const original = btn.innerText;
-      btn.innerText = '✓ Copiado! Pode colar na sua IA';
+      btn.innerText = '✓ Copiado! Agora cole no ChatGPT';
       btn.classList.add('ds-btn--copied');
       setTimeout(() => {
         btn.innerText = original;

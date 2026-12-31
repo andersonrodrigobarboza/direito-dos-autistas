@@ -68,9 +68,70 @@
       font-size: 0.9rem;
       line-height: 1.55;
     }
+    @keyframes pulseCta {
+      0% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.72); transform: scale(1); }
+      70% { box-shadow: 0 0 0 14px rgba(212, 175, 55, 0); transform: scale(1.015); }
+      100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0); transform: scale(1); }
+    }
+    @keyframes pulseGreen {
+      0% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.65); }
+      70% { box-shadow: 0 0 0 14px rgba(22, 163, 74, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0); }
+    }
+    .btn-pulse {
+      animation: pulseCta 1.9s infinite;
+    }
+    .btn-pulse-green {
+      background: #16a34a !important;
+      color: #ffffff !important;
+      border-color: #15803d !important;
+      animation: pulseGreen 1.7s infinite;
+    }
+    .agente-flow-arrows {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr auto 1fr;
+      align-items: center;
+      gap: 0.65rem;
+      margin-block: 1.1rem 1.5rem;
+    }
+    .agente-flow-arrows__arrow {
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: #d4af37;
+      text-align: center;
+      line-height: 1;
+    }
+    .agente-step-mini {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      border-radius: 12px;
+      padding: 0.9rem;
+      color: #f8fafc;
+      font-size: 0.92rem;
+    }
+    .agente-confirm-box {
+      margin-top: 1rem;
+      padding: 1rem 1.15rem;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #e2e8f0;
+      transition: all 0.25s ease;
+    }
+    .agente-confirm-box.is-done {
+      background: #ecfdf5;
+      border: 2px solid #16a34a;
+      color: #14532d;
+    }
     @media (max-width: 760px) {
       .agente-flow {
         grid-template-columns: 1fr;
+      }
+      .agente-flow-arrows {
+        grid-template-columns: 1fr;
+      }
+      .agente-flow-arrows__arrow {
+        transform: rotate(90deg);
       }
     }
   </style>
@@ -145,18 +206,31 @@
           </article>
         </div>
 
-        <!-- PARTE 2: PROMPT ÚNICO PROFUNDO -->
+        <!-- PARTE 2: ATIVAÇÃO COM 1 CLIQUE (SEM TEXTO GIGANTE NA TELA) -->
         <section style="margin-block: 2.75rem;" aria-labelledby="titulo-prompt-cidade">
-          <span class="ds-eyebrow">Parte 2 · 1 Prompt Único Completo e Profundo</span>
-          <h2 id="titulo-prompt-cidade" style="font-size: var(--text-xl); margin-block: 0.35rem 0.65rem;">Copie o Prompt Único do Pesquisador da Sua Cidade</h2>
-          <p style="color: var(--ink-secondary); margin-block-end: 1.15rem;"><strong>É apenas este 1 texto completo abaixo.</strong> Assim que você colar e enviar, ele ativa o modo pesquisador, faz as perguntas básicas (seu nome, sua cidade/estado e qual direito você quer pesquisar) e realiza uma busca profunda nos canais oficiais da sua região.</p>
+          <span class="ds-eyebrow">Parte 2 · Copiou, abriu o ChatGPT, colou</span>
+          <h2 id="titulo-prompt-cidade" style="font-size: var(--text-xl); margin-block: 0.35rem 0.65rem;">Ative o Pesquisador da Sua Cidade com 1 clique</h2>
+          <p style="color: var(--ink-secondary); margin-block-end: 1.15rem;">Você não precisa ler nem editar nenhum código: o comando completo já está pronto por dentro do botão abaixo. Siga as setas:</p>
 
           <div class="agente-prompt-box">
-            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; margin-bottom: 0.85rem;">
-              <span class="ds-pill" style="background: #d4af37; color: #0f223d; font-weight: 700;">PROMPT ÚNICO · PESQUISA PROFUNDA NA SUA CIDADE</span>
-              <span style="font-size: 0.84rem; color: #cbd5e1;">Copie tudo de uma vez e envie como 1ª mensagem</span>
+            <div class="agente-flow-arrows" role="list" aria-label="Fluxo de ativação em 3 passos">
+              <div class="agente-step-mini" role="listitem">
+                <strong style="color: #d4af37; display: block; margin-bottom: 0.25rem;">1. Toque em Copiar</strong>
+                O botão abaixo já copia o Pesquisador completo escondido para você.
+              </div>
+              <div class="agente-flow-arrows__arrow" aria-hidden="true">➔</div>
+              <div class="agente-step-mini" role="listitem">
+                <strong style="color: #d4af37; display: block; margin-bottom: 0.25rem;">2. Abra o ChatGPT</strong>
+                Toque no botão de abrir o ChatGPT logo abaixo da confirmação.
+              </div>
+              <div class="agente-flow-arrows__arrow" aria-hidden="true">➔</div>
+              <div class="agente-step-mini" role="listitem">
+                <strong style="color: #d4af37; display: block; margin-bottom: 0.25rem;">3. Cole e Envie</strong>
+                Toque na barra de mensagem, escolha <strong>Colar</strong> e aperte Enviar.
+              </div>
             </div>
-            <div class="ds-code-preview" id="copy-city-agent">Você agora é o **Assistente Pesquisador Local — Mapa da Sua Cidade**, parte oficial do curso **DIREITO DOS AUTISTAS** (criado por Anderson Rodrigo Barboza).
+
+            <textarea id="copy-city-agent" hidden aria-hidden="true">Você agora é o **Assistente Pesquisador Local — Mapa da Sua Cidade**, parte oficial do curso **DIREITO DOS AUTISTAS** (criado por Anderson Rodrigo Barboza).
 
 SUA MISSÃO CENTRAL:
 Você é um especialista em direitos das pessoas autistas (TEA) e famílias atípicas no Brasil, com foco em **investigação territorial profunda**. Seu trabalho é economizar dezenas de horas de busca de uma mãe, pai ou pessoa autista, descobrindo exatamente **onde ir, com quem falar, qual documento levar, em qual site protocolar e para onde escalar** na cidade e no estado exatos da família.
@@ -212,24 +286,28 @@ Monte uma tabela limpa e compacta com as colunas: **Direito / Problema | Órgão
 
 #### BLOCO 4 — PRÓXIMO PASSO INTERATIVO
 Finalize perguntando pelo nome da pessoa:
-*"[Nome], quer que eu agora: (A) aprofunde com busca extra algum desses órgãos que você precisa ir essa semana, (B) escreva a carta/requerimento pronto já com o nome e endereço do órgão da sua cidade preenchido, ou (C) monte o roteiro do dia para resolver mais de um pedido na mesma saída?"*</div>
-            <div style="margin-top: 1rem;">
-              <button type="button" class="ds-btn ds-btn--secondary" style="width: 100%; justify-content: center; font-size: 1.02rem; padding: 1rem 1.25rem;" onclick="copyCityPrompt(this)">📋 COPIAR PROMPT ÚNICO (PESQUISA DA CIDADE)</button>
+*"[Nome], quer que eu agora: (A) aprofunde com busca extra algum desses órgãos que você precisa ir essa semana, (B) escreva a carta/requerimento pronto já com o nome e endereço do órgão da sua cidade preenchido, ou (C) monte o roteiro do dia para resolver mais de um pedido na mesma saída?"*</textarea>
+
+            <button type="button" id="btn-copy-city" class="ds-btn ds-btn--secondary btn-pulse" style="width: 100%; justify-content: center; font-size: 1.08rem; padding: 1.15rem 1.25rem;" onclick="copyCityPrompt(this)">📋 PASSO 1: TOCAR PARA COPIAR O PESQUISADOR</button>
+
+            <div id="confirm-copy-city" class="agente-confirm-box" aria-live="polite">
+              <p id="confirm-copy-city-text" style="margin: 0 0 0.85rem; font-size: 0.96rem; line-height: 1.5;"><strong>Aguardando seu clique acima:</strong> assim que tocar no botão dourado, o Pesquisador da Sua Cidade vai direto para a memória do seu celular.</p>
+              <a id="cta-open-chatgpt-city" class="ds-btn ds-btn--primary agente-ia-link" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer" style="padding: 1rem 1.25rem; font-size: 1.02rem;">PASSO 2: Abrir ChatGPT para Colar e Enviar ↗</a>
             </div>
           </div>
         </section>
 
-        <!-- PARTE 3: SUGESTÕES DE USO -->
+        <!-- PARTE 3: SUGESTÕES DE USO (100% ABERTAS, SEM EDITAR NADA) -->
         <section style="margin-block-start: 2.75rem;" aria-labelledby="titulo-sugestoes-cidade">
-          <span class="ds-eyebrow">Parte 3 · Sugestões de uso (depois que ele responder)</span>
-          <h2 id="titulo-sugestoes-cidade" style="font-size: var(--text-xl); margin-block: 0.35rem 0.6rem;">Comandos extras para aprofundar qualquer informação da sua cidade</h2>
-          <p style="color: var(--ink-secondary); margin-block-end: 1.25rem;">Depois que o Assistente entregar o mapa da sua região, você pode copiar qualquer pedido abaixo para ir ainda mais fundo:</p>
+          <span class="ds-eyebrow">Parte 3 · Sugestões prontas (depois que ele responder)</span>
+          <h2 id="titulo-sugestoes-cidade" style="font-size: var(--text-xl); margin-block: 0.35rem 0.6rem;">Comandos extras prontos para copiar e mandar direto</h2>
+          <p style="color: var(--ink-secondary); margin-block-end: 1.25rem;">Depois que o Assistente entregar o mapa da sua região, basta tocar para copiar qualquer pedido abaixo e colar direto na mesma conversa:</p>
 
           <div class="ds-grid" style="gap: 0.85rem;">
-            <article class="ds-copy-card"><div class="ds-code-preview" id="c1">1. Pesquise novamente e confirme com o link oficial da Prefeitura o endereço atualizado, horário e documentos exigidos do CRAS mais próximo do bairro [seu bairro].</div><button type="button" class="ds-btn ds-btn--primary" onclick="copyById('c1', this)">Copiar Sugestão 1</button></article>
-            <article class="ds-copy-card"><div class="ds-code-preview" id="c2">2. Escreva agora o pedido formal por escrito para eu protocolar na Secretaria Municipal de Educação da minha cidade exigindo mediador escolar, já preenchido com o nome e endereço do órgão que você encontrou.</div><button type="button" class="ds-btn ds-btn--primary" onclick="copyById('c2', this)">Copiar Sugestão 2</button></article>
+            <article class="ds-copy-card"><div class="ds-code-preview" id="c1">1. Pesquise novamente e confirme com o link oficial da Prefeitura os endereços, telefones e horários atualizados dos CRAS e do Cadastro Único na minha cidade.</div><button type="button" class="ds-btn ds-btn--primary" onclick="copyById('c1', this)">Copiar Sugestão 1</button></article>
+            <article class="ds-copy-card"><div class="ds-code-preview" id="c2">2. Escreva agora o pedido formal por escrito para protocolar na Secretaria de Educação da minha cidade exigindo mediador escolar, já preenchido com o nome e endereço do órgão que você encontrou.</div><button type="button" class="ds-btn ds-btn--primary" onclick="copyById('c2', this)">Copiar Sugestão 2</button></article>
             <article class="ds-copy-card"><div class="ds-code-preview" id="c3">3. Pesquise as regras exatas deste ano no meu estado (SEFAZ e órgão estadual) para isenção de ICMS, IPVA, emissão da CIPTEA e passe livre para autista, com os links oficiais de solicitação online.</div><button type="button" class="ds-btn ds-btn--primary" onclick="copyById('c3', this)">Copiar Sugestão 3</button></article>
-            <article class="ds-copy-card"><div class="ds-code-preview" id="c4">4. Monte um roteiro prático para eu resolver [CIPTEA + CadÚnico + entrega de ofício na escola] no mesmo dia sem perder viagem na minha cidade.</div><button type="button" class="ds-btn ds-btn--primary" onclick="copyById('c4', this)">Copiar Sugestão 4</button></article>
+            <article class="ds-copy-card"><div class="ds-code-preview" id="c4">4. Monte um roteiro prático de deslocamento para resolver CIPTEA, Cadastro Único e protocolo na Secretaria de Educação no mesmo dia na minha cidade.</div><button type="button" class="ds-btn ds-btn--primary" onclick="copyById('c4', this)">Copiar Sugestão 4</button></article>
           </div>
         </section>
 
@@ -269,8 +347,30 @@ Finalize perguntando pelo nome da pessoa:
         btn.classList.remove('ds-btn--copied');
       }, 2400);
     }
-    function copyCityPrompt(btn) {
-      copyText(document.getElementById('copy-city-agent').innerText, btn, '✓ Copiado! Agora cole na sua IA');
+    async function copyCityPrompt(btn) {
+      const el = document.getElementById('copy-city-agent');
+      const text = el.value !== undefined ? el.value : el.innerText;
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch (e) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+      }
+      btn.innerText = '✓ PESQUISADOR COPIADO COM SUCESSO!';
+      btn.classList.remove('btn-pulse');
+      btn.classList.add('btn-pulse-green');
+      const box = document.getElementById('confirm-copy-city');
+      const msg = document.getElementById('confirm-copy-city-text');
+      const cta = document.getElementById('cta-open-chatgpt-city');
+      box.classList.add('is-done');
+      msg.innerHTML = '<strong>✓ Pronto, já está copiado!</strong> Agora toque no botão abaixo para abrir o ChatGPT, toque na caixa de mensagem, escolha <strong>Colar</strong> e aperte <strong>Enviar</strong>.';
+      cta.classList.add('btn-pulse');
     }
     function copyById(id, btn) {
       copyText(document.getElementById(id).innerText, btn, '✓ Copiado! Cole na mesma conversa');
